@@ -1,0 +1,281 @@
+{% comment %}
+  Section contract.
+  Thank you page (es. /pages/typ-setter): barra con il logo, conferma con data e ora dell'evento in evidenza,
+  pulsanti per salvare l'evento su Apple Calendar (.ics), Google Calendar e Outlook.
+  Tutti i dati dell'evento si modificano dall'editor del tema. Data fissa oppure appuntamento settimanale:
+  in quel caso la data è la prossima occorrenza del giorno scelto, calcolata nel browser sull'ora italiana.
+  @example
+  <!-- Template page.oasi-typ-setter, pagina "typ-setter" -->
+{% endcomment %}
+{%- liquid
+  assign s = section.settings
+  assign giorni = 'Domenica,Lunedì,Martedì,Mercoledì,Giovedì,Venerdì,Sabato' | split: ','
+  assign mesi = 'gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre' | split: ','
+  assign ora = s.start_time | strip
+  assign hh = ora | split: ':' | first | plus: 0
+  assign mm = ora | split: ':' | last | plus: 0
+  assign durata = s.duration | default: 60 | plus: 0
+
+  if s.mode == 'weekly'
+    assign wd = s.weekday | plus: 0
+    assign quando = giorni[wd] | append: ' alle ore ' | append: ora
+  else
+    assign data = s.event_date | strip
+    assign wd = data | date: '%w' | plus: 0
+    assign giorno = data | date: '%-d'
+    assign mese = data | date: '%m' | plus: 0 | minus: 1
+    assign quando = giorni[wd] | append: ' ' | append: giorno | append: ' ' | append: mesi[mese] | append: ' alle ore ' | append: ora
+  endif
+  if s.highlight_override != blank
+    assign quando = s.highlight_override
+  endif
+
+  assign fine_min = hh | times: 60 | plus: mm | plus: durata
+-%}
+{%- capture dettagli -%}{{ s.event_description }}{% if s.event_link != blank %}
+
+Link per partecipare: {{ s.event_link }}{% endif %}{%- endcapture -%}
+{%- liquid
+  # Link Google anche senza JavaScript (solo data fissa, evento nello stesso giorno): ora del fuso scelto con ctz.
+  # Il JavaScript più sotto lo riscrive comunque, in ogni modalità.
+  assign google_href = '#'
+  if s.mode != 'weekly' and fine_min < 1440
+    assign giorno_compatto = data | remove: '-'
+    assign h_ini = hh | prepend: '0' | slice: -2, 2
+    assign m_ini = mm | prepend: '0' | slice: -2, 2
+    assign h_fin = fine_min | divided_by: 60 | floor | prepend: '0' | slice: -2, 2
+    assign m_fin = fine_min | modulo: 60 | prepend: '0' | slice: -2, 2
+    assign t_enc = s.event_title | url_encode
+    assign d_enc = dettagli | url_encode
+    assign z_enc = s.timezone | default: 'Europe/Rome' | strip | url_encode
+    capture google_href
+      echo 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' | append: t_enc
+      echo '&dates=' | append: giorno_compatto | append: 'T' | append: h_ini | append: m_ini | append: '00/'
+      echo giorno_compatto | append: 'T' | append: h_fin | append: m_fin | append: '00'
+      echo '&ctz=' | append: z_enc | append: '&details=' | append: d_enc
+      if s.event_link != blank
+        assign l_enc = s.event_link | url_encode
+        echo '&location=' | append: l_enc
+      endif
+    endcapture
+  endif
+-%}
+{%- capture icona -%}<svg class="oasi-typ__ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h2M13.5 14.5h2M8.5 17.5h2"/></svg>{%- endcapture -%}
+
+<div
+  id="OasiTyp-{{ section.id }}"
+  class="oasi-typ"
+  data-mode="{{ s.mode }}"
+  data-date="{{ s.event_date | strip | escape }}"
+  data-weekday="{{ s.weekday }}"
+  data-time="{{ ora | escape }}"
+  data-duration="{{ durata }}"
+  data-tz="{{ s.timezone | default: 'Europe/Rome' | strip | escape }}"
+  data-title="{{ s.event_title | escape }}"
+  data-details="{{ dettagli | escape }}"
+  data-location="{{ s.event_link | escape }}"
+  data-file="{{ s.ics_filename | default: 'evento-oasi-ormonale' | handleize }}"
+>
+  <div class="oasi-typ__bar">
+    {%- if s.logo != blank -%}
+      {{ s.logo | image_url: width: 480 | image_tag: class: 'oasi-typ__logo', alt: shop.name, loading: 'eager' }}
+    {%- else -%}
+      <img class="oasi-typ__logo" src="{{ 'oasi-logo-white.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="146" height="96">
+    {%- endif -%}
+  </div>
+
+  <div class="oasi-typ__hero">
+    <div class="oasi-typ__inner">
+      <h1 class="oasi-typ__title">
+        {{- s.heading_before | escape }} <span class="oasi-typ__when">{{ quando | escape }}</span>
+      </h1>
+      {%- if s.subheading != blank -%}
+        <p class="oasi-typ__sub">{{ s.subheading | escape }}</p>
+      {%- endif -%}
+
+      <div class="oasi-typ__cal">
+        {%- if s.show_apple -%}
+          <a class="oasi-typ__btn" data-cal="apple" href="#" download="{{ s.ics_filename | default: 'evento-oasi-ormonale' | handleize }}.ics">
+            {{- icona }}<span>{{ s.apple_label | escape }}</span>
+          </a>
+        {%- endif -%}
+        {%- if s.show_google -%}
+          <a class="oasi-typ__btn oasi-typ__btn--primary" data-cal="google" href="{{ google_href }}" target="_blank" rel="noopener">
+            {{- icona }}<span>{{ s.google_label | escape }}</span>
+          </a>
+        {%- endif -%}
+        {%- if s.show_outlook -%}
+          <a class="oasi-typ__btn" data-cal="outlook" href="#" target="_blank" rel="noopener">
+            {{- icona }}<span>{{ s.outlook_label | escape }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if s.note != blank -%}
+        <div class="oasi-typ__note">{{ s.note }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('OasiTyp-{{ section.id }}');
+    if (!root) return;
+    var d = root.dataset;
+    var TZ = d.tz || 'Europe/Rome';
+    var tp = (d.time || '').split(':');
+    var H = parseInt(tp[0], 10), M = parseInt(tp[1], 10) || 0;
+    var DUR = Math.max(5, parseInt(d.duration, 10) || 60);
+    if (isNaN(H)) return;
+
+    function parts(date, opts) {
+      var o = { timeZone: TZ, hourCycle: 'h23' };
+      for (var k in opts) o[k] = opts[k];
+      return new Intl.DateTimeFormat('en-US', o).formatToParts(date).reduce(function (a, x) { a[x.type] = x.value; return a; }, {});
+    }
+    // Differenza tra l'ora del fuso scelto e UTC, in millisecondi, in un dato istante.
+    function offset(date) {
+      var p = parts(date, { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - date.getTime();
+    }
+    // Ora "da orologio" a Roma -> istante UTC (due passaggi per i giorni del cambio d'ora).
+    function wallToUTC(y, m, day, h, mi) {
+      var g = Date.UTC(y, m, day, h, mi);
+      var t = g - offset(new Date(g));
+      return new Date(g - offset(new Date(t)));
+    }
+
+    var y, mo, da;
+    if (d.mode === 'weekly') {
+      var np = parts(new Date(), { weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[np.weekday];
+      var target = parseInt(d.weekday, 10);
+      var nowMin = (+np.hour % 24) * 60 + +np.minute;
+      var add = (wd === target && nowMin < H * 60 + M) ? 0 : ((target - wd + 7) % 7 || 7);
+      var base = new Date(Date.UTC(+np.year, np.month - 1, +np.day + add));
+      y = base.getUTCFullYear(); mo = base.getUTCMonth(); da = base.getUTCDate();
+    } else {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.date || '');
+      if (!m) return;
+      y = +m[1]; mo = m[2] - 1; da = +m[3];
+    }
+
+    var start = wallToUTC(y, mo, da, H, M);
+    var end = new Date(start.getTime() + DUR * 60000);
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    function stamp(t) { return t.getUTCFullYear() + z(t.getUTCMonth() + 1) + z(t.getUTCDate()) + 'T' + z(t.getUTCHours()) + z(t.getUTCMinutes()) + '00Z'; }
+    var title = d.title || '', details = d.details || '', loc = d.location || '';
+    var enc = encodeURIComponent;
+
+    var g = root.querySelector('[data-cal="google"]');
+    if (g) {
+      g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(title) +
+        '&dates=' + stamp(start) + '/' + stamp(end) + '&ctz=' + enc(TZ) +
+        '&details=' + enc(details) + (loc ? '&location=' + enc(loc) : '');
+    }
+
+    var o = root.querySelector('[data-cal="outlook"]');
+    if (o) {
+      o.href = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent' +
+        '&subject=' + enc(title) + '&startdt=' + start.toISOString() + '&enddt=' + end.toISOString() +
+        '&body=' + enc(details) + (loc ? '&location=' + enc(loc) : '');
+    }
+
+    var a = root.querySelector('[data-cal="apple"]');
+    if (a) {
+      var esc = function (v) { return String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); };
+      // Righe del file .ics al massimo di 74 caratteri, come chiede lo standard.
+      var fold = function (line) { var out = []; while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); } out.push(line); return out.join('\r\n'); };
+      var ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Oasi Ormonale//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:' + stamp(start) + '-' + (d.file || 'evento') + '@oasiormonale.com',
+        'DTSTAMP:' + stamp(new Date()),
+        'DTSTART:' + stamp(start), 'DTEND:' + stamp(end),
+        fold('SUMMARY:' + esc(title)), fold('DESCRIPTION:' + esc(details))
+      ];
+      if (loc) ics.push(fold('LOCATION:' + esc(loc)), fold('URL:' + loc));
+      ics.push('END:VEVENT', 'END:VCALENDAR');
+      a.href = 'data:text/calendar;charset=utf-8,' + enc(ics.join('\r\n'));
+    }
+  })();
+</script>
+
+{% stylesheet %}
+  body:has(.oasi-typ) { background: var(--oasi-burgundy); }
+  .oasi-typ { background: var(--oasi-burgundy); color: var(--oasi-cream); font-family: var(--oasi-text); }
+  .oasi-typ *, .oasi-typ *::before, .oasi-typ *::after { box-sizing: border-box; }
+  .oasi-typ__bar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: center; padding: 16px 20px 10px; background: var(--oasi-burgundy); }
+  .oasi-typ__logo { display: block; width: auto; height: 64px; }
+  .oasi-typ__hero { padding: 80px 20px 100px; text-align: center; }
+  .oasi-typ__inner { max-width: 1170px; margin: 0 auto; }
+  .oasi-typ__title { margin: 0; font-family: var(--oasi-display); font-size: 50px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; color: var(--oasi-cream); text-transform: none; text-wrap: balance; }
+  .oasi-typ__when { font-weight: 700; color: var(--oasi-rose); }
+  .oasi-typ__sub { margin: 15px 0 0; font-family: var(--oasi-display); font-size: 35px; font-weight: 300; line-height: 1.3; color: var(--oasi-blush); text-wrap: balance; }
+  .oasi-typ__cal { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 48px; }
+  .oasi-typ__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px;
+    border: 1px solid rgba(246, 237, 228, .22); border-radius: 999px; background: var(--oasi-wine); color: var(--oasi-cream);
+    font: 500 14px/1.2 var(--oasi-text); text-decoration: none; transition: background-color .2s ease;
+  }
+  .oasi-typ__btn:hover { background: var(--oasi-tint); }
+  .oasi-typ__btn--primary { border-color: var(--oasi-cream); background: var(--oasi-cream); color: var(--oasi-burgundy); font-weight: 600; }
+  .oasi-typ__btn--primary:hover { background: var(--oasi-blush); }
+  .oasi-typ__btn:focus-visible { outline: 2px solid var(--oasi-cream); outline-offset: 3px; }
+  .oasi-typ__ico { flex: none; width: 24px; height: 24px; }
+  .oasi-typ__note { max-width: 640px; margin: 32px auto 0; font-size: 16px; line-height: 1.6; color: var(--oasi-blush); }
+  .oasi-typ__note a { color: inherit; text-underline-offset: 3px; }
+  @media (max-width: 749px) {
+    .oasi-typ__logo { height: 48px; }
+    .oasi-typ__hero { padding: 56px 20px 100px; }
+    .oasi-typ__title { font-size: 24px; line-height: 1.35; }
+    .oasi-typ__sub { font-size: 20px; line-height: 1.6; }
+    .oasi-typ__cal { flex-direction: column; gap: 12px; margin-top: 36px; }
+    .oasi-typ__btn { width: 100%; justify-content: flex-start; padding: 14px 18px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .oasi-typ__btn { transition: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Oasi: thank you page",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Vuoto: logo bianco di Oasi Ormonale." },
+    { "type": "header", "content": "Testi" },
+    { "type": "text", "id": "heading_before", "label": "Titolo, prima della data", "default": "Ti sei ufficialmente candidato alla serata di selezione di" },
+    { "type": "text", "id": "highlight_override", "label": "Testo in evidenza", "info": "Vuoto: giorno e ora dell'evento, scritti in automatico (es. Martedì alle ore 19:30)." },
+    { "type": "text", "id": "subheading", "label": "Sottotitolo", "default": "Ma una candidatura è solo l'inizio." },
+    { "type": "richtext", "id": "note", "label": "Testo sotto i pulsanti", "info": "Facoltativo." },
+    { "type": "header", "content": "Evento" },
+    {
+      "type": "select", "id": "mode", "label": "Quando", "default": "fixed",
+      "options": [ { "value": "fixed", "label": "Data fissa" }, { "value": "weekly", "label": "Ogni settimana, prossima data utile" } ]
+    },
+    { "type": "text", "id": "event_date", "label": "Data", "default": "2026-12-10", "info": "Formato AAAA-MM-GG. Usata con \"Data fissa\"." },
+    {
+      "type": "select", "id": "weekday", "label": "Giorno della settimana", "default": "2",
+      "info": "Usato con \"Ogni settimana\".",
+      "options": [
+        { "value": "1", "label": "Lunedì" }, { "value": "2", "label": "Martedì" }, { "value": "3", "label": "Mercoledì" },
+        { "value": "4", "label": "Giovedì" }, { "value": "5", "label": "Venerdì" }, { "value": "6", "label": "Sabato" },
+        { "value": "0", "label": "Domenica" }
+      ]
+    },
+    { "type": "text", "id": "start_time", "label": "Ora di inizio", "default": "20:30", "info": "Formato HH:MM, ora italiana." },
+    { "type": "number", "id": "duration", "label": "Durata in minuti", "default": 60 },
+    { "type": "text", "id": "timezone", "label": "Fuso orario", "default": "Europe/Rome" },
+    { "type": "text", "id": "event_title", "label": "Titolo nel calendario", "default": "Serata di selezione Setter - Oasi Ormonale" },
+    { "type": "textarea", "id": "event_description", "label": "Descrizione nel calendario", "default": "Evento online di selezione per il ruolo di Setter in Oasi Ormonale." },
+    { "type": "url", "id": "event_link", "label": "Link per partecipare", "info": "Zoom, Google Meet o altra piattaforma. Finisce nella descrizione e nel luogo dell'evento." },
+    { "type": "text", "id": "ics_filename", "label": "Nome del file .ics", "default": "serata-selezione-setter-oasi-ormonale" },
+    { "type": "header", "content": "Pulsanti" },
+    { "type": "checkbox", "id": "show_apple", "label": "Apple Calendar (.ics)", "default": true },
+    { "type": "text", "id": "apple_label", "label": "Testo Apple", "default": "Salva l'evento su Apple Calendar" },
+    { "type": "checkbox", "id": "show_google", "label": "Google Calendar", "default": true },
+    { "type": "text", "id": "google_label", "label": "Testo Google", "default": "Aggiungi a Google Calendar" },
+    { "type": "checkbox", "id": "show_outlook", "label": "Outlook", "default": true },
+    { "type": "text", "id": "outlook_label", "label": "Testo Outlook", "default": "Salva l'evento su Outlook Calendar" }
+  ]
+}
+{% endschema %}

@@ -14,6 +14,7 @@ TEMPLATES = [
     "templates/page.oasi-chi-siamo.json",
     "templates/page.oasi-lavora-con-noi.json",
     "templates/page.oasi-legale.json",
+    "templates/page.oasi-typ-setter.json",
     "sections/header-group.json",
     "sections/footer-group.json",
 ]
