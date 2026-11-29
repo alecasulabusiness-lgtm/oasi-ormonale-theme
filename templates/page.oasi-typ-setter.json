@@ -12,7 +12,7 @@
         "start_time": "19:30",
         "duration": 60,
         "timezone": "Europe/Rome",
-        "event_title": "Serata di selezione Setter - Oasi Ormonale",
+        "event_title": "Training Selezione - Setter Team",
         "event_description": "Evento online di selezione per il ruolo di Setter in Oasi Ormonale.",
         "ics_filename": "serata-selezione-setter-oasi-ormonale",
         "show_apple": true,
@@ -20,7 +20,8 @@
         "show_google": true,
         "google_label": "Aggiungi a Google Calendar",
         "show_outlook": true,
-        "outlook_label": "Salva l'evento su Outlook Calendar"
+        "outlook_label": "Salva l'evento su Outlook Calendar",
+        "event_link": "https://meet.google.com/wtr-vaxf-mui"
       }
     },
     "footer": {
