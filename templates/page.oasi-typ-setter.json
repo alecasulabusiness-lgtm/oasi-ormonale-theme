@@ -6,10 +6,10 @@
       "settings": {
         "heading_before": "Ti sei ufficialmente candidato alla serata di selezione di",
         "subheading": "Ma una candidatura è solo l'inizio.",
-        "mode": "fixed",
+        "mode": "weekly",
         "event_date": "2026-12-10",
-        "weekday": "2",
-        "start_time": "20:30",
+        "weekday": "1",
+        "start_time": "19:30",
         "duration": 60,
         "timezone": "Europe/Rome",
         "event_title": "Serata di selezione Setter - Oasi Ormonale",
