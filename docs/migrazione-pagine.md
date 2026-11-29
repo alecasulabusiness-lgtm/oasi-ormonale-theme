@@ -102,6 +102,14 @@ La pagina non va ripubblicata da GemPages: GemPages la riassegnerebbe al suo vec
 
 Le regole scritte prima per isolare la versione GemPages restano come rete di sicurezza: `snippets/oasi-legal-page.liquid` riconosce la pagina dall'indirizzo, `layout/theme.liquid` toglie l'header, `sections/oasi-footer.liquid` toglie le colonne di link e `snippets/oasi-head.liquid` nasconde il footer GemPages (selettori `[id$="__gp_section_620926296372871839"]` e `.gps-620926296372871839`).
 
+## Thank you page Setter (`/pages/typ-setter`)
+
+Pagina "Thank you - Setter", template `page.oasi-typ-setter`, sezione `sections/oasi-typ.liquid`, layout `theme.oasi-legal` (senza header, come la pagina di riferimento). Ricalca la thank you page setter di Theory Holding: barra con il logo, titolo di conferma con giorno e ora in evidenza, sottotitolo, pulsanti Apple Calendar (.ics), Google Calendar e Outlook, footer del sito.
+
+Tutto si modifica dall'editor del tema, sezione "Oasi: thank you page": testi, data fissa (AAAA-MM-GG) oppure appuntamento settimanale (il browser calcola la prossima data utile, come nella pagina di riferimento), ora di inizio, durata, fuso orario, titolo e descrizione dell'evento, link per partecipare, nome del file .ics, testi e visibilità dei tre pulsanti. Gli orari vengono convertiti in UTC dal fuso indicato, ora legale compresa.
+
+La pagina è stata creata nascosta e con l'esclusione dai motori di ricerca (metafield `seo.hidden`): va pubblicata da Negozio online > Pagine dopo aver inserito data e link veri.
+
 ## Layout mobile e desktop
 
 Tutta l'impaginazione responsive sta in fondo a `assets/oasi-brand.css`, nel blocco "Impaginazione: ancoraggi, desktop largo, mobile". I testi non sono stati toccati.
