@@ -108,7 +108,7 @@ Pagina "Thank you - Setter", template `page.oasi-typ-setter`, sezione `sections/
 
 Tutto si modifica dall'editor del tema, sezione "Oasi: thank you page": testi, data fissa (AAAA-MM-GG) oppure appuntamento settimanale (il browser calcola la prossima data utile, come nella pagina di riferimento), ora di inizio, durata, fuso orario, titolo e descrizione dell'evento, link per partecipare, nome del file .ics, testi e visibilità dei tre pulsanti. Gli orari vengono convertiti in UTC dal fuso indicato, ora legale compresa.
 
-La pagina è stata creata nascosta e con l'esclusione dai motori di ricerca (metafield `seo.hidden`): va pubblicata da Negozio online > Pagine dopo aver inserito data e link veri.
+Impostazioni attuali: ogni lunedì alle 19:30 (60 minuti, Europe/Rome), evento "Training Selezione - Setter Team", link Google Meet https://meet.google.com/wtr-vaxf-mui. La pagina è pubblicata ed esclusa dai motori di ricerca (metafield `seo.hidden`).
 
 ## Layout mobile e desktop
 
