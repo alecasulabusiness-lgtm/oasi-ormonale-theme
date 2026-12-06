@@ -65,6 +65,21 @@
     {% endif %}
 
     {{ content_for_header }}
+    {%- comment -%}
+      La normativa "Informazioni di contatto" di Shopify contiene ancora i dati della vecchia società e l'API non può
+      modificarla: sul sito la pagina non mostra il testo e rimanda alla home. Togliere questo blocco quando la normativa
+      viene svuotata o aggiornata da Impostazioni > Normative.
+    {%- endcomment -%}
+    {%- liquid
+      assign oasi_policy_nascosta = false
+      if request.page_type == 'policy' and request.path contains '/policies/contact-information'
+        assign oasi_policy_nascosta = true
+      endif
+    -%}
+    {%- if oasi_policy_nascosta -%}
+      <meta name="robots" content="noindex">
+      <meta http-equiv="refresh" content="0; url={{ routes.root_url }}">
+    {%- endif -%}
     <meta name="description" content="Oasi Ormonale si basa su solide basi scientifiche: biochimica, biologia, chimica e fisiologia spiegano i meccanismi del nostro corpo e come esso risponde a ...">
   </head>
 
@@ -92,7 +107,11 @@
       data-product-transition="{{ settings.transition_to_main_product }}"
       data-template="{{ template }}"
     >
-      {{ content_for_layout }}
+      {%- if oasi_policy_nascosta -%}
+        <script>window.location.replace({{ routes.root_url | json }});</script>
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
     </main>
 
     {% sections 'footer-group' %}
