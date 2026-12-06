@@ -66,19 +66,24 @@
 
     {{ content_for_header }}
     {%- comment -%}
-      La normativa "Informazioni di contatto" di Shopify contiene ancora i dati della vecchia società e l'API non può
-      modificarla: sul sito la pagina non mostra il testo e rimanda alla home. Togliere questo blocco quando la normativa
-      viene svuotata o aggiornata da Impostazioni > Normative.
+      Le normative di Shopify "Informazioni di contatto" e "Informativa sulla privacy" contengono ancora i dati della
+      vecchia società (Hormonal Holding OU, Tallinn) e l'API non può modificarle. Sul sito le due pagine non mostrano il
+      testo: la prima rimanda alla home, la seconda alla privacy policy di iubenda. Togliere questo blocco quando le
+      normative vengono svuotate o aggiornate da Impostazioni > Normative.
     {%- endcomment -%}
     {%- liquid
-      assign oasi_policy_nascosta = false
-      if request.page_type == 'policy' and request.path contains '/policies/contact-information'
-        assign oasi_policy_nascosta = true
+      assign oasi_policy_redirect = ''
+      if request.page_type == 'policy'
+        if request.path contains '/policies/contact-information'
+          assign oasi_policy_redirect = routes.root_url
+        elsif request.path contains '/policies/privacy-policy'
+          assign oasi_policy_redirect = 'https://www.iubenda.com/privacy-policy/12323298'
+        endif
       endif
     -%}
-    {%- if oasi_policy_nascosta -%}
+    {%- if oasi_policy_redirect != blank -%}
       <meta name="robots" content="noindex">
-      <meta http-equiv="refresh" content="0; url={{ routes.root_url }}">
+      <meta http-equiv="refresh" content="0; url={{ oasi_policy_redirect }}">
     {%- endif -%}
     <meta name="description" content="Oasi Ormonale si basa su solide basi scientifiche: biochimica, biologia, chimica e fisiologia spiegano i meccanismi del nostro corpo e come esso risponde a ...">
   </head>
@@ -107,8 +112,8 @@
       data-product-transition="{{ settings.transition_to_main_product }}"
       data-template="{{ template }}"
     >
-      {%- if oasi_policy_nascosta -%}
-        <script>window.location.replace({{ routes.root_url | json }});</script>
+      {%- if oasi_policy_redirect != blank -%}
+        <script>window.location.replace({{ oasi_policy_redirect | json }});</script>
       {%- else -%}
         {{ content_for_layout }}
       {%- endif -%}
