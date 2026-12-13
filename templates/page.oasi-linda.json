@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "theme.oasi-legal",
   "sections": {
@@ -9,9 +18,11 @@
           "settings": {
             "caption": "Menopausa",
             "youtube_id": "CAtA63rWwBs",
+            "thumb_asset": "oasi-video-01.webp",
             "duration": "25:39",
-            "vertical": false,
-            "thumb_asset": "oasi-video-01.webp"
+            "video_url": "",
+            "embed_url": "",
+            "vertical": false
           }
         },
         "video_2": {
@@ -19,9 +30,11 @@
           "settings": {
             "caption": "Perdita di peso",
             "youtube_id": "QA3YsY100EM",
+            "thumb_asset": "oasi-video-02.webp",
             "duration": "9:50",
-            "vertical": false,
-            "thumb_asset": "oasi-video-02.webp"
+            "video_url": "",
+            "embed_url": "",
+            "vertical": false
           }
         },
         "video_3": {
@@ -29,9 +42,11 @@
           "settings": {
             "caption": "Fame emotiva",
             "youtube_id": "d4xvYo5HoBo",
+            "thumb_asset": "oasi-video-03.webp",
             "duration": "7:02",
-            "vertical": false,
-            "thumb_asset": "oasi-video-03.webp"
+            "video_url": "",
+            "embed_url": "",
+            "vertical": false
           }
         },
         "video_4": {
@@ -39,9 +54,11 @@
           "settings": {
             "caption": "Le avevano provate tutte!",
             "youtube_id": "ABASRSozoew",
+            "thumb_asset": "oasi-video-04.webp",
             "duration": "4:57",
-            "vertical": false,
-            "thumb_asset": "oasi-video-04.webp"
+            "video_url": "",
+            "embed_url": "",
+            "vertical": false
           }
         },
         "video_5": {
@@ -49,9 +66,11 @@
           "settings": {
             "caption": "Patologie ormonali",
             "youtube_id": "5-KkG6VhK1s",
+            "thumb_asset": "oasi-video-05.webp",
             "duration": "14:53",
-            "vertical": false,
-            "thumb_asset": "oasi-video-05.webp"
+            "video_url": "",
+            "embed_url": "",
+            "vertical": false
           }
         }
       },
@@ -63,19 +82,23 @@
         "video_5"
       ],
       "settings": {
-        "typ_url": "https://oasiormonale.com/pages/typ-richiesta-info",
         "variant_id": "linda",
         "host_name": "Linda",
         "host_role": "nutrizionista",
         "host_photo_asset": "oasi-host-linda.webp",
+        "host_section_title": "Chi sono io per dirti tutto questo?",
         "host_story_title": "Anch'io ho combattuto per anni con i chili di troppo.",
         "host_story": "<p>Ti capisco, perché anch'io sono una donna sposata e ho una figlia. Ho 52 anni e so quanto è facile mettere il proprio corpo all'ultimo posto, tra famiglia e impegni.</p><p>Per anni ho combattuto con i chili di troppo e soffro di insulino-resistenza. Volevo capire perché il mio corpo faticasse tanto, e ho scelto di dedicarmi alla nutrizione proprio per questo.</p><p>Ero farmacista, poi ho conseguito una seconda laurea in Nutrizione e mi sono specializzata nell'alimentazione al femminile: ciclo, fertilità, premenopausa e menopausa. Grazie a quegli studi ho trovato il modo di contrastare la mia insulino-resistenza con uno stile di vita ben preciso.</p><p>Da allora ho aiutato più di 100 donne a ritrovare un equilibrio nutrizionale nella vita di tutti i giorni. Ti racconto tutto questo perché, se anche tu pensi di aver già provato di tutto, spesso il pezzo che manca è quello ormonale, ed è da lì che parto con ogni donna che incontro.</p>",
         "host_facts": "Ex farmacista, con una seconda laurea in Nutrizione\nSpecializzata in nutrizione al femminile, dal ciclo alla menopausa\nPiù di 100 donne aiutate a ritrovare equilibrio\nRubrica mensile di nutrizione e stile di vita su Tusciaweb da tre anni",
         "hero_video_name": "Marcela",
+        "hero_video_url": "",
+        "hero_video_embed": "",
+        "hero_video_vertical": false,
+        "video_placeholders": false,
         "results_images": "oasi-risultato-01.webp\noasi-risultato-02.webp\noasi-risultato-03.webp\noasi-risultato-04.webp\noasi-risultato-05.webp\noasi-risultato-06.webp\noasi-risultato-07.webp\noasi-risultato-08.webp\noasi-risultato-09.webp\noasi-risultato-10.webp\noasi-risultato-11.webp\noasi-risultato-12.webp",
         "hero_result_image": "oasi-risultato-02.webp",
-        "video_placeholders": false,
-        "webhook_url": "https://services.leadconnectorhq.com/hooks/fNHShT4mk8mc6arRPhOz/webhook-trigger/b1c56c75-10f3-426f-af96-1aabc1eae82f"
+        "typ_url": "https://oasiormonale.com/pages/typ-richiesta-info",
+        "webhook_url": "https://services.leadconnectorhq.com/hooks/fNHShT4mk8mc6arRPhOz/webhook-trigger/YcsXSNDjVU1QOR44eQGT"
       }
     }
   },
