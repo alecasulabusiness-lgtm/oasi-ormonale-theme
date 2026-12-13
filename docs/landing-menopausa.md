@@ -42,7 +42,7 @@ Per cambiare un testo del copy comune: modificare `tools/landing-menopausa/secti
 | `video_placeholders` | Casella per l'anteprima: mostra i riquadri dei blocchi video anche senza link, con la scritta "Video in arrivo". Oggi è spenta nei due template, perché i riquadri hanno i video YouTube. Va spenta, o i link vanno inseriti, prima di mandare traffico |
 | `hero_result_image` | Foto prima e dopo nella prima schermata, sopra il pulsante. Compare solo finché non c'è un video. Nei template è `oasi-risultato-02.webp` |
 | `typ_url` | Pagina dopo l'invio. Predefinito `https://oasiormonale.com/pages/typ-richiesta-info` |
-| `webhook_url` | Webhook GoHighLevel. Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
+| `webhook_url` | Webhook GoHighLevel di questa pagina. Ogni template lo imposta in modo esplicito (oggi lo stesso indirizzo per Linda e Pamela). Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
 
 Se `host_name` non è impostato, la sezione mostra il blocco precedente con la storia della madre. Le due versioni di test non lo usano.
 
@@ -118,6 +118,40 @@ L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, cano
 - **Footer**: tolto il link ai Termini e condizioni. Restano Privacy e Cookie Policy.
 - **Tecnica**: CSS compilato (40 KB, prima Tailwind compilato nel browser a ogni visita), icone SVG incorporate (prima libreria da unpkg), `maximum-scale` e `user-scalable=no` tolti (impedivano lo zoom), reindirizzamento dopo l'invio con `location.assign` (prima `window.open('_top')`, che i browser possono bloccare), invio che prosegue dopo 3 secondi anche se il CRM è lento.
 - **Tracciamento**: eventi `oo_form_open` e `oo_form_submit` nel dataLayer, entrambi con il campo `variant`. Al CRM arrivano anche `variant`, `fbclid`, `fbp` e `fbc`, oltre a UTM e indirizzo.
+
+## Modulo e integrazione con GoHighLevel
+
+Il modulo invia un POST JSON al `webhook_url` della pagina (trigger "Inbound Webhook" del workflow GHL). Campi inviati:
+
+| Campo | Contenuto |
+| --- | --- |
+| `first_name`, `last_name`, `name` | Nome, cognome e nome completo (spazi ai bordi tolti) |
+| `email` | In minuscolo, senza spazi ai bordi |
+| `phone` | Normalizzato: senza spazi o simboli, `00` diventa `+`, senza prefisso si aggiunge `+39`. Il modulo accetta solo `+` seguito da 8-15 cifre |
+| `phone_raw` | Il numero come scritto dalla persona |
+| `source` | Sempre "Landing Page Menopausa" |
+| `funnel` | `percorso-linda` o `percorso-pamela`: è il campo con cui il workflow distingue le due pagine |
+| `variant` | `linda` o `pamela` |
+| `url`, `page_url` | Indirizzo della pagina, parametri compresi |
+| `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content` | Dall'indirizzo della pagina |
+| `fbclid`, `gclid`, `fbp`, `fbc` | Identificativi delle campagne Meta e Google |
+| `submitted_at` | Data e ora dell'invio (ISO 8601, UTC) |
+
+Comportamento dell'invio:
+
+- **Risposta positiva**: porta alla TYP (`typ_url`) con `utm_*`, `fbclid` e `gclid` aggiunti all'indirizzo.
+- **CRM lento**: dopo 3 secondi porta alla TYP comunque (la richiesta continua in background con `keepalive`).
+- **Errore del CRM (risposta non 2xx) o rete caduta**: resta sul modulo, riabilita il pulsante, mostra "Non siamo riusciti a inviare la richiesta. Controlla la connessione e riprova." e registra `oo_form_error` nel dataLayer. Prima l'errore veniva ignorato e la persona arrivava alla TYP senza che il lead fosse arrivato.
+- **Campo trappola `website`** (nascosto): se compilato, porta alla TYP senza chiamare il CRM.
+- **Doppio invio**: il pulsante resta disabilitato mentre la richiesta è in corso.
+
+Webhook separato per pagina: la sezione è la stessa, ma ogni template ha il suo `webhook_url`. Per avere due workflow GHL distinti basta creare un secondo trigger "Inbound Webhook", incollare il nuovo indirizzo in `templates/page.oasi-pamela.json` (o `page.oasi-linda.json`) e fare il push. Con un solo workflow, le due pagine si distinguono dal campo `funnel`.
+
+Verifiche fatte: prova locale con webhook simulato (200, 500, rete caduta, risposta in 6 secondi, campo trappola, telefono non valido) su entrambe le pagine; il preflight CORS dei due endpoint GHL noti (`OPTIONS`) risponde `access-control-allow-origin: *` con `POST` e intestazioni consentiti. Non è stato inviato nessun lead di prova al CRM.
+
+## Spazi tra le sezioni
+
+Spazi verticali ridotti per la lettura da telefono: sezioni da 64 a 48 px sopra e sotto (mobile), da 96 a 80 px (desktop), margini dei titoli e dei pulsanti in proporzione. Altezza della pagina a 390 px: da 14093 a 13577 px; a 1440 px: da 11678 a 11190 px.
 
 ## Da sapere prima di far partire il traffico
 

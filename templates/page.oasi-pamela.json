@@ -74,7 +74,8 @@
         "hero_video_name": "Marcela",
         "results_images": "oasi-risultato-01.webp\noasi-risultato-02.webp\noasi-risultato-03.webp\noasi-risultato-04.webp\noasi-risultato-05.webp\noasi-risultato-06.webp\noasi-risultato-07.webp\noasi-risultato-08.webp\noasi-risultato-09.webp\noasi-risultato-10.webp\noasi-risultato-11.webp\noasi-risultato-12.webp",
         "hero_result_image": "oasi-risultato-02.webp",
-        "video_placeholders": false
+        "video_placeholders": false,
+        "webhook_url": "https://services.leadconnectorhq.com/hooks/fNHShT4mk8mc6arRPhOz/webhook-trigger/b1c56c75-10f3-426f-af96-1aabc1eae82f"
       }
     }
   },

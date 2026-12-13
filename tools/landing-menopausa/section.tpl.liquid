@@ -70,7 +70,7 @@
     </video>
     <div class="absolute inset-0 bg-gradient-to-b from-[#1c1c1c]/40 via-[#1c1c1c]/70 to-[#1c1c1c] z-0 pointer-events-none"></div>
 
-    <div class="w-full max-w-7xl mx-auto px-5 sm:px-8 relative z-10 mt-4 lg:mt-0 mb-8 sm:mb-16 lg:mb-28">
+    <div class="w-full max-w-7xl mx-auto px-5 sm:px-8 relative z-10 mt-4 lg:mt-0 mb-6 sm:mb-12 lg:mb-24">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center w-full">
 
         <div class="flex flex-col gap-5 sm:gap-7 lg:gap-9 oo-reveal oo-active items-center lg:items-start text-center lg:text-left w-full">
@@ -146,9 +146,9 @@
 
   {%- if n_results > 0 -%}
   <!-- PROVE: carrellata prima e dopo -->
-  <section class="pt-6 pb-14 sm:pb-20 lg:pb-24 relative z-10 w-full" aria-labelledby="oo-results-title">
+  <section class="pt-4 pb-10 sm:pb-16 lg:pb-20 relative z-10 w-full" aria-labelledby="oo-results-title">
     <div class="w-full max-w-6xl mx-auto px-5 sm:px-6">
-      <div class="w-full text-center mb-8 sm:mb-12 oo-reveal flex flex-col items-center gap-3 sm:gap-4">
+      <div class="w-full text-center mb-6 sm:mb-10 oo-reveal flex flex-col items-center gap-3 sm:gap-4">
         <h2 id="oo-results-title" class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-white leading-tight m-0">Guarda cosa hanno ottenuto altre donne come te</h2>
         <p class="w-full max-w-2xl text-base sm:text-lg text-gray-300 leading-relaxed m-0">Sono foto vere, condivise da donne che hanno fatto il percorso Oasi Ormonale. Guardale una per una, con calma, e chiediti come ti sentiresti a vederti così.</p>
       </div>
@@ -174,7 +174,7 @@
       </div>
       <p class="w-full text-center text-xs sm:text-sm text-gray-400 mt-3 m-0">Scorri di lato e tocca una foto per ingrandirla.</p>
 
-      <div class="mt-10 sm:mt-12 flex justify-center w-full oo-reveal">
+      <div class="mt-8 sm:mt-10 flex justify-center w-full oo-reveal">
         <button type="button" data-oo-open class="oo-cta-premium text-sm sm:text-base lg:text-lg w-full sm:w-auto">Richiedi informazioni</button>
       </div>
     </div>
@@ -182,9 +182,9 @@
   {%- endif -%}
 
   <!-- 1. IL DOLORE (fisico): com'era prima, come ti vedi oggi -->
-  <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
+  <section class="py-12 sm:py-16 lg:py-20 relative z-10 w-full">
     <div class="w-full max-w-5xl mx-auto px-5 sm:px-6">
-      <h2 class="w-full text-2xl sm:text-4xl md:text-5xl font-serif text-center mb-10 sm:mb-16 lg:mb-20 leading-tight oo-reveal text-white">
+      <h2 class="w-full text-2xl sm:text-4xl md:text-5xl font-serif text-center mb-7 sm:mb-12 lg:mb-16 leading-tight oo-reveal text-white">
         Prima ti piacevi.
         <span class="oo-text-metallic italic drop-shadow-[0_0_10px_rgba(166,77,121,0.3)] block mt-2 md:mt-4">Oggi, forse, davanti allo specchio non ti piaci più.</span>
       </h2>
@@ -231,7 +231,7 @@
   </section>
 
   <!-- 2. ESPANSIONE DEL DOLORE: frustrazione, tentativi, solitudine -->
-  <section class="py-12 sm:py-16 lg:py-20 relative z-10 w-full">
+  <section class="py-9 sm:py-14 lg:py-16 relative z-10 w-full">
     <div class="w-full max-w-4xl mx-auto px-5 sm:px-6">
       <div class="oo-glass p-6 sm:p-10 lg:p-14 oo-reveal w-full flex flex-col gap-6 sm:gap-8 border-t-[3px] border-t-primary/60">
         <h2 class="w-full text-2xl sm:text-4xl font-serif text-white leading-tight m-0">E la sensazione è che, giorno dopo giorno, tutto diventi più difficile.</h2>
@@ -252,9 +252,9 @@
   </section>
 
   <!-- 3. RIBALTAMENTO: la luce in fondo al tunnel -->
-  <section class="py-16 sm:py-20 lg:py-28 px-5 sm:px-6 relative z-10 w-full">
+  <section class="py-12 sm:py-16 lg:py-24 px-5 sm:px-6 relative z-10 w-full">
     <div class="w-full max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-20 items-center w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center w-full">
 
         <div class="relative w-full h-[320px] sm:h-[420px] lg:h-full lg:min-h-[560px] rounded-3xl lg:rounded-[2rem] overflow-hidden oo-reveal border border-white/10 shadow-[0_0_40px_rgba(166,77,121,0.2)]">
           <img src="https://assets.cdn.filesafe.space/fNHShT4mk8mc6arRPhOz/media/69fcac9410ebaf037ecd39de.png" alt="Donna in menopausa serena e in forma" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center">
@@ -276,7 +276,7 @@
       </div>
 
       {%- if s.women_photo_1 != blank or s.women_photo_2 != blank or s.women_photo_3 != blank -%}
-        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-12 sm:mt-16 m-0 p-0 oo-reveal">
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-14 m-0 p-0 oo-reveal">
           {%- for foto in (1..3) -%}
             {%- assign chiave = 'women_photo_' | append: foto -%}
             {%- assign immagine = s[chiave] -%}
@@ -290,19 +290,19 @@
         </ul>
       {%- endif -%}
 
-      <div class="mt-12 sm:mt-16 flex justify-center w-full oo-reveal">
+      <div class="mt-8 sm:mt-14 flex justify-center w-full oo-reveal">
         <button type="button" data-oo-open class="oo-cta-premium text-sm sm:text-base lg:text-lg w-full sm:w-auto">Richiedi informazioni</button>
       </div>
     </div>
   </section>
 
   <!-- 4. LA PROMESSA: cosa cambia nella vita di ogni giorno -->
-  <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
+  <section class="py-12 sm:py-16 lg:py-20 relative z-10 w-full">
     <div class="w-full max-w-7xl mx-auto px-5 sm:px-6">
       <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-4 sm:mb-6 oo-reveal text-white m-0 leading-tight">
         In menopausa puoi essere in forma e sentirti energica.
       </h2>
-      <p class="w-full text-center text-gray-400 text-sm sm:text-base lg:text-lg oo-reveal mb-10 sm:mb-16 lg:mb-20 m-0 leading-relaxed">Ecco come possono cambiare le tue giornate.</p>
+      <p class="w-full text-center text-gray-400 text-sm sm:text-base lg:text-lg oo-reveal mb-7 sm:mb-12 lg:mb-16 m-0 leading-relaxed">Ecco come possono cambiare le tue giornate.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 w-full max-w-5xl mx-auto">
         <div class="oo-glass oo-glass-card p-6 sm:p-8 lg:p-10 oo-reveal border-t-[3px] border-t-transparent hover:border-t-primary w-full flex flex-col items-start text-left">
@@ -327,16 +327,16 @@
         </div>
       </div>
 
-      <div class="mt-12 sm:mt-16 flex justify-center w-full oo-reveal">
+      <div class="mt-8 sm:mt-14 flex justify-center w-full oo-reveal">
         <button type="button" data-oo-open class="oo-cta-premium text-sm sm:text-base lg:text-lg w-full sm:w-auto">Richiedi informazioni</button>
       </div>
     </div>
   </section>
 
   <!-- 5. IL MECCANISMO UNICO: solo qui entrano gli ormoni -->
-  <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
+  <section class="py-12 sm:py-16 lg:py-20 relative z-10 w-full">
     <div class="w-full max-w-5xl mx-auto px-5 sm:px-6 relative">
-      <div class="w-full text-center mb-12 md:mb-16 oo-reveal flex flex-col items-center">
+      <div class="w-full text-center mb-8 md:mb-14 oo-reveal flex flex-col items-center">
         <i class="ph-fill ph-dna text-primaryLight text-4xl sm:text-5xl mb-4 sm:mb-6 opacity-80 shrink-0"></i>
         <p class="w-full text-sm sm:text-lg lg:text-xl font-light text-gray-300 mb-4 sm:mb-6 m-0 leading-relaxed">Perché diete e allenamenti classici spesso non bastano.</p>
         <h2 class="w-full text-2xl sm:text-4xl md:text-5xl font-serif text-white leading-tight mb-6 sm:mb-8 m-0">
@@ -347,7 +347,7 @@
         </p>
       </div>
 
-      <div class="flex flex-col gap-6 sm:gap-8 relative z-10 w-full mb-12 sm:mb-16 oo-reveal">
+      <div class="flex flex-col gap-6 sm:gap-8 relative z-10 w-full mb-8 sm:mb-14 oo-reveal">
         <div class="oo-glass p-6 sm:p-8 rounded-3xl relative overflow-hidden w-full flex flex-col md:flex-row items-center gap-6 sm:gap-8 shadow-lg bg-gradient-to-br from-[#2a1b22] to-transparent">
           <div class="flex-1 w-full text-center md:text-left z-10 border-b md:border-b-0 md:border-r border-white/5 pb-6 md:pb-0 md:pr-6">
             <span class="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-400 text-xs tracking-widest uppercase font-semibold mb-3 sm:mb-4">Cosa cambia nel corpo</span>
@@ -394,11 +394,11 @@
   </section>
 
   <!-- 6. LA SOLUZIONE: chi sono io, come funziona, garanzia -->
-  <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
+  <section class="py-12 sm:py-16 lg:py-20 relative z-10 w-full">
     <div class="w-full max-w-6xl mx-auto px-5 sm:px-6">
       {%- if s.host_name != blank and host_img != blank -%}
         {%- assign host_facts = s.host_facts | newline_to_br | split: '<br />' -%}
-        <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-10 sm:mb-14 oo-reveal text-white m-0 leading-tight">
+        <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-7 sm:mb-12 oo-reveal text-white m-0 leading-tight">
           {{ s.host_section_title | default: 'Chi sono io per dirti tutto questo?' | escape }}
         </h2>
 
@@ -426,7 +426,7 @@
           </div>
         </div>
       {%- else -%}
-      <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-10 sm:mb-14 oo-reveal text-white m-0 leading-tight">
+      <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-7 sm:mb-12 oo-reveal text-white m-0 leading-tight">
         Ecco perché nasce <span class="oo-text-metallic italic font-bold">Oasi Ormonale.</span>
       </h2>
 
@@ -456,11 +456,11 @@
       </div>
       {%- endif -%}
 
-      <div class="w-full text-center mt-16 sm:mt-24 mb-8 sm:mb-12 oo-reveal flex flex-col items-center">
+      <div class="w-full text-center mt-12 sm:mt-20 mb-6 sm:mb-10 oo-reveal flex flex-col items-center">
         <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif text-white leading-tight m-0">Come funziona il percorso</h3>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 oo-reveal w-full mb-14 sm:mb-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 oo-reveal w-full mb-10 sm:mb-16">
         <div class="oo-glass p-6 sm:p-8 flex flex-col gap-4 items-start text-left">
           <div class="flex flex-wrap items-center gap-3">
             <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 text-white font-bold">1</div>
@@ -487,7 +487,7 @@
         </div>
       </div>
 
-      <div class="relative overflow-hidden oo-reveal w-full rounded-3xl border-2 border-primary/60 bg-gradient-to-br from-[#3a1a2a] via-[#241b20] to-[#1c1c1c] p-6 sm:p-10 lg:p-14 flex flex-col items-center gap-8 sm:gap-10 shadow-[0_0_60px_rgba(166,77,121,0.3)]">
+      <div class="relative overflow-hidden oo-reveal w-full rounded-3xl border-2 border-primary/60 bg-gradient-to-br from-[#3a1a2a] via-[#241b20] to-[#1c1c1c] p-6 sm:p-10 lg:p-14 flex flex-col items-center gap-6 sm:gap-8 shadow-[0_0_60px_rgba(166,77,121,0.3)]">
         <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] rounded-full bg-primary/15 blur-[90px] pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative z-10 w-full flex flex-col items-center text-center gap-4 sm:gap-5">
@@ -499,7 +499,7 @@
 
       </div>
 
-      <div class="mt-10 sm:mt-14 flex justify-center w-full oo-reveal">
+      <div class="mt-8 sm:mt-12 flex justify-center w-full oo-reveal">
         <button type="button" data-oo-open class="oo-cta-premium text-sm sm:text-base lg:text-lg w-full sm:w-auto">Richiedi informazioni</button>
       </div>
     </div>
@@ -507,10 +507,10 @@
 
   <!-- PROVE: testimonianze video (blocchi dell'editor: YouTube o file su GoHighLevel) -->
   {%- if show_slots -%}
-  <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
+  <section class="py-12 sm:py-16 lg:py-20 relative z-10 w-full">
     <div class="w-full max-w-5xl mx-auto px-5 sm:px-6">
       <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-4 sm:mb-6 oo-reveal text-white m-0 leading-tight">“Ho già provato di tutto. Come posso fidarmi?”</h2>
-      <p class="w-full text-center text-gray-400 text-sm sm:text-base lg:text-lg oo-reveal flex flex-col sm:flex-row justify-center items-center gap-2 m-0 mb-10 sm:mb-14">
+      <p class="w-full text-center text-gray-400 text-sm sm:text-base lg:text-lg oo-reveal flex flex-col sm:flex-row justify-center items-center gap-2 m-0 mb-7 sm:mb-12">
         <i class="ph-fill ph-eyes text-xl sm:text-2xl text-primary shrink-0"></i> Ascolta le donne che hanno scelto Oasi Ormonale. Sono cinque raccolte di testimonianze: inizia da quella che preferisci.
       </p>
     </div>
@@ -559,9 +559,9 @@
   {%- endif -%}
 
   <!-- FAQ e richiesta finale -->
-  <section class="py-16 sm:py-20 md:py-24 lg:py-28 relative z-10 border-t border-white/5 w-full">
+  <section class="py-12 sm:py-16 md:py-20 lg:py-24 relative z-10 border-t border-white/5 w-full">
     <div class="w-full max-w-4xl mx-auto px-5 sm:px-6 text-center">
-      <div class="mb-16 sm:mb-20 flex flex-col gap-5 sm:gap-6 oo-reveal w-full items-center">
+      <div class="mb-12 sm:mb-16 flex flex-col gap-5 sm:gap-6 oo-reveal w-full items-center">
         <h2 class="w-full text-3xl sm:text-4xl lg:text-5xl font-serif text-white leading-tight m-0">Vuoi sapere se il percorso è adatto a te?</h2>
         <p class="w-full text-sm sm:text-base lg:text-lg text-gray-300 font-light max-w-2xl mx-auto m-0 leading-relaxed">Lascia i tuoi dati: una specialista di Oasi Ormonale ti ricontatta, ti spiega come funziona e valuta con te il tuo caso.</p>
         <div class="pt-2 flex justify-center w-full">
@@ -570,7 +570,7 @@
       </div>
 
       <div class="text-left oo-reveal w-full flex flex-col items-center">
-        <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif text-center mb-10 sm:mb-12 text-white flex justify-center items-center gap-2 lg:gap-3 m-0">
+        <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif text-center mb-7 sm:mb-10 text-white flex justify-center items-center gap-2 lg:gap-3 m-0">
           <i class="ph-light ph-question text-primary shrink-0"></i> Domande frequenti
         </h3>
 
@@ -627,7 +627,7 @@
     </div>
   </section>
 
-  <footer class="w-full bg-[#1c1c1c] border-t border-primary/20 pt-16 pb-10 relative z-10 overflow-hidden">
+  <footer class="w-full bg-[#1c1c1c] border-t border-primary/20 pt-12 pb-8 relative z-10 overflow-hidden">
     <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col items-center gap-8 relative z-10">
       <div class="flex flex-wrap justify-center gap-6 sm:gap-10 text-sm sm:text-base text-white font-light">
         <a href="https://www.iubenda.com/privacy-policy/12323298" target="_blank" rel="noopener noreferrer" class="text-white hover:text-primary transition-colors duration-300">Privacy Policy</a>
@@ -703,6 +703,7 @@
           </div>
         </div>
 
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
         <p id="oo-form-error" class="text-sm text-red-300 m-0 hidden" role="alert">Controlla i campi evidenziati e riprova.</p>
 
         <div class="w-full pt-2">
@@ -874,30 +875,65 @@
 
     // UTM e fbclid dall'indirizzo della pagina (la landing ora sta direttamente su Shopify, non più in un iframe).
     function getTrackingData() {
-      var t = { page_url: window.location.href, fbclid: '' };
+      var t = { page_url: window.location.href, fbclid: '', gclid: '' };
       UTM.forEach(function (k) { t[k] = ''; });
       try {
         var params = new URLSearchParams(window.location.search);
         UTM.forEach(function (k) { t[k] = params.get(k) || ''; });
         t.fbclid = params.get('fbclid') || '';
+        t.gclid = params.get('gclid') || '';
       } catch (e) {}
       return t;
     }
 
-    function setError(show) { errorBox.classList.toggle('hidden', !show); }
+    var ERR_CAMPI = 'Controlla i campi evidenziati e riprova.';
+    var ERR_INVIO = 'Non siamo riusciti a inviare la richiesta. Controlla la connessione e riprova.';
+    var DEFAULT_PREFIX = '+39';
+    var TRACK_KEYS = UTM.concat(['fbclid', 'gclid']);
+
+    function setError(show, text) {
+      if (text) errorBox.textContent = text;
+      errorBox.classList.toggle('hidden', !show);
+    }
+
+    // Numero in formato internazionale (+39...), come si aspetta il CRM.
+    function normalizePhone(raw) {
+      var s = String(raw || '').trim().replace(/[\s().\-\u00A0]/g, '');
+      if (/^00\d/.test(s)) s = '+' + s.slice(2);
+      if (s && s.charAt(0) !== '+') s = DEFAULT_PREFIX + s;
+      return s;
+    }
+
+    // Porta sulla thank you page i parametri di tracciamento, per non perdere l'attribuzione.
+    function buildTypUrl() {
+      try {
+        var u = new URL(TYP_URL, window.location.href);
+        var q = new URLSearchParams(window.location.search);
+        TRACK_KEYS.forEach(function (k) {
+          var v = q.get(k);
+          if (v && !u.searchParams.get(k)) u.searchParams.set(k, v);
+        });
+        return u.toString();
+      } catch (e) { return TYP_URL; }
+    }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (sending) return;
+      var tel = form.elements['telefono'];
+      tel.setCustomValidity(/^\+\d{8,15}$/.test(normalizePhone(tel.value)) ? '' : 'Numero di telefono non valido');
       var valid = form.checkValidity();
       Array.prototype.forEach.call(form.elements, function (el) {
         if (el.name) el.classList.toggle('!border-red-400', !el.checkValidity());
       });
-      if (!valid) { setError(true); form.reportValidity(); return; }
+      if (!valid) { setError(true, ERR_CAMPI); form.reportValidity(); return; }
+      // Campo trappola per i bot: se compilato, finto invio senza chiamare il CRM.
+      if (form.elements['website'] && form.elements['website'].value) { window.location.assign(buildTypUrl()); return; }
       setError(false);
       sending = true;
 
       var btn = form.querySelector('button[type="submit"]');
+      var btnOriginal = btn.innerHTML;
       btn.innerHTML = '<svg class="ph-svg animate-spin" aria-hidden="true"><use href="#ph-bold-spinner"></use></svg> Invio in corso...';
       btn.disabled = true;
       btn.style.opacity = '0.7';
@@ -906,17 +942,20 @@
       var t = getTrackingData();
       var fbp = readCookie('_fbp'), fbc = readCookie('_fbc');
       var payload = {
-        first_name: d.get('nome'),
-        last_name: d.get('cognome'),
-        name: d.get('nome') + ' ' + d.get('cognome'),
-        email: d.get('email'),
-        phone: d.get('telefono'),
+        first_name: String(d.get('nome')).trim(),
+        last_name: String(d.get('cognome')).trim(),
+        name: String(d.get('nome')).trim() + ' ' + String(d.get('cognome')).trim(),
+        email: String(d.get('email')).trim().toLowerCase(),
+        phone: normalizePhone(d.get('telefono')),
+        phone_raw: String(d.get('telefono')).trim(),
         source: 'Landing Page Menopausa',
+        funnel: VARIANT ? 'percorso-' + VARIANT : 'percorso',
         url: t.page_url,
         page_url: t.page_url,
         utm_source: t.utm_source, utm_medium: t.utm_medium, utm_campaign: t.utm_campaign, utm_term: t.utm_term, utm_content: t.utm_content,
-        fbclid: t.fbclid, fbp: fbp, fbc: fbc,
-        variant: VARIANT
+        fbclid: t.fbclid, gclid: t.gclid, fbp: fbp, fbc: fbc,
+        variant: VARIANT,
+        submitted_at: new Date().toISOString()
       };
 
       // Il CRM legge anche i parametri in query, come prima.
@@ -930,13 +969,28 @@
       function goToThankYou() {
         if (done) return;
         done = true;
-        window.location.assign(TYP_URL);
+        window.location.assign(buildTypUrl());
       }
-      // Si va avanti appena il CRM risponde, o dopo 3 secondi se è lento: la richiesta resta comunque in corso (keepalive).
+      // Se il CRM risponde con un errore, o la rete cade, la persona resta sul modulo e può riprovare.
+      function fail(err) {
+        if (done) return;
+        console.error('Invio al CRM:', err);
+        track('oo_form_error', { error: String(err && err.message || err) });
+        btn.innerHTML = btnOriginal;
+        btn.disabled = false;
+        btn.style.opacity = '';
+        sending = false;
+        setError(true, ERR_INVIO);
+      }
+      // Se il CRM è solo lento, dopo 3 secondi si va avanti: la richiesta resta in corso (keepalive).
       var timer = setTimeout(goToThankYou, 3000);
       fetch(url.toString(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
-        .catch(function (err) { console.error('Invio al CRM:', err); })
-        .then(function () { clearTimeout(timer); goToThankYou(); });
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          clearTimeout(timer);
+          goToThankYou();
+        })
+        .catch(function (err) { clearTimeout(timer); fail(err); });
     });
 
     function reveal() {
