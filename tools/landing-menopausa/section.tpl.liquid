@@ -1,8 +1,8 @@
 {% comment %}
   Section contract.
-  Landing page per le campagne Meta: hero con promessa e videotestimonianza, dolore fisico, ribaltamento, promessa,
-  meccanismo ormonale, "Chi sono io" della front woman, passaggi del percorso, video testimonianze, FAQ, richiesta
-  di informazioni. I video sono file o pagine ospitati su GoHighLevel (nessun incorporamento da Google Drive).
+  Landing page per le campagne Meta: hero con promessa e videotestimonianza, carrellata prima e dopo, dolore fisico,
+  ribaltamento, promessa, meccanismo ormonale, "Chi sono io" della front woman, passaggi del percorso, garanzia
+  Soddisfatti o Rimborsati, video testimonianze, FAQ, richiesta di informazioni. I video sono file o pagine ospitati su GoHighLevel (nessun incorporamento da Google Drive).
   Il modulo invia i dati al webhook di GoHighLevel e porta alla thank you page. Foto, indirizzo del webhook e
   della thank you page si cambiano dall'editor del tema. Il CSS sta in assets/oasi-lp-percorso.css
   (generato con Tailwind da tools/landing-menopausa/build.py: non modificarlo a mano).
@@ -29,6 +29,15 @@
       assign n_video = n_video | plus: 1
     endif
   endfor
+  assign results_lines = s.results_images | newline_to_br | split: '<br />'
+  assign n_results = 0
+  for riga in results_lines
+    assign riga_pulita = riga | strip
+    if riga_pulita != blank
+      assign n_results = n_results | plus: 1
+    endif
+  endfor
+  assign hero_result = s.hero_result_image | strip
 -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +72,6 @@
 
           <p class="w-full text-base sm:text-lg lg:text-xl text-gray-200 font-light leading-relaxed max-w-xl">
             Entra nel <strong class="text-white font-semibold">primo percorso in Italia specializzato in dimagrimento per donne in menopausa</strong>.
-            Oltre 4.000 donne hanno scelto Oasi Ormonale.
           </p>
 
         </div>
@@ -81,6 +89,13 @@
               </div>
               <figcaption class="text-sm text-gray-400 m-0">
                 <span class="text-white font-semibold">{{ hero_name | escape }}</span>, percorso Oasi Ormonale. <span class="block sm:inline">I risultati variano da persona a persona.</span>
+              </figcaption>
+            {%- elsif hero_result != blank -%}
+              <div class="w-full max-w-[240px] sm:max-w-[280px] mx-auto rounded-2xl overflow-hidden border border-white/10 bg-[#f6ede4] shadow-lg">
+                <img src="{{ hero_result | asset_url }}" alt="Prima e dopo di una donna del percorso Oasi Ormonale" width="900" height="1200" decoding="async" class="block w-full h-auto">
+              </div>
+              <figcaption class="text-sm text-gray-300 text-center m-0">
+                Una donna del percorso Oasi Ormonale. <span class="block sm:inline">I risultati variano da persona a persona.</span>
               </figcaption>
             {%- endif -%}
             <div class="w-full pt-1">
@@ -124,6 +139,43 @@
     </div>
   </section>
 
+  {%- if n_results > 0 -%}
+  <!-- PROVE: carrellata prima e dopo -->
+  <section class="pt-6 pb-14 sm:pb-20 lg:pb-24 relative z-10 w-full" aria-labelledby="oo-results-title">
+    <div class="w-full max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="w-full text-center mb-8 sm:mb-12 oo-reveal flex flex-col items-center gap-3 sm:gap-4">
+        <h2 id="oo-results-title" class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-white leading-tight m-0">Alcuni risultati reali</h2>
+        <p class="w-full max-w-2xl text-base sm:text-lg text-gray-300 leading-relaxed m-0">Sono donne che hanno fatto il percorso Oasi Ormonale e hanno scelto di condividere le loro foto. I risultati variano da persona a persona.</p>
+      </div>
+
+      <div class="relative w-full oo-reveal">
+        <button type="button" data-oo-car-prev class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 p-3.5 items-center justify-center rounded-full bg-black/70 border border-white/20 text-white hover:bg-primary transition-colors disabled:opacity-30 disabled:cursor-default" aria-label="Foto precedenti"><i class="ph-bold ph-caret-left text-xl"></i></button>
+        <ul data-oo-car class="flex w-full overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-5 pb-4 custom-scrollbar" aria-label="Foto prima e dopo">
+          {%- assign ris_i = 0 -%}
+          {%- for riga in results_lines -%}
+            {%- assign nome_file = riga | strip -%}
+            {%- if nome_file != blank -%}
+              {%- assign ris_i = ris_i | plus: 1 -%}
+              <li class="shrink-0 snap-start w-[76%] sm:w-[44%] lg:w-[30%]">
+                <button type="button" data-oo-lb-open="{{ ris_i | minus: 1 }}" class="relative block w-full p-0 rounded-2xl overflow-hidden border border-white/10 bg-[#f6ede4] cursor-zoom-in" aria-label="Ingrandisci il risultato {{ ris_i }} di {{ n_results }}">
+                  <img src="{{ nome_file | asset_url }}" alt="Prima e dopo di una donna del percorso Oasi Ormonale, risultato {{ ris_i }}" width="900" height="1200" loading="lazy" decoding="async" class="block w-full h-auto">
+                  <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#4b1c22]/85 text-white flex items-center justify-center" aria-hidden="true"><i class="ph-bold ph-magnifying-glass-plus text-lg"></i></span>
+                </button>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        <button type="button" data-oo-car-next class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 p-3.5 items-center justify-center rounded-full bg-black/70 border border-white/20 text-white hover:bg-primary transition-colors disabled:opacity-30 disabled:cursor-default" aria-label="Foto successive"><i class="ph-bold ph-caret-right text-xl"></i></button>
+      </div>
+      <p class="w-full text-center text-xs sm:text-sm text-gray-400 mt-3 m-0">Scorri di lato e tocca una foto per ingrandirla.</p>
+
+      <div class="mt-10 sm:mt-12 flex justify-center w-full oo-reveal">
+        <button type="button" data-oo-open class="oo-cta-premium text-sm sm:text-base lg:text-lg w-full sm:w-auto">Richiedi informazioni</button>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
   <!-- 1. IL DOLORE (fisico): com'era prima, come ti vedi oggi -->
   <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
     <div class="w-full max-w-5xl mx-auto px-5 sm:px-6">
@@ -149,7 +201,7 @@
           <ul class="relative z-10 flex flex-col gap-4 sm:gap-6 text-gray-200 text-sm sm:text-base w-full m-0 p-0 leading-relaxed">
             <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-check text-green-400 mt-1 shrink-0 text-lg"></i><span class="w-full">si guardava allo specchio e si piaceva,</span></li>
             <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-check text-green-400 mt-1 shrink-0 text-lg"></i><span class="w-full">sceglieva un vestito senza farsi venire l'ansia,</span></li>
-            <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-check text-green-400 mt-1 shrink-0 text-lg"></i><span class="w-full italic font-serif text-base sm:text-lg">si sentiva bella, presente, a posto con sé stessa.</span></li>
+            <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-check text-green-400 mt-1 shrink-0 text-lg"></i><span class="w-full font-medium text-white">si sentiva bella, presente, a posto con sé stessa.</span></li>
           </ul>
         </div>
 
@@ -166,7 +218,7 @@
             <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-x text-primary/70 mt-1 shrink-0 text-lg"></i><span class="w-full">il gonfiore è diventato una costante,</span></li>
             <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-x text-primary/70 mt-1 shrink-0 text-lg"></i><span class="w-full">hai messo chili che non riesci a buttare giù,</span></li>
             <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-x text-primary/70 mt-1 shrink-0 text-lg"></i><span class="w-full">i vestiti non ti stanno come prima,</span></li>
-            <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-x text-primary/70 mt-1 shrink-0 text-lg"></i><span class="w-full italic">ti senti stanca, con meno energia, quasi invisibile.</span></li>
+            <li class="flex items-start justify-start gap-3 sm:gap-4 w-full"><i class="ph-bold ph-x text-primary/70 mt-1 shrink-0 text-lg"></i><span class="w-full font-medium text-white">ti senti stanca, con meno energia, quasi invisibile.</span></li>
           </ul>
         </div>
       </div>
@@ -184,12 +236,12 @@
         <div class="w-full">
           <p class="text-xs sm:text-sm font-semibold tracking-[0.15em] text-gray-400 uppercase mb-4 m-0">Forse ti è capitato di pensare:</p>
           <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 m-0 p-0">
-            <li class="px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-gray-200 font-serif italic text-sm sm:text-base">“Ho già provato di tutto.”</li>
-            <li class="px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-gray-200 font-serif italic text-sm sm:text-base">“Non ho il tempo di stare dietro a una dieta.”</li>
-            <li class="px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-gray-200 font-serif italic text-sm sm:text-base">“Ormai è l'età.”</li>
+            <li class="px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-white font-medium text-base">“Ho già provato di tutto.”</li>
+            <li class="px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-white font-medium text-base">“Non ho il tempo di stare dietro a una dieta.”</li>
+            <li class="px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-white font-medium text-base">“Ormai è l'età.”</li>
           </ul>
         </div>
-        <p class="w-full text-white font-serif text-lg sm:text-2xl leading-relaxed m-0 border-l-4 border-primary pl-4 sm:pl-6">Frustrazione, rassegnazione e solitudine sono sensazioni che tante donne descrivono in questa fase. Ti capiamo.</p>
+        <p class="w-full text-white font-medium text-lg sm:text-xl leading-relaxed m-0 border-l-4 border-primary pl-4 sm:pl-6">Frustrazione, rassegnazione e solitudine sono sensazioni che tante donne descrivono in questa fase. Ti capiamo.</p>
       </div>
     </div>
   </section>
@@ -210,7 +262,7 @@
             La menopausa può essere la tua <span class="oo-text-metallic font-bold italic drop-shadow-[0_0_15px_rgba(166,77,121,0.5)]">seconda giovinezza.</span>
           </h2>
           <p class="w-full text-base sm:text-lg lg:text-xl font-light text-gray-300 m-0 leading-relaxed">Una fase della vita con una soluzione, e una seconda primavera tutta da vivere.</p>
-          <div class="oo-glass p-6 sm:p-8 flex flex-col gap-4 sm:gap-5 text-sm sm:text-base lg:text-lg font-serif italic text-gray-200 shadow-xl border border-white/10 w-full text-left">
+          <div class="oo-glass p-6 sm:p-8 flex flex-col gap-4 sm:gap-5 text-base sm:text-lg lg:text-xl font-medium text-white shadow-xl border border-white/10 w-full text-left">
             <p class="w-full flex items-start gap-3 m-0"><i class="ph-fill ph-magic-wand text-primary text-xl sm:text-2xl mt-1 shrink-0"></i><span class="w-full leading-relaxed">Dentro di te la tua femminilità è ancora viva.</span></p>
             <p class="w-full flex items-start gap-3 m-0"><i class="ph-fill ph-dress text-primary text-xl sm:text-2xl mt-1 shrink-0"></i><span class="w-full leading-relaxed">Puoi tornare a piacerti allo specchio e a mettere i vestiti che ami.</span></p>
             <p class="w-full flex items-start gap-3 m-0"><i class="ph-fill ph-hands-clapping text-primary text-xl sm:text-2xl mt-1 shrink-0"></i><span class="w-full leading-relaxed">Puoi smettere di vivere il tuo corpo come un nemico.</span></p>
@@ -251,22 +303,22 @@
         <div class="oo-glass oo-glass-card p-6 sm:p-8 lg:p-10 oo-reveal border-t-[3px] border-t-transparent hover:border-t-primary w-full flex flex-col items-start text-left">
           <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/30 to-transparent border border-primary/40 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(166,77,121,0.3)] shrink-0"><i class="ph-light ph-sparkle text-3xl text-white shrink-0"></i></div>
           <h3 class="w-full text-lg lg:text-xl font-bold text-white mb-3 m-0 leading-tight">Una silhouette più armoniosa</h3>
-          <p class="w-full text-gray-400 leading-relaxed font-light text-sm sm:text-base m-0">Meno gonfiore e meno ritenzione, un addome più piatto. Il vestito che non mettevi più può tornare ad essere tra i tuoi preferiti.</p>
+          <p class="w-full text-gray-300 leading-relaxed font-light text-base m-0">Meno gonfiore e meno ritenzione, un addome più piatto. Il vestito che non mettevi più può tornare ad essere tra i tuoi preferiti.</p>
         </div>
         <div class="oo-glass oo-glass-card p-6 sm:p-8 lg:p-10 oo-reveal border-t-[3px] border-t-transparent hover:border-t-primary w-full flex flex-col items-start text-left" style="transition-delay: 100ms;">
           <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/30 to-transparent border border-primary/40 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(166,77,121,0.3)] shrink-0"><i class="ph-light ph-battery-charging text-3xl text-white shrink-0"></i></div>
           <h3 class="w-full text-lg lg:text-xl font-bold text-white mb-3 m-0 leading-tight">Più energia ogni giorno</h3>
-          <p class="w-full text-gray-400 leading-relaxed font-light text-sm sm:text-base m-0">Un sonno migliore e meno cali di energia nel pomeriggio. Ti svegli con più voglia di fare.</p>
+          <p class="w-full text-gray-300 leading-relaxed font-light text-base m-0">Un sonno migliore e meno cali di energia nel pomeriggio. Ti svegli con più voglia di fare.</p>
         </div>
         <div class="oo-glass oo-glass-card p-6 sm:p-8 lg:p-10 oo-reveal border-t-[3px] border-t-transparent hover:border-t-primary w-full flex flex-col items-start text-left">
           <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/30 to-transparent border border-primary/40 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(166,77,121,0.3)] shrink-0"><i class="ph-light ph-moon-stars text-3xl text-white shrink-0"></i></div>
           <h3 class="w-full text-lg lg:text-xl font-bold text-white mb-3 m-0 leading-tight">Caldane rare</h3>
-          <p class="w-full text-gray-400 leading-relaxed font-light text-sm sm:text-base m-0">Le caldane possono diventare un evento raro e sporadico, e smettere di essere una presenza fastidiosa nelle tue giornate.</p>
+          <p class="w-full text-gray-300 leading-relaxed font-light text-base m-0">Le caldane possono diventare un evento raro e sporadico, e smettere di essere una presenza fastidiosa nelle tue giornate.</p>
         </div>
         <div class="oo-glass oo-glass-card p-6 sm:p-8 lg:p-10 oo-reveal !border-primary/50 relative overflow-hidden bg-gradient-to-br from-black/40 to-[#2a1b22] w-full flex flex-col items-start text-left" style="transition-delay: 100ms;">
           <div class="w-14 h-14 rounded-2xl bg-primary/20 border border-primary/50 flex items-center justify-center mb-6 shadow-inner relative z-10 shrink-0"><i class="ph-light ph-heart text-3xl text-primary shrink-0"></i></div>
           <h3 class="w-full text-lg lg:text-xl font-bold text-white mb-3 relative z-10 m-0 leading-tight">Torni a piacerti</h3>
-          <p class="w-full text-gray-200 italic text-base lg:text-lg leading-relaxed relative z-10 font-serif m-0">Ti guardi allo specchio con il sorriso, scegli i vestiti che ami e ti senti di nuovo a tuo agio nel tuo corpo.</p>
+          <p class="w-full text-gray-100 font-medium text-base lg:text-lg leading-relaxed relative z-10 m-0">Ti guardi allo specchio con il sorriso, scegli i vestiti che ami e ti senti di nuovo a tuo agio nel tuo corpo.</p>
         </div>
       </div>
 
@@ -301,7 +353,7 @@
           </div>
           <div class="flex-1 w-full text-center md:text-left z-10 pt-4 md:pt-0 md:pl-6">
             <span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primaryLight text-xs tracking-widest uppercase font-semibold mb-3 sm:mb-4">Cosa può succedere</span>
-            <p class="text-sm sm:text-base font-light text-gray-300 leading-relaxed m-0"><strong class="text-white font-serif italic text-lg sm:text-2xl block mb-2">Il corpo cambia forma</strong>Più pancia, più gonfiore, e fatica a riconoscerti allo specchio.</p>
+            <p class="text-base font-light text-gray-300 leading-relaxed m-0"><strong class="text-white font-semibold text-lg sm:text-xl block mb-2">Il corpo cambia forma</strong>Più pancia, più gonfiore, e fatica a riconoscerti allo specchio.</p>
           </div>
         </div>
 
@@ -315,21 +367,21 @@
           </div>
           <div class="flex-1 w-full text-center md:text-left z-10 pt-4 md:pt-0 md:pl-6">
             <span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primaryLight text-xs tracking-widest uppercase font-semibold mb-3 sm:mb-4">Cosa può succedere</span>
-            <p class="text-sm sm:text-base font-light text-gray-300 leading-relaxed m-0"><strong class="text-white font-serif italic text-lg sm:text-2xl block mb-2">Sonno e umore ballerini</strong>Notti agitate, sudorazioni improvvise, un umore che oscilla.</p>
+            <p class="text-base font-light text-gray-300 leading-relaxed m-0"><strong class="text-white font-semibold text-lg sm:text-xl block mb-2">Sonno e umore ballerini</strong>Notti agitate, sudorazioni improvvise, un umore che oscilla.</p>
           </div>
         </div>
 
         <div class="oo-glass p-6 sm:p-8 rounded-3xl relative overflow-hidden w-full flex flex-col md:flex-row items-center gap-6 sm:gap-8 shadow-lg bg-gradient-to-br from-[#2a1b22] to-transparent">
           <div class="flex-1 w-full text-center md:text-left z-10 border-b md:border-b-0 md:border-r border-white/5 pb-6 md:pb-0 md:pr-6">
             <span class="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-400 text-xs tracking-widest uppercase font-semibold mb-3 sm:mb-4">Cosa cambia nel corpo</span>
-            <h3 class="text-lg sm:text-2xl font-serif text-white leading-tight m-0">Calo del testosterone <span class="text-primaryLight/70 italic text-sm sm:text-base font-sans font-light block md:inline mt-1 md:mt-0">(c'è anche in te)</span></h3>
+            <h3 class="text-lg sm:text-2xl font-serif text-white leading-tight m-0">Calo del testosterone <span class="text-primaryLight text-sm sm:text-base font-sans block md:inline mt-1 md:mt-0">(c'è anche in te)</span></h3>
           </div>
           <div class="w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center z-10 shrink-0" aria-hidden="true">
             <i class="ph-light ph-arrow-down md:hidden text-primary text-xl"></i><i class="ph-light ph-arrow-right hidden md:block text-primary text-xl"></i>
           </div>
           <div class="flex-1 w-full text-center md:text-left z-10 pt-4 md:pt-0 md:pl-6">
             <span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primaryLight text-xs tracking-widest uppercase font-semibold mb-3 sm:mb-4">Cosa può succedere</span>
-            <p class="text-sm sm:text-base font-light text-gray-300 leading-relaxed m-0"><strong class="text-white font-serif italic text-lg sm:text-2xl block mb-2">Energia e tono in calo</strong>Stanchezza costante, meno desiderio, meno voglia di fare.</p>
+            <p class="text-base font-light text-gray-300 leading-relaxed m-0"><strong class="text-white font-semibold text-lg sm:text-xl block mb-2">Energia e tono in calo</strong>Stanchezza costante, meno desiderio, meno voglia di fare.</p>
           </div>
         </div>
       </div>
@@ -337,8 +389,8 @@
       <div class="oo-glass p-6 sm:p-8 lg:p-10 oo-reveal w-full flex flex-col md:flex-row gap-6 md:gap-10 items-start border-l-4 border-l-primary">
         <div class="w-14 h-14 rounded-2xl bg-primary/20 border border-primary/50 flex items-center justify-center shrink-0"><i class="ph-light ph-fingerprint text-3xl text-primary shrink-0"></i></div>
         <div class="w-full">
-          <h3 class="text-xl sm:text-2xl font-serif text-white mb-3 m-0 leading-snug">Per questo il percorso parte dalla tua firma ormonale.</h3>
-          <p class="text-gray-300 font-light text-sm sm:text-base leading-relaxed m-0">Esami mirati (FSH, estradiolo, progesterone, DHEA e altri) ci dicono dove guardare. Da lì le specialiste costruiscono un piano nutrizionale pensato per la tua fase, con i cibi che parlano ai tuoi ormoni: fitoestrogeni, antinfiammatori, proteine e i nutrienti utili per le ossa.</p>
+          <h3 class="text-xl sm:text-2xl font-serif text-white mb-3 m-0 leading-snug">Per questo il percorso parte dalla tua firma ormonale, delineata dal medico.</h3>
+          <p class="text-gray-300 font-light text-base leading-relaxed m-0">Esami mirati (FSH, estradiolo, progesterone, DHEA e altri) dicono al medico dove guardare. Da lì la biologa nutrizionista costruisce un piano pensato per la tua fase, con i cibi che parlano ai tuoi ormoni: fitoestrogeni, antinfiammatori, proteine e i nutrienti utili per le ossa.</p>
         </div>
       </div>
     </div>
@@ -363,7 +415,7 @@
             {%- if s.host_story_title != blank -%}
               <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif text-white leading-tight m-0">{{ s.host_story_title | escape }}</h3>
             {%- endif -%}
-            <div class="w-full text-gray-300 font-light leading-relaxed text-base sm:text-lg [&_p+p]:mt-4 [&_strong]:text-white">{{ s.host_story }}</div>
+            <div class="w-full text-gray-200 leading-relaxed text-base sm:text-lg [&_p+p]:mt-4 [&_strong]:text-white">{{ s.host_story }}</div>
             {%- if s.host_facts != blank -%}
               <ul class="w-full flex flex-col gap-2.5 sm:gap-3 m-0 p-0 pt-5 sm:pt-6 border-t border-white/10">
                 {%- for fatto in host_facts -%}
@@ -401,7 +453,7 @@
               <p class="w-full text-lg sm:text-2xl font-serif text-white relative z-10 m-0 leading-relaxed">Con il Protocollo Oasi Ormonale <span class="oo-text-metallic font-bold text-2xl sm:text-4xl block mt-2">ha perso 51 kg.</span></p>
             </div>
             <p class="w-full m-0">Ha ritrovato l'energia e la voglia di sentirsi viva che non sentiva da anni, ed è tornata a piacersi.</p>
-            <p class="w-full font-serif italic text-lg sm:text-2xl text-white pt-5 sm:pt-6 border-t border-white/10 mt-2 m-0 leading-relaxed">Se mia madre, partendo dal punto in cui era arrivata, ce l'ha fatta, <span class="text-primary font-bold">puoi farcela anche tu.</span></p>
+            <p class="w-full font-semibold text-lg sm:text-xl text-white pt-5 sm:pt-6 border-t border-white/10 mt-2 m-0 leading-relaxed">Se mia madre, partendo dal punto in cui era arrivata, ce l'ha fatta, <span class="text-primary font-bold">puoi farcela anche tu.</span></p>
           </div>
         </div>
       </div>
@@ -411,28 +463,75 @@
         <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif text-white leading-tight m-0">Come funziona il percorso</h3>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 oo-reveal w-full mb-12 sm:mb-16">
-        <div class="oo-glass p-6 sm:p-8 flex flex-col gap-3 items-start text-left">
-          <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 text-white font-bold">1</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 oo-reveal w-full mb-14 sm:mb-20">
+        <div class="oo-glass p-6 sm:p-8 flex flex-col gap-4 items-start text-left">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 text-white font-bold">1</div>
+            <span class="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primaryLight text-xs tracking-widest uppercase font-semibold">Con il medico</span>
+          </div>
           <h4 class="text-base sm:text-lg font-bold text-white uppercase tracking-wider m-0 leading-snug">La tua firma ormonale</h4>
-          <p class="text-gray-400 text-sm sm:text-base font-light leading-relaxed m-0">Esami mirati e valutazione delle specialiste: da qui nasce un percorso costruito su di te.</p>
+          <p class="text-gray-300 text-base font-light leading-relaxed m-0">Partiamo dai tuoi esami ormonali. Il medico li analizza e delinea la tua firma ormonale: la fotografia di come funzionano oggi i tuoi ormoni, su cui si costruisce tutto il resto.</p>
         </div>
-        <div class="oo-glass p-6 sm:p-8 flex flex-col gap-3 items-start text-left">
-          <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 text-white font-bold">2</div>
+        <div class="oo-glass p-6 sm:p-8 flex flex-col gap-4 items-start text-left">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 text-white font-bold">2</div>
+            <span class="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primaryLight text-xs tracking-widest uppercase font-semibold">Con la nutrizionista</span>
+          </div>
           <h4 class="text-base sm:text-lg font-bold text-white uppercase tracking-wider m-0 leading-snug">Nutrizione ormonale</h4>
-          <p class="text-gray-400 text-sm sm:text-base font-light leading-relaxed m-0">Un piano sostenibile, che ti lascia sazia ed energica e ti chiede di sostituire, non di rinunciare.</p>
+          <p class="text-gray-300 text-base font-light leading-relaxed m-0">Sulla base della tua firma ormonale, la biologa nutrizionista costruisce il tuo piano alimentare. Cambi alcuni cibi con altri più adatti ai tuoi ormoni e resti sazia ed energica.</p>
         </div>
-        <div class="oo-glass p-6 sm:p-8 flex flex-col gap-3 items-start text-left">
-          <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 text-white font-bold">3</div>
-          <h4 class="text-base sm:text-lg font-bold text-white uppercase tracking-wider m-0 leading-snug">Supporto continuo</h4>
-          <p class="text-gray-400 text-sm sm:text-base font-light leading-relaxed m-0">Il team ti segue passo dopo passo e la community ti fa sentire accompagnata, senza orari fissi da rispettare.</p>
+        <div class="oo-glass p-6 sm:p-8 flex flex-col gap-4 items-start text-left">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 text-white font-bold">3</div>
+            <span class="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primaryLight text-xs tracking-widest uppercase font-semibold">Lungo il percorso</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-bold text-white uppercase tracking-wider m-0 leading-snug">Tracciamento delle tue fasi ormonali</h4>
+          <p class="text-gray-300 text-base font-light leading-relaxed m-0">Seguiamo come cambiano i tuoi ormoni nelle diverse fasi, anche in menopausa, e adattiamo il percorso a ogni cambiamento. Il team ti accompagna senza orari fissi da rispettare.</p>
         </div>
       </div>
 
-      <div class="oo-glass p-6 sm:p-8 lg:p-10 text-center border-t-[3px] border-t-primary/50 border-b-[3px] border-b-primary/50 relative overflow-hidden oo-reveal w-full flex flex-col items-center gap-3 sm:gap-4">
-        <i class="ph-fill ph-seal-check text-5xl sm:text-6xl text-primary drop-shadow-[0_0_10px_rgba(166,77,121,0.8)] shrink-0"></i>
-        <h3 class="w-full text-2xl sm:text-3xl font-serif text-white m-0">Fatti, non opinioni</h3>
-        <p class="w-full text-gray-300 max-w-2xl mx-auto leading-relaxed font-light text-sm sm:text-base m-0">Le dottoresse di Oasi Ormonale sanno sulla loro pelle cosa significa star male, investire soldi, tempo e speranze e non avere risultati. Per questo il percorso è coperto dalla garanzia “Soddisfatti o Rimborsati”: ti spieghiamo come funziona prima di iniziare.</p>
+      <div class="relative overflow-hidden oo-reveal w-full rounded-3xl border-2 border-primary/60 bg-gradient-to-br from-[#3a1a2a] via-[#241b20] to-[#1c1c1c] p-6 sm:p-10 lg:p-14 flex flex-col items-center gap-8 sm:gap-10 shadow-[0_0_60px_rgba(166,77,121,0.3)]">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] rounded-full bg-primary/15 blur-[90px] pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 w-full flex flex-col items-center text-center gap-4 sm:gap-5">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center shadow-[0_0_40px_rgba(166,77,121,0.55)] shrink-0"><i class="ph-fill ph-seal-check text-5xl sm:text-6xl text-primaryLight"></i></div>
+          <span class="inline-block px-4 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primaryLight text-xs sm:text-sm tracking-widest uppercase font-bold">La nostra garanzia</span>
+          <h3 class="w-full text-4xl sm:text-5xl lg:text-6xl font-serif text-white leading-tight m-0">Soddisfatti o <span class="oo-text-metallic font-bold">Rimborsati</span></h3>
+          <p class="w-full max-w-3xl text-base sm:text-lg lg:text-xl text-gray-100 leading-relaxed m-0">Le dottoresse di Oasi Ormonale sanno sulla loro pelle cosa significa star male, investire soldi, tempo e speranze e non avere risultati. Per questo il percorso ha una garanzia scritta, che si aggiunge a quella prevista dalla legge.</p>
+        </div>
+
+        <div class="relative z-10 w-full">
+          <p class="w-full text-center text-sm sm:text-base font-bold tracking-[0.15em] text-primaryLight uppercase mb-5 sm:mb-6 m-0">Come funziona, in tre passaggi</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full">
+            <div class="rounded-2xl bg-black/35 border border-white/10 p-5 sm:p-6 flex flex-col gap-3 text-left">
+              <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center shrink-0">1</div>
+              <h4 class="text-lg sm:text-xl font-bold text-white m-0 leading-snug">Ce lo dici entro 30 giorni</h4>
+              <p class="text-base text-gray-200 leading-relaxed m-0">Dopo aver ricevuto il tuo piano nutrizionale, ci scrivi cosa non ti convince. Bastano poche righe, anche in modo informale.</p>
+            </div>
+            <div class="rounded-2xl bg-black/35 border border-white/10 p-5 sm:p-6 flex flex-col gap-3 text-left">
+              <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center shrink-0">2</div>
+              <h4 class="text-lg sm:text-xl font-bold text-white m-0 leading-snug">Verifichiamo e correggiamo</h4>
+              <p class="text-base text-gray-200 leading-relaxed m-0">Entro 5 giorni lavorativi controlliamo se c'è un difetto. Se c'è, il piano viene rivisto gratuitamente con la biologa nutrizionista, fino a 2 volte.</p>
+            </div>
+            <div class="rounded-2xl bg-primary/15 border border-primary/50 p-5 sm:p-6 flex flex-col gap-3 text-left">
+              <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center shrink-0">3</div>
+              <h4 class="text-lg sm:text-xl font-bold text-white m-0 leading-snug">Se resti insoddisfatta, ti rimborsiamo</h4>
+              <p class="text-base text-gray-100 leading-relaxed m-0">Dopo le 2 revisioni gratuite, se sei ancora insoddisfatta hai diritto a un <strong class="text-white">rimborso parziale, proporzionato al pacchetto scelto</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 w-full rounded-2xl bg-black/35 border border-white/10 p-5 sm:p-7 text-left">
+          <p class="w-full text-sm sm:text-base font-bold tracking-[0.15em] text-primaryLight uppercase mb-4 m-0">Si applica quando</p>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 sm:gap-y-4 w-full">
+            <li class="flex items-start gap-3 text-base text-gray-100 leading-relaxed"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-xl"></i><span class="w-full">il piano nutrizionale non è personalizzato sulle informazioni che ci hai dato</span></li>
+            <li class="flex items-start gap-3 text-base text-gray-100 leading-relaxed"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-xl"></i><span class="w-full">il piano contiene errori gravi o non è realizzabile nella vita di tutti i giorni</span></li>
+            <li class="flex items-start gap-3 text-base text-gray-100 leading-relaxed"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-xl"></i><span class="w-full">il primo incontro non avviene nei tempi concordati</span></li>
+            <li class="flex items-start gap-3 text-base text-gray-100 leading-relaxed"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-xl"></i><span class="w-full">il supporto del team manca per più di 14 giorni consecutivi, o la piattaforma è fuori uso per più di 7 giorni</span></li>
+          </ul>
+        </div>
+
+        <p class="relative z-10 w-full max-w-3xl text-center text-xs sm:text-sm text-gray-400 leading-relaxed m-0">Garanzia commerciale volontaria, valida in aggiunta alla garanzia legale. Le condizioni complete ti vengono spiegate prima di iniziare.</p>
       </div>
 
       <div class="mt-10 sm:mt-14 flex justify-center w-full oo-reveal">
@@ -464,7 +563,7 @@
                   <video controls playsinline preload="metadata" data-oo-video="{{ titolo_video | escape }}" class="absolute inset-0 w-full h-full object-contain bg-black" src="{{ block.settings.video_url | strip | escape }}#t=0.1" aria-label="{{ titolo_video | escape }}"></video>
                 {%- endif -%}
               </div>
-              <p class="text-gray-200 font-serif italic text-xs sm:text-base lg:text-lg text-center leading-snug px-1 m-0">{{ titolo_video | escape }}</p>
+              <p class="text-gray-100 font-medium text-sm sm:text-base lg:text-lg text-center leading-snug px-1 m-0">{{ titolo_video | escape }}</p>
             </div>
           {%- endif -%}
         {%- endfor -%}
@@ -503,7 +602,7 @@
               <span class="text-sm sm:text-base lg:text-lg font-serif flex items-center gap-3"><i class="ph-fill ph-chart-line-down text-primary text-xl lg:text-2xl hidden md:block shrink-0"></i> E se non vedessi risultati?</span>
               <span class="relative ml-4 h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180 bg-black/50 rounded-full flex items-center justify-center p-1 border border-white/10"><i class="ph-bold ph-caret-down text-sm shrink-0"></i></span>
             </summary>
-            <div class="px-4 sm:px-5 lg:px-7 pb-4 sm:pb-5 lg:pb-7 text-gray-300 leading-relaxed font-light border-t border-white/5 pt-3 sm:pt-4 text-sm sm:text-base w-full text-left">Hai la garanzia “Soddisfatti o Rimborsati”. Quando ci contatti ti spieghiamo come funziona e a quali condizioni, prima di iniziare.</div>
+            <div class="px-4 sm:px-5 lg:px-7 pb-4 sm:pb-5 lg:pb-7 text-gray-300 leading-relaxed font-light border-t border-white/5 pt-3 sm:pt-4 text-sm sm:text-base w-full text-left">Hai la garanzia “Soddisfatti o Rimborsati”. Se entro 30 giorni dalla consegna del piano ci scrivi che qualcosa non va e verifichiamo un difetto, il piano viene rivisto gratuitamente, fino a 2 volte. Se resti insoddisfatta anche dopo le revisioni, hai diritto a un rimborso parziale, proporzionato al pacchetto scelto. Le condizioni complete ti vengono spiegate prima di iniziare.</div>
           </details>
 
           <details class="oo-glass group [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:bg-white/5 transition-colors border border-white/5 w-full text-left">
@@ -511,7 +610,7 @@
               <span class="text-sm sm:text-base lg:text-lg font-serif flex items-center gap-3"><i class="ph-fill ph-pizza text-primary text-xl lg:text-2xl hidden md:block shrink-0"></i> Ho paura di rinunciare a troppo</span>
               <span class="relative ml-4 h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180 bg-black/50 rounded-full flex items-center justify-center p-1 border border-white/10"><i class="ph-bold ph-caret-down text-sm shrink-0"></i></span>
             </summary>
-            <div class="px-4 sm:px-5 lg:px-7 pb-4 sm:pb-5 lg:pb-7 text-gray-300 leading-relaxed font-light border-t border-white/5 pt-3 sm:pt-4 text-sm sm:text-base w-full text-left">Ti chiediamo di sostituire, non di rinunciare. Il piano nutrizionale è costruito per essere sostenibile e non per farti sentire in punizione.</div>
+            <div class="px-4 sm:px-5 lg:px-7 pb-4 sm:pb-5 lg:pb-7 text-gray-300 leading-relaxed font-light border-t border-white/5 pt-3 sm:pt-4 text-sm sm:text-base w-full text-left">Ti chiediamo di sostituire alcuni cibi con altri più adatti ai tuoi ormoni. Il piano nutrizionale è costruito per essere sostenibile e per farti stare bene.</div>
           </details>
 
           <details class="oo-glass group [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:bg-white/5 transition-colors border border-white/5 w-full text-left">
@@ -558,6 +657,19 @@
       </div>
     </div>
   </footer>
+
+  {%- if n_results > 0 -%}
+  <div id="oo-lightbox" class="fixed inset-0 z-[9998] flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none invisible transition-[opacity,visibility] duration-300 w-full h-full" role="dialog" aria-modal="true" aria-label="Foto prima e dopo ingrandita" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/90 cursor-pointer" data-oo-lb-close></div>
+    <figure class="relative z-10 m-0 flex flex-col items-center max-h-full">
+      <img id="oo-lb-img" alt="" class="block max-h-[80vh] w-auto max-w-full rounded-xl bg-[#f6ede4] shadow-2xl">
+      <figcaption id="oo-lb-count" class="mt-3 text-sm text-gray-300"></figcaption>
+    </figure>
+    <button type="button" data-oo-lb-close class="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 p-3 rounded-full bg-black/70 border border-white/20 text-white hover:bg-primary transition-colors" aria-label="Chiudi"><i class="ph-bold ph-x text-xl"></i></button>
+    <button type="button" data-oo-lb-prev class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 p-3 sm:p-3.5 rounded-full bg-black/70 border border-white/20 text-white hover:bg-primary transition-colors" aria-label="Risultato precedente"><i class="ph-bold ph-caret-left text-xl"></i></button>
+    <button type="button" data-oo-lb-next class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 p-3 sm:p-3.5 rounded-full bg-black/70 border border-white/20 text-white hover:bg-primary transition-colors" aria-label="Risultato successivo"><i class="ph-bold ph-caret-right text-xl"></i></button>
+  </div>
+  {%- endif -%}
 
   <div id="cta-modal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 w-full h-full" role="dialog" aria-modal="true" aria-labelledby="oo-modal-title" aria-hidden="true">
     <div class="absolute inset-0 bg-black/80 backdrop-blur-md cursor-pointer" data-oo-close></div>
@@ -675,6 +787,82 @@
       if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') closeModal();
     });
 
+    // Carrellata prima e dopo: frecce e ingrandimento a schermo intero.
+    var track_ = app.querySelector('[data-oo-car]');
+    if (track_) {
+      var prevBtn = app.querySelector('[data-oo-car-prev]');
+      var nextBtn = app.querySelector('[data-oo-car-next]');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var updateArrows = function () {
+        if (prevBtn) prevBtn.disabled = track_.scrollLeft < 8;
+        if (nextBtn) nextBtn.disabled = track_.scrollLeft + track_.clientWidth >= track_.scrollWidth - 8;
+      };
+      var scrollTrack = function (dir) {
+        track_.scrollBy({ left: dir * track_.clientWidth * 0.85, behavior: reduceMotion ? 'auto' : 'smooth' });
+      };
+      if (prevBtn) prevBtn.addEventListener('click', function () { scrollTrack(-1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { scrollTrack(1); });
+      track_.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows);
+      updateArrows();
+    }
+
+    var lightbox = document.getElementById('oo-lightbox');
+    if (lightbox) {
+      var lbImg = document.getElementById('oo-lb-img');
+      var lbCount = document.getElementById('oo-lb-count');
+      var lbThumbs = Array.prototype.slice.call(app.querySelectorAll('[data-oo-lb-open]'));
+      var lbIndex = 0, lbOpener = null, lbStartX = null;
+
+      var lbShow = function (i) {
+        lbIndex = (i + lbThumbs.length) % lbThumbs.length;
+        var im = lbThumbs[lbIndex].querySelector('img');
+        lbImg.src = im.currentSrc || im.src;
+        lbImg.alt = im.alt;
+        lbCount.textContent = (lbIndex + 1) + ' di ' + lbThumbs.length;
+      };
+      var lbOpen = function (i, opener) {
+        lbOpener = opener;
+        lbShow(i);
+        lightbox.classList.remove('opacity-0', 'pointer-events-none', 'invisible');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.overflow = 'hidden';
+        track('oo_result_zoom', { result_index: lbIndex + 1 });
+        var closeBtn = lightbox.querySelector('button[data-oo-lb-close]');
+        if (closeBtn) setTimeout(function () { closeBtn.focus(); }, 60);
+      };
+      var lbClose = function () {
+        lightbox.classList.add('opacity-0', 'pointer-events-none', 'invisible');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.documentElement.style.overflow = '';
+        if (lbOpener && lbOpener.focus) lbOpener.focus();
+      };
+
+      lbThumbs.forEach(function (b, i) { b.addEventListener('click', function () { lbOpen(i, b); }); });
+      Array.prototype.forEach.call(lightbox.querySelectorAll('[data-oo-lb-close]'), function (b) { b.addEventListener('click', lbClose); });
+      lightbox.querySelector('[data-oo-lb-prev]').addEventListener('click', function () { lbShow(lbIndex - 1); });
+      lightbox.querySelector('[data-oo-lb-next]').addEventListener('click', function () { lbShow(lbIndex + 1); });
+      lightbox.addEventListener('touchstart', function (e) { lbStartX = e.changedTouches[0].clientX; }, { passive: true });
+      lightbox.addEventListener('touchend', function (e) {
+        if (lbStartX === null) return;
+        var dx = e.changedTouches[0].clientX - lbStartX;
+        lbStartX = null;
+        if (Math.abs(dx) > 50) lbShow(lbIndex + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      document.addEventListener('keydown', function (e) {
+        if (lightbox.getAttribute('aria-hidden') !== 'false') return;
+        if (e.key === 'Escape') lbClose();
+        else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+        else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+        else if (e.key === 'Tab') {
+          var f = lightbox.querySelectorAll('button');
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+    }
+
     var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
     function readCookie(name) {
@@ -788,6 +976,9 @@
     { "type": "text", "id": "hero_video_url", "label": "Link diretto al video (file .mp4 su GoHighLevel)", "info": "Libreria media di GoHighLevel: copia l'URL del file. Vuoto e senza codice di incorporamento: il video non compare." },
     { "type": "text", "id": "hero_video_embed", "label": "Oppure indirizzo da incorporare (iframe)", "info": "Solo il valore src dell'iframe fornito da GoHighLevel. Se compilato, ha la precedenza sul link diretto." },
     { "type": "checkbox", "id": "hero_video_vertical", "label": "Video verticale (9:16)", "default": false },
+    { "type": "header", "content": "Prima e dopo" },
+    { "type": "textarea", "id": "results_images", "label": "Carrellata: nomi dei file", "info": "Un nome per riga, nell'ordine in cui compaiono (es. oasi-risultato-01.webp, cartella assets del tema). Vuoto: la carrellata non compare. Usare solo foto con il consenso scritto della persona." },
+    { "type": "text", "id": "hero_result_image", "label": "Prima schermata: foto prima e dopo", "info": "Nome del file nel tema. Compare sopra il pulsante solo se non c'è un video. Vuoto: nessuna foto." },
     { "type": "header", "content": "Foto" },
     { "type": "image_picker", "id": "women_photo_1", "label": "Donna in forma, foto 1", "info": "Sezione \"Può essere la tua seconda giovinezza\". Vuoto: la fila di foto non compare." },
     { "type": "image_picker", "id": "women_photo_2", "label": "Donna in forma, foto 2" },

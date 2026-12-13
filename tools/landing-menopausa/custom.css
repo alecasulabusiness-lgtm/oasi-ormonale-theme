@@ -138,3 +138,6 @@ body:has(#oo-app) { background-color: #1c1c1c; }
   .oo-text-metallic, #wrapper-checked-press .marquee__group-press { animation: none !important; }
   .oo-reveal { transition: none; }
 }
+
+/* Leggibilità: il testo corrente usa Inter regular, non light (sul fondo scuro il light si assottiglia troppo). */
+#oo-app .font-light { font-weight: 400 !important; }

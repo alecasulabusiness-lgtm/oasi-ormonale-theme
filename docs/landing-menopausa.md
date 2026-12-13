@@ -22,6 +22,7 @@ Il vecchio indirizzo `/pages/typ-pa-menopausa` reindirizza (301) a quello nuovo.
 | `sections/oasi-landing-menopausa.liquid` | Markup, modulo e JavaScript. Generato: non si modifica a mano |
 | `assets/oasi-lp-percorso.css` | CSS compilato (utility Tailwind usate + stile personalizzato). Generato |
 | `assets/oasi-host-linda.webp`, `assets/oasi-host-pamela.webp` | Foto delle due front woman, ritagliate in 4:5 |
+| `assets/oasi-risultato-01.webp` … `oasi-risultato-12.webp` | Le 12 immagini prima e dopo (900×1200), ritagliate dalle storie Instagram con logo e didascalia di consenso |
 | `tools/landing-menopausa/` | Sorgenti e build: `section.tpl.liquid` (markup), `custom.css`, `tailwind.config.js`, `build.py` |
 
 Per cambiare un testo del copy comune: modificare `tools/landing-menopausa/section.tpl.liquid`, poi dalla stessa cartella `npm install` (una volta) e `python3 build.py`, quindi commit di sezione e CSS. Le storie delle due donne stanno invece nei template JSON o nell'editor del tema, senza build.
@@ -36,6 +37,8 @@ Per cambiare un testo del copy comune: modificare `tools/landing-menopausa/secti
 | `host_section_title` | Titolo della sezione. Predefinito "Chi sono io per dirti tutto questo?" |
 | `host_story_title`, `host_story`, `host_facts` | Titolo della scheda, testo in prima persona (rich text) ed elenco di fatti (uno per riga) |
 | `hero_video_name`, `hero_video_url`, `hero_video_embed`, `hero_video_vertical` | Videotestimonianza nella prima schermata (vedi sotto) |
+| `results_images` | Carrellata prima e dopo: un nome di file per riga, nell'ordine in cui compaiono (cartella `assets/`). Vuoto: la carrellata e l'ingrandimento non compaiono |
+| `hero_result_image` | Foto prima e dopo nella prima schermata, sopra il pulsante. Compare solo finché non c'è un video. Nei template è `oasi-risultato-02.webp` |
 | `typ_url` | Pagina dopo l'invio. Predefinito `https://oasiormonale.com/pages/typ-richiesta-info` |
 | `webhook_url` | Webhook GoHighLevel. Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
 
@@ -50,7 +53,7 @@ Ogni video si imposta in uno di due modi:
 - **Link diretto**: l'URL del file `.mp4` nella libreria media di GoHighLevel (formato `https://assets.cdn.filesafe.space/.../media/....mp4`). È la scelta consigliata, funziona bene anche su mobile.
 - **Indirizzo da incorporare**: solo il valore `src` di un iframe fornito da GoHighLevel. Se compilato ha la precedenza sul link diretto.
 
-Un video senza link né indirizzo non compare. Se non ce n'è nessuno la sezione sparisce, e nella prima schermata resta solo il pulsante.
+Un video senza link né indirizzo non compare. Se non ce n'è nessuno la sezione sparisce. Nella prima schermata, finché manca il video di Marcela, sopra il pulsante c'è una foto prima e dopo (`hero_result_image`); quando si inserisce il video, la foto sparisce da sola.
 
 | Dove | Chi | Formato |
 | --- | --- | --- |
@@ -61,17 +64,22 @@ I file sorgente sono nella cartella Drive `01_MENOPAUSA` (da qui vanno caricati 
 
 Evento nel dataLayer all'avvio di ogni video: `oo_video_play` con `video_name` e `variant`.
 
+## Carrellata prima e dopo
+
+Subito dopo la prima schermata: titolo "Alcuni risultati reali", carosello orizzontale con scorrimento a scatti (dita su mobile, frecce su desktop) e pulsante "Richiedi informazioni". Toccando una foto si apre a schermo intero, con frecce, tasti freccia, Esc, swipe e ritorno del focus. Evento nel dataLayer all'apertura: `oo_result_zoom` con `result_index` e `variant`. Le immagini portano già nel file la dicitura "Foto condivise con consenso. I risultati variano da persona a persona.". Prima di pubblicare serve il consenso scritto di ogni persona fotografata, anche per l'uso in inserzioni Meta.
+
 ## Struttura (secondo l'analisi)
 
 | Blocco | Contenuto |
 | --- | --- |
-| Hero | Titolo in positivo ("Puoi sentirti Donna come non mai, anche in menopausa."), sub-titolo con riprova sociale, videotestimonianza, CTA "Richiedi informazioni", fascia stampa |
+| Hero | Titolo in positivo ("Puoi sentirti Donna come non mai, anche in menopausa."), sub-titolo, videotestimonianza (o foto prima e dopo finché manca il video), CTA "Richiedi informazioni", fascia stampa |
+| Prove visive | Carrellata di 12 prima e dopo con ingrandimento e CTA |
 | 1. Dolore fisico | Prima e oggi: gonfiore, chili, vestiti, stanchezza |
 | 2. Espansione del dolore | Frustrazione, tentativi falliti, solitudine, le frasi che si sentono |
 | 3. Ribaltamento | La menopausa come seconda giovinezza, la femminilità ancora viva, foto di donne |
 | 4. Promessa | Quattro risultati nella vita di ogni giorno |
 | 5. Meccanismo unico | Perché diete e allenamenti classici spesso non bastano, firma ormonale |
-| 6. Soluzione | "Chi sono io per dirti tutto questo?": foto e storia in prima persona della front woman, "Come funziona il percorso" (tre passaggi), garanzia |
+| 6. Soluzione | "Chi sono io per dirti tutto questo?": foto e storia in prima persona della front woman, "Come funziona il percorso" (1 firma ormonale delineata dal medico, 2 nutrizione ormonale con la biologa nutrizionista, 3 tracciamento delle fasi ormonali, anche in menopausa), garanzia "Soddisfatti o Rimborsati" in un riquadro grande con tre passaggi e i casi in cui si applica |
 | Prove e chiusura | Quattro video testimonianza, richiesta finale, FAQ |
 
 ## Fonte delle storie
@@ -93,7 +101,10 @@ L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, cano
 - **Prima schermata**: tolti la riga "Protocollo Oasi Ormonale per la menopausa" e il tondo con la presentatrice. La frase scritta di Erika è sostituita da una videotestimonianza.
 - **Team**: tolta la sezione con le tre professioniste (Sara Pierucci, Rosa Irene, Alessia Migliore).
 - **Video**: i testimonial YouTube e i player di Drive sono sostituiti da video ospitati su GoHighLevel. Tolta la testimonianza sull'endometriosi (cita una patologia e un esito).
-- **Garanzia**: non dice più "100% senza domande": rimanda alla garanzia "Soddisfatti o Rimborsati" e alle condizioni.
+- **Garanzia**: non dice più "100% senza domande". Il riquadro "Fatti, non opinioni" è diventato un blocco grande "Soddisfatti o Rimborsati", con il testo che segue l'articolo 7 dei Termini V3: segnalazione entro 30 giorni dalla consegna del piano, verifica entro 5 giorni lavorativi, fino a 2 revisioni gratuite, poi rimborso parziale e proporzionato al pacchetto scelto. Elenca anche i casi oggettivi in cui si applica (art. 7.2). Non rimanda ai Termini.
+- **Leggibilità**: il corsivo con grazie (Playfair) resta solo nei titoli. I testi correnti (le tre frasi del ribaltamento, le frasi tra virgolette, le voci dell'elenco prima e oggi, i sottotitoli dei blocchi, le didascalie dei video) sono in Inter non corsivo, più grandi e con più contrasto. Nel CSS il peso `font-light` vale 400 invece di 300 per tutto il testo corrente della landing.
+- **Sub-titolo della prima schermata**: tolta la frase "Oltre 4.000 donne hanno scelto Oasi Ormonale.".
+- **Come funziona**: passaggio 1 "La tua firma ormonale" con il medico che la delinea, passaggio 2 "Nutrizione ormonale", passaggio 3 "Tracciamento delle tue fasi ormonali" (al posto di "Supporto continuo"). La chiusura del blocco "meccanismo" è allineata (firma ormonale delineata dal medico, piano costruito dalla biologa nutrizionista).
 - **FAQ**: tolti i rischi cardiovascolari, osteoporosi e declino cognitivo dalla risposta sui 50 anni.
 - **Footer**: tolto il link ai Termini e condizioni. Restano Privacy e Cookie Policy.
 - **Tecnica**: CSS compilato (40 KB, prima Tailwind compilato nel browser a ogni visita), icone SVG incorporate (prima libreria da unpkg), `maximum-scale` e `user-scalable=no` tolti (impedivano lo zoom), reindirizzamento dopo l'invio con `location.assign` (prima `window.open('_top')`, che i browser possono bloccare), invio che prosegue dopo 3 secondi anche se il CRM è lento.
@@ -102,7 +113,7 @@ L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, cano
 ## Da sapere prima di far partire il traffico
 
 1. **Video su GoHighLevel**: vanno caricati nella libreria media e i link inseriti nei template (vedi sopra). Finché mancano, le pagine non mostrano nessun video.
-2. **Garanzia e Termini**: la landing prometteva il rimborso al 100%; l'articolo 7 dei Termini V3 prevede revisioni gratuite e poi un rimborso parziale e proporzionato. Vanno allineati prima di tornare a promettere il 100%.
+2. **Garanzia e Termini**: il nome "Soddisfatti o Rimborsati" fa pensare a un rimborso totale. L'articolo 7 dei Termini V3 prevede invece revisioni gratuite del piano e poi un rimborso parziale e proporzionato, e la landing lo dice in chiaro. Se si vuole promettere di più, va cambiato prima l'articolo 7, poi la pagina.
 3. **Meta e GTM**: gli script arrivano dal container GTM dell'app XO Insert Code come sulle altre pagine. I tag Meta devono avere come trigger i nuovi indirizzi (`/pages/percorso-linda`, `/pages/percorso-pamela`, oppure una regola `/pages/percorso-`) e un evento sulla pagina dopo l'invio (`/pages/typ-richiesta-info`).
 4. **Pagina dopo l'invio**: è la versione GemPages della TYP, con il copyright 2025 ancora nel piè di pagina.
-5. **Affermazioni da validare**: "primo percorso in Italia", "oltre 4.000 donne" (già sul sito), i risultati raccontati nei video. Sono dichiarazioni verificabili da chi controlla la pubblicità (AGCM, provider di pagamento): serve documentazione. Vale anche per "più di 100 donne aiutate" di Linda.
+5. **Affermazioni da validare**: "primo percorso in Italia", "oltre 4.000 donne" (tolta da questa pagina, ma ancora altrove sul sito), i risultati raccontati nei video. Sono dichiarazioni verificabili da chi controlla la pubblicità (AGCM, provider di pagamento): serve documentazione. Vale anche per "più di 100 donne aiutate" di Linda.
