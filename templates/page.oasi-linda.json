@@ -10,7 +10,8 @@
             "caption": "Menopausa",
             "youtube_id": "CAtA63rWwBs",
             "duration": "25:39",
-            "vertical": false
+            "vertical": false,
+            "thumb_asset": "oasi-video-01.webp"
           }
         },
         "video_2": {
@@ -19,7 +20,8 @@
             "caption": "Perdita di peso",
             "youtube_id": "QA3YsY100EM",
             "duration": "9:50",
-            "vertical": false
+            "vertical": false,
+            "thumb_asset": "oasi-video-02.webp"
           }
         },
         "video_3": {
@@ -28,7 +30,8 @@
             "caption": "Fame emotiva",
             "youtube_id": "d4xvYo5HoBo",
             "duration": "7:02",
-            "vertical": false
+            "vertical": false,
+            "thumb_asset": "oasi-video-03.webp"
           }
         },
         "video_4": {
@@ -37,7 +40,8 @@
             "caption": "Le avevano provate tutte!",
             "youtube_id": "ABASRSozoew",
             "duration": "4:57",
-            "vertical": false
+            "vertical": false,
+            "thumb_asset": "oasi-video-04.webp"
           }
         },
         "video_5": {
@@ -46,7 +50,8 @@
             "caption": "Patologie ormonali",
             "youtube_id": "5-KkG6VhK1s",
             "duration": "14:53",
-            "vertical": false
+            "vertical": false,
+            "thumb_asset": "oasi-video-05.webp"
           }
         }
       },
