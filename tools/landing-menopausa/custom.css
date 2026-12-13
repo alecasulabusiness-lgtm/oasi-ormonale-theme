@@ -1,0 +1,140 @@
+/* Landing Protocollo menopausa: stile personalizzato (le utility Tailwind sono generate dalla build).
+   Rispetto alla versione precedente: CTA senza effetto lampo e senza pulsazione, per un target timido e diffidente. */
+
+body:has(#oo-app) { background-color: #1c1c1c; }
+
+#oo-app {
+  background-color: #1c1c1c !important;
+  color: #f3f4f6 !important;
+  font-family: 'Inter', sans-serif !important;
+  text-align: left !important;
+  width: 100% !important;
+  position: relative !important;
+  overflow-x: hidden !important;
+  line-height: 1.5 !important;
+  -webkit-font-smoothing: antialiased !important;
+  display: block !important;
+}
+#oo-app *, #oo-app *::before, #oo-app *::after { box-sizing: border-box !important; }
+
+#oo-app p, #oo-app h1, #oo-app h2, #oo-app h3, #oo-app h4, #oo-app h5, #oo-app span, #oo-app div {
+  margin: 0;
+  padding: 0;
+  letter-spacing: normal;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+#oo-app h1, #oo-app h2, #oo-app h3, #oo-app h4, #oo-app .font-serif { font-family: 'Playfair Display', serif !important; }
+#oo-app h1 { font-family: 'Inter', sans-serif !important; }
+#oo-app ul, #oo-app ol { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+#oo-app li { margin: 0 !important; padding: 0 !important; text-align: left !important; }
+#oo-app a { color: inherit !important; text-decoration: none !important; }
+#oo-app a.underline { text-decoration: underline !important; }
+#oo-app svg, #oo-app img { flex-shrink: 0 !important; display: inline-block; }
+#oo-app input, #oo-app button, #oo-app textarea, #oo-app form {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  font-family: 'Inter', sans-serif !important;
+  outline: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  line-height: normal !important;
+  box-shadow: none !important;
+}
+#oo-app input:focus-visible, #oo-app button:focus-visible, #oo-app summary:focus-visible { outline: 2px solid #d675a4 !important; outline-offset: 2px !important; }
+
+/* Il tema Horizon ha classi con lo stesso nome di quelle di Tailwind: .grid (griglia a 14 colonne con aree
+   nominate) e .flex (con un gap suo). Dentro la landing valgono solo le utility di Tailwind. */
+#oo-app .grid { grid-template-areas: none; }
+#oo-app .flex { gap: 0; }
+
+/* Icone Phosphor incorporate come SVG: seguono il colore e la dimensione del testo. */
+.ph-svg { width: 1em; height: 1em; fill: currentColor; display: inline-block; vertical-align: -0.125em; }
+
+.oo-glass {
+  background: rgba(40, 40, 40, 0.25) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2) !important;
+  border-radius: 1.5rem !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.oo-glass-card:hover {
+  background: rgba(166, 77, 121, 0.1) !important;
+  border-color: rgba(166, 77, 121, 0.3) !important;
+  transform: translateY(-4px) !important;
+}
+@media (min-width: 1024px) { .oo-glass-card:hover { transform: translateY(-8px) !important; } }
+
+.oo-cta-premium {
+  background: linear-gradient(135deg, #8b3a62 0%, #c45b8e 50%, #8b3a62 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: 0 8px 25px rgba(166, 77, 121, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9999px !important;
+  transition: box-shadow 0.3s ease, transform 0.3s ease !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  padding: 1.1rem 2.25rem !important;
+  line-height: 1.2 !important;
+}
+.oo-cta-premium:hover {
+  box-shadow: 0 10px 30px rgba(166, 77, 121, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+.oo-text-metallic {
+  background: linear-gradient(135deg, #a64d79 0%, #d675a4 25%, #f9cce1 50%, #d675a4 75%, #a64d79 100%) !important;
+  background-size: 200% auto !important;
+  color: transparent !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  animation: oo-shine-metallic 5s linear infinite !important;
+  padding-bottom: 0.15em !important;
+  padding-right: 0.1em !important;
+}
+@keyframes oo-shine-metallic { to { background-position: 200% center; } }
+
+.oo-reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1); }
+.oo-reveal.oo-active { opacity: 1; transform: translateY(0); }
+
+.custom-scrollbar::-webkit-scrollbar { height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; margin: 0 20px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(166, 77, 121, 0.4); border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(166, 77, 121, 0.8); }
+
+/* Fascia stampa */
+#wrapper-checked-press { position: relative; width: 100%; overflow: hidden; }
+#wrapper-checked-press .marquee-press { display: flex; overflow: hidden !important; user-select: none; gap: 50px; position: relative; background: rgba(0, 0, 0, 0); }
+#wrapper-checked-press .marquee__group-press {
+  flex-shrink: 0; display: flex; align-items: center; justify-content: space-around; gap: 50px; min-width: 100%;
+  animation: scroll-x-press 45s linear infinite; padding-block: 8px;
+}
+.marquee__group-press img { height: 25px; width: auto; filter: brightness(0) invert(1) opacity(0.6); transition: filter 0.3s ease, transform 0.3s ease; }
+.marquee__group-press img:hover { filter: brightness(0) invert(1) opacity(1); transform: scale(1.05); }
+@media only screen and (min-width: 768px) {
+  .marquee__group-press img { height: 35px; }
+  #wrapper-checked-press .marquee__group-press { padding-block: 20px; }
+}
+#wrapper-checked-press .marquee-press::before, #wrapper-checked-press .marquee-press::after {
+  content: ''; position: absolute; top: 0; width: 80px; height: 100%; z-index: 1; pointer-events: none;
+}
+#wrapper-checked-press .marquee-press::before { left: 0; background: linear-gradient(to right, #1c1c1c 0%, rgba(28, 28, 28, 0) 100%); }
+#wrapper-checked-press .marquee-press::after { right: 0; background: linear-gradient(to left, #1c1c1c 0%, rgba(28, 28, 28, 0) 100%); }
+@keyframes scroll-x-press { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .oo-text-metallic, #wrapper-checked-press .marquee__group-press { animation: none !important; }
+  .oo-reveal { transition: none; }
+}
