@@ -1,0 +1,73 @@
+{
+  "layout": "theme.oasi-legal",
+  "sections": {
+    "main": {
+      "type": "oasi-landing-menopausa",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "drive_id": "1umn33A4gPk00gCtFRmdTIImgoxCS5hXt",
+            "caption": "La storia di Marcela",
+            "vertical": false
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "drive_id": "1Py8Cc6gt2MAmYWcXghACi0TmmRspg4W5",
+            "caption": "La storia di Luisa",
+            "vertical": true
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "drive_id": "1bX9vFbxHeGODtueeiQ7iGuhT6vqh66mZ",
+            "caption": "La storia di Simona",
+            "vertical": true
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "drive_id": "1IHCq1BUYwm3dNPIHBP9l0tKSE8KctIJ5",
+            "caption": "La storia di Lauda",
+            "vertical": true
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "drive_id": "11zWgP84eaeOLALy1lYgpQISWEZ9RhfPz",
+            "caption": "La storia di Monica",
+            "vertical": true
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5"
+      ],
+      "settings": {
+        "typ_url": "https://oasiormonale.com/pages/typ-richiesta-info",
+        "variant_id": "linda",
+        "host_name": "Linda",
+        "host_role": "nutrizionista",
+        "host_photo_asset": "oasi-host-linda.webp",
+        "host_face_x": 51,
+        "host_face_y": 27,
+        "host_zoom": 2.1,
+        "host_story_title": "Per anni ho combattuto contro i chili di troppo.",
+        "host_story": "<p>Ho 52 anni, sono nata a Catania e vivo a Viterbo. Sono sposata e ho una figlia di 11 anni.</p><p>Ho scelto di dedicarmi alla nutrizione proprio per questo: ho sempre combattuto contro i chili di troppo e soffro di insulino-resistenza. Grazie ai miei studi ho trovato il modo di contrastarla con uno stile di vita ben preciso.</p><p>Sono un'ex farmacista, ho conseguito una seconda laurea in Nutrizione e mi sono specializzata nella nutrizione al femminile: ciclo, fertilità, premenopausa e menopausa. Ho aiutato più di 100 donne a ritrovare un equilibrio nutrizionale nella vita di tutti i giorni.</p>",
+        "host_facts": "Ex farmacista, con una seconda laurea in Nutrizione\nSpecializzata in nutrizione al femminile, fino alla menopausa\nPiù di 100 donne aiutate a ritrovare equilibrio\nRubrica mensile di nutrizione e stile di vita su Tusciaweb da tre anni\nRiceve nel suo studio a Viterbo"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

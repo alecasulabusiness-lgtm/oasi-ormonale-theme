@@ -6,12 +6,23 @@
   della thank you page si cambiano dall'editor del tema. Il CSS sta in assets/oasi-lp-menopausa.css
   (generato con Tailwind da tools/landing-menopausa/build.py: non modificarlo a mano).
   @example
-  <!-- Template page.oasi-landing-menopausa, pagina "menopausa" -->
+  <!-- Template page.oasi-linda o page.oasi-pamela, pagine percorso-linda e percorso-pamela -->
 {% endcomment %}
 {%- liquid
   assign s = section.settings
   assign typ_url = s.typ_url | default: 'https://oasiormonale.com/pages/typ-pa-menopausa'
   assign webhook_url = s.webhook_url | default: 'https://services.leadconnectorhq.com/hooks/fNHShT4mk8mc6arRPhOz/webhook-trigger/b1c56c75-10f3-426f-af96-1aabc1eae82f'
+  assign host_img = ''
+  if s.host_photo != blank
+    assign host_img = s.host_photo | image_url: width: 900
+  elsif s.host_photo_asset != blank
+    assign host_img = s.host_photo_asset | asset_url
+  endif
+  assign face_x = s.host_face_x | default: 50
+  assign face_y = s.host_face_y | default: 25
+  assign face_zoom = s.host_zoom | default: 2
+  assign face_dy = 40 | minus: face_y
+  assign face_dx = 50 | minus: face_x
 -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +32,7 @@
 
 <!--SPRITE-->
 
-<div id="oo-app" class="antialiased selection:bg-primary selection:text-white relative w-full" data-typ-url="{{ typ_url | escape }}" data-webhook="{{ webhook_url | escape }}">
+<div id="oo-app" class="antialiased selection:bg-primary selection:text-white relative w-full" data-typ-url="{{ typ_url | escape }}" data-webhook="{{ webhook_url | escape }}" data-variant="{{ s.variant_id | escape }}">
 
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden w-full h-full" aria-hidden="true">
     <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px]"></div>
@@ -50,6 +61,18 @@
             Entra nel <strong class="text-white font-semibold">primo percorso in Italia specializzato in dimagrimento per donne in menopausa</strong>.
             Oltre 4.000 donne hanno scelto Oasi Ormonale.
           </p>
+
+          {%- if s.host_name != blank and host_img != blank -%}
+            <div class="flex items-center gap-3 sm:gap-4 pt-1">
+              <span class="relative block w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full overflow-hidden border-2 border-primary/70 bg-white shrink-0 shadow-[0_0_20px_rgba(166,77,121,0.35)]">
+                <img src="{{ host_img }}" alt="{{ s.host_name | escape }}" width="72" height="72" loading="eager" class="absolute inset-0 w-full h-full object-cover" style="transform-origin: {{ face_x }}% {{ face_y }}%; transform: translate({{ face_dx }}%, {{ face_dy }}%) scale({{ face_zoom }});">
+              </span>
+              <span class="flex flex-col text-left">
+                <span class="text-xs sm:text-sm font-semibold tracking-[0.15em] text-gray-400 uppercase">Con {{ s.host_name | escape }}</span>
+                <span class="text-sm sm:text-base text-gray-200 font-light leading-snug">{{ s.host_role | escape }}</span>
+              </span>
+            </div>
+          {%- endif -%}
         </div>
 
         <div class="flex flex-col w-full oo-reveal oo-active" style="transition-delay: 200ms;">
@@ -333,6 +356,36 @@
   <!-- 6. LA SOLUZIONE: Oasi Ormonale, team e community -->
   <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
     <div class="w-full max-w-6xl mx-auto px-5 sm:px-6">
+      {%- if s.host_name != blank and host_img != blank -%}
+        {%- assign host_facts = s.host_facts | newline_to_br | split: '<br />' -%}
+        <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-10 sm:mb-14 oo-reveal text-white m-0 leading-tight">
+          Ti presento <span class="oo-text-metallic italic font-bold">{{ s.host_name | escape }}.</span>
+        </h2>
+
+        <div class="oo-glass flex flex-col lg:flex-row overflow-hidden oo-reveal w-full rounded-3xl">
+          <div class="w-full lg:w-2/5 relative bg-white border-b lg:border-b-0 border-white/5">
+            <img src="{{ host_img }}" alt="{{ s.host_name | escape }}, {{ s.host_role | escape }}" width="800" height="1000" loading="lazy" class="block w-full h-auto lg:h-full lg:absolute lg:inset-0 object-cover object-top max-h-[560px] lg:max-h-none mx-auto">
+          </div>
+
+          <div class="w-full lg:w-3/5 p-6 sm:p-10 lg:p-14 flex flex-col justify-center relative z-20 bg-surface/50 backdrop-blur-md gap-5 sm:gap-6">
+            <p class="w-full text-xs sm:text-sm font-semibold tracking-[0.15em] text-primary uppercase m-0">{{ s.host_name | escape }}, {{ s.host_role | escape }}</p>
+            {%- if s.host_story_title != blank -%}
+              <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif text-white leading-tight m-0">{{ s.host_story_title | escape }}</h3>
+            {%- endif -%}
+            <div class="w-full text-gray-300 font-light leading-relaxed text-base sm:text-lg [&_p+p]:mt-4 [&_strong]:text-white">{{ s.host_story }}</div>
+            {%- if s.host_facts != blank -%}
+              <ul class="w-full flex flex-col gap-2.5 sm:gap-3 m-0 p-0 pt-5 sm:pt-6 border-t border-white/10">
+                {%- for fatto in host_facts -%}
+                  {%- assign fatto_pulito = fatto | strip -%}
+                  {%- if fatto_pulito != blank -%}
+                    <li class="flex items-start gap-3 text-sm sm:text-base text-gray-200"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-lg"></i><span class="w-full">{{ fatto_pulito | escape }}</span></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- else -%}
       <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-10 sm:mb-14 oo-reveal text-white m-0 leading-tight">
         Ecco perché nasce <span class="oo-text-metallic italic font-bold">Oasi Ormonale.</span>
       </h2>
@@ -361,6 +414,7 @@
           </div>
         </div>
       </div>
+      {%- endif -%}
 
       <div class="w-full text-center mt-16 sm:mt-24 mb-8 sm:mb-12 oo-reveal flex flex-col items-center">
         <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif mb-3 sm:mb-4 flex flex-col md:flex-row justify-center items-center gap-2 lg:gap-3 text-white leading-tight m-0">
@@ -426,7 +480,8 @@
     </div>
   </section>
 
-  <!-- PROVE: testimonianze video -->
+  <!-- PROVE: testimonianze video (blocchi dell'editor, file di Google Drive) -->
+  {%- if section.blocks.size > 0 -%}
   <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
     <div class="w-full max-w-5xl mx-auto px-5 sm:px-6">
       <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-4 sm:mb-6 oo-reveal text-white m-0 leading-tight">“Ho già provato di tutto. Come posso fidarmi?”</h2>
@@ -438,31 +493,21 @@
     <div class="relative w-full overflow-hidden oo-reveal max-w-7xl mx-auto">
       <div class="hidden md:block absolute left-0 top-0 bottom-0 w-8 sm:w-16 lg:w-24 bg-gradient-to-r from-[#1c1c1c] to-transparent z-20 pointer-events-none"></div>
       <div class="hidden md:block absolute right-0 top-0 bottom-0 w-8 sm:w-16 lg:w-24 bg-gradient-to-l from-[#1c1c1c] to-transparent z-20 pointer-events-none"></div>
-      <div class="flex flex-col md:flex-row md:overflow-x-auto gap-8 sm:gap-6 px-5 md:px-16 lg:px-24 md:snap-x md:snap-mandatory custom-scrollbar pb-6 pt-2">
-        <div class="md:snap-center shrink-0 w-full md:w-[480px] lg:w-[600px] flex flex-col gap-3 sm:gap-4 oo-glass p-3 sm:p-4 bg-[#252525]/30">
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-white/5"><iframe loading="lazy" class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/Ax3_aE1D3rk" title="Testimonianza: dal dietologo-poliziotto alla libertà" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <p class="text-gray-200 font-serif italic text-sm sm:text-base lg:text-lg text-center leading-snug px-2 m-0">Dal “dietologo-poliziotto” alla libertà: la mia trasformazione con Oasi Ormonale</p>
-        </div>
-        <div class="md:snap-center shrink-0 w-full md:w-[480px] lg:w-[600px] flex flex-col gap-3 sm:gap-4 oo-glass p-3 sm:p-4 bg-[#252525]/30">
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-white/5"><iframe loading="lazy" class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/rMPCQhE_7qM" title="Testimonianza di Cristina" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <p class="text-gray-200 font-serif italic text-sm sm:text-base lg:text-lg text-center leading-snug px-2 m-0">“Meno 6 kg e di nuovo taglia 42”: Cristina svela perché Oasi non è una dieta qualunque</p>
-        </div>
-        <div class="md:snap-center shrink-0 w-full md:w-[480px] lg:w-[600px] flex flex-col gap-3 sm:gap-4 oo-glass p-3 sm:p-4 bg-[#252525]/30">
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-white/5"><iframe loading="lazy" class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/R0xIBtepwII" title="Testimonianza di Monica" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <p class="text-gray-200 font-serif italic text-sm sm:text-base lg:text-lg text-center leading-snug px-2 m-0">“Da stanca e senza energie a rinata”: Monica ce l'ha fatta</p>
-        </div>
-        <div class="md:snap-center shrink-0 w-full md:w-[480px] lg:w-[600px] flex flex-col gap-3 sm:gap-4 oo-glass p-3 sm:p-4 bg-[#252525]/30">
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-white/5"><iframe loading="lazy" class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/WBmsVU_-_hA" title="Testimonianza di Alessia" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <p class="text-gray-200 font-serif italic text-sm sm:text-base lg:text-lg text-center leading-snug px-2 m-0">5 kg in un mese e una nuova me: Alessia racconta il suo viaggio con Oasi Ormonale</p>
-        </div>
-        <div class="md:snap-center shrink-0 w-full md:w-[480px] lg:w-[600px] flex flex-col gap-3 sm:gap-4 oo-glass p-3 sm:p-4 bg-[#252525]/30">
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-white/5"><iframe loading="lazy" class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/tv0aJ0pn9Qk" title="Testimonianza di Antonella" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <p class="text-gray-200 font-serif italic text-sm sm:text-base lg:text-lg text-center leading-snug px-2 m-0">-7 kg, -14 cm in vita e -13 cm sui fianchi, senza patire la fame: il percorso di Antonella</p>
-        </div>
+      <div class="flex flex-col md:flex-row md:overflow-x-auto gap-8 sm:gap-6 px-5 md:px-16 lg:px-24 md:snap-x md:snap-mandatory custom-scrollbar pb-6 pt-2 md:items-start">
+        {%- for block in section.blocks -%}
+          {%- assign titolo_video = block.settings.caption | default: 'Testimonianza Oasi Ormonale' -%}
+          <div {{ block.shopify_attributes }} class="md:snap-center shrink-0 w-full {% if block.settings.vertical %}max-w-[340px] mx-auto md:mx-0 md:w-[320px]{% else %}md:w-[560px] lg:w-[600px]{% endif %} flex flex-col gap-3 sm:gap-4 oo-glass p-3 sm:p-4 bg-[#252525]/30">
+            <div class="relative w-full {% if block.settings.vertical %}aspect-[9/16]{% else %}aspect-video{% endif %} rounded-xl overflow-hidden shadow-lg border border-white/5 bg-black">
+              <iframe loading="lazy" class="absolute top-0 left-0 w-full h-full" src="https://drive.google.com/file/d/{{ block.settings.drive_id | strip | escape }}/preview" title="{{ titolo_video | escape }}" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p class="text-gray-200 font-serif italic text-sm sm:text-base lg:text-lg text-center leading-snug px-2 m-0">{{ titolo_video | escape }}</p>
+          </div>
+        {%- endfor -%}
       </div>
       <p class="hidden md:flex text-center text-gray-400 text-xs sm:text-sm items-center justify-center gap-2 mt-4 m-0"><i class="ph-bold ph-arrows-left-right text-primary shrink-0"></i> Scorri per vederle tutte</p>
     </div>
   </section>
+  {%- endif -%}
 
   <!-- FAQ e richiesta finale -->
   <section class="py-16 sm:py-20 md:py-24 lg:py-28 relative z-10 border-t border-white/5 w-full">
@@ -621,12 +666,13 @@
     var errorBox = document.getElementById('oo-form-error');
     var TYP_URL = app.getAttribute('data-typ-url');
     var WEBHOOK = app.getAttribute('data-webhook');
+    var VARIANT = app.getAttribute('data-variant') || '';
     var lastFocus = null;
     var sending = false;
     window.dataLayer = window.dataLayer || [];
 
     function track(name, extra) {
-      var payload = { event: name, form_name: 'landing_menopausa' };
+      var payload = { event: name, form_name: 'landing_menopausa', variant: VARIANT };
       for (var k in extra) payload[k] = extra[k];
       window.dataLayer.push(payload);
     }
@@ -706,7 +752,8 @@
         url: t.page_url,
         page_url: t.page_url,
         utm_source: t.utm_source, utm_medium: t.utm_medium, utm_campaign: t.utm_campaign, utm_term: t.utm_term, utm_content: t.utm_content,
-        fbclid: t.fbclid, fbp: fbp, fbc: fbc
+        fbclid: t.fbclid, fbp: fbp, fbc: fbc,
+        variant: VARIANT
       };
 
       // Il CRM legge anche i parametri in query, come prima.
@@ -753,14 +800,38 @@
 {
   "name": "Oasi: landing menopausa",
   "settings": [
+    { "type": "header", "content": "Chi presenta la pagina" },
+    { "type": "text", "id": "variant_id", "label": "Nome della versione", "info": "Per il test: finisce nel dataLayer e nel CRM (es. linda, pamela)." },
+    { "type": "text", "id": "host_name", "label": "Nome", "info": "Vuoto: la pagina non mostra nessuna presentatrice e usa la storia di fondazione." },
+    { "type": "text", "id": "host_role", "label": "Ruolo" },
+    { "type": "image_picker", "id": "host_photo", "label": "Foto (dai File di Shopify)", "info": "Formato verticale 4:5. Se vuota si usa il file del campo sotto." },
+    { "type": "text", "id": "host_photo_asset", "label": "Foto: nome del file nel tema", "info": "Es. oasi-host-linda.webp (cartella assets del tema)." },
+    { "type": "range", "id": "host_face_x", "label": "Volto: posizione orizzontale", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50, "info": "Serve al tondo nella prima schermata." },
+    { "type": "range", "id": "host_face_y", "label": "Volto: posizione verticale", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 25 },
+    { "type": "range", "id": "host_zoom", "label": "Tondo: ingrandimento", "min": 1, "max": 4, "step": 0.1, "default": 2 },
+    { "type": "text", "id": "host_story_title", "label": "Storia: titolo" },
+    { "type": "richtext", "id": "host_story", "label": "Storia: testo" },
+    { "type": "textarea", "id": "host_facts", "label": "Dati in elenco", "info": "Una riga per ogni dato." },
     { "type": "header", "content": "Foto" },
     { "type": "image_picker", "id": "erika_photo", "label": "Foto prima e dopo di Erika", "info": "Compare sopra la sua frase. Da usare solo con il consenso scritto di Erika. Vuoto: resta solo la frase." },
     { "type": "image_picker", "id": "women_photo_1", "label": "Donna in forma, foto 1", "info": "Sezione \"Può essere la tua seconda giovinezza\". Vuoto: la fila di foto non compare." },
     { "type": "image_picker", "id": "women_photo_2", "label": "Donna in forma, foto 2" },
     { "type": "image_picker", "id": "women_photo_3", "label": "Donna in forma, foto 3" },
     { "type": "header", "content": "Modulo" },
-    { "type": "text", "id": "typ_url", "label": "Pagina dopo l'invio", "default": "https://oasiormonale.com/pages/typ-pa-menopausa", "info": "La thank you page deve essere pubblicata." },
+    { "type": "text", "id": "typ_url", "label": "Pagina dopo l'invio", "default": "https://oasiormonale.com/pages/typ-richiesta-info", "info": "La thank you page deve essere pubblicata." },
     { "type": "text", "id": "webhook_url", "label": "Webhook GoHighLevel", "default": "https://services.leadconnectorhq.com/hooks/fNHShT4mk8mc6arRPhOz/webhook-trigger/b1c56c75-10f3-426f-af96-1aabc1eae82f" }
-  ]
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video testimonianza",
+      "settings": [
+        { "type": "text", "id": "drive_id", "label": "ID del file su Google Drive", "info": "La parte tra /file/d/ e /view del link. Il file deve essere condiviso con chiunque abbia il link." },
+        { "type": "text", "id": "caption", "label": "Didascalia" },
+        { "type": "checkbox", "id": "vertical", "label": "Video verticale (9:16)", "default": true }
+      ]
+    }
+  ],
+  "max_blocks": 8
 }
 {% endschema %}

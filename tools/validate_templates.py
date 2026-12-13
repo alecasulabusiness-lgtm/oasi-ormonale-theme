@@ -15,7 +15,8 @@ TEMPLATES = [
     "templates/page.oasi-lavora-con-noi.json",
     "templates/page.oasi-legale.json",
     "templates/page.oasi-typ-setter.json",
-    "templates/page.oasi-landing-menopausa.json",
+    "templates/page.oasi-linda.json",
+    "templates/page.oasi-pamela.json",
     "sections/header-group.json",
     "sections/footer-group.json",
 ]
@@ -42,7 +43,8 @@ def check_value(setting, value, where, errors):
             errors.append(f"{where}: valore '{value}' non ammesso per {setting['id']} {allowed}")
     elif t == "range":
         lo, hi, step = setting["min"], setting["max"], setting.get("step", 1)
-        if not (isinstance(value, (int, float)) and lo <= value <= hi and (value - lo) % step == 0):
+        steps = (value - lo) / step if isinstance(value, (int, float)) else 0.5
+        if not (isinstance(value, (int, float)) and lo <= value <= hi and abs(steps - round(steps)) < 1e-9):
             errors.append(f"{where}: {setting['id']}={value} fuori da {lo}-{hi} passo {step}")
     elif t == "checkbox":
         if not isinstance(value, bool):
