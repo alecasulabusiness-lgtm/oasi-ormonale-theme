@@ -7,29 +7,46 @@
         "video_1": {
           "type": "video",
           "settings": {
-            "caption": "La storia di Luisa",
-            "vertical": true
+            "caption": "Menopausa",
+            "youtube_id": "CAtA63rWwBs",
+            "duration": "25:39",
+            "vertical": false
           }
         },
         "video_2": {
           "type": "video",
           "settings": {
-            "caption": "La storia di Simona",
-            "vertical": true
+            "caption": "Perdita di peso",
+            "youtube_id": "QA3YsY100EM",
+            "duration": "9:50",
+            "vertical": false
           }
         },
         "video_3": {
           "type": "video",
           "settings": {
-            "caption": "La storia di Lauda",
-            "vertical": true
+            "caption": "Fame emotiva",
+            "youtube_id": "d4xvYo5HoBo",
+            "duration": "7:02",
+            "vertical": false
           }
         },
         "video_4": {
           "type": "video",
           "settings": {
-            "caption": "La storia di Monica",
-            "vertical": true
+            "caption": "Le avevano provate tutte!",
+            "youtube_id": "ABASRSozoew",
+            "duration": "4:57",
+            "vertical": false
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "caption": "Patologie ormonali",
+            "youtube_id": "5-KkG6VhK1s",
+            "duration": "14:53",
+            "vertical": false
           }
         }
       },
@@ -37,7 +54,8 @@
         "video_1",
         "video_2",
         "video_3",
-        "video_4"
+        "video_4",
+        "video_5"
       ],
       "settings": {
         "typ_url": "https://oasiormonale.com/pages/typ-richiesta-info",
@@ -51,7 +69,7 @@
         "hero_video_name": "Marcela",
         "results_images": "oasi-risultato-01.webp\noasi-risultato-02.webp\noasi-risultato-03.webp\noasi-risultato-04.webp\noasi-risultato-05.webp\noasi-risultato-06.webp\noasi-risultato-07.webp\noasi-risultato-08.webp\noasi-risultato-09.webp\noasi-risultato-10.webp\noasi-risultato-11.webp\noasi-risultato-12.webp",
         "hero_result_image": "oasi-risultato-02.webp",
-        "video_placeholders": true
+        "video_placeholders": false
       }
     }
   },

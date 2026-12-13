@@ -2,7 +2,7 @@
   Section contract.
   Landing page per le campagne Meta: hero con promessa e videotestimonianza, carrellata prima e dopo, dolore fisico,
   ribaltamento, promessa, meccanismo ormonale, "Chi sono io" della front woman, passaggi del percorso, garanzia
-  Soddisfatta o Rimborsata, video testimonianze, FAQ, richiesta di informazioni. I video sono file o pagine ospitati su GoHighLevel (nessun incorporamento da Google Drive).
+  Soddisfatta o Rimborsata, video testimonianze, FAQ, richiesta di informazioni. I video sono file o pagine su GoHighLevel oppure video YouTube (nessun incorporamento da Google Drive).
   Il modulo invia i dati al webhook di GoHighLevel e porta alla thank you page. Foto, indirizzo del webhook e
   della thank you page si cambiano dall'editor del tema. Il CSS sta in assets/oasi-lp-percorso.css
   (generato con Tailwind da tools/landing-menopausa/build.py: non modificarlo a mano).
@@ -26,7 +26,7 @@
   assign n_video = 0
   assign n_slot = 0
   for block in section.blocks
-    if block.settings.video_url != blank or block.settings.embed_url != blank
+    if block.settings.video_url != blank or block.settings.embed_url != blank or block.settings.youtube_id != blank
       assign n_video = n_video | plus: 1
     endif
     assign n_slot = n_slot | plus: 1
@@ -96,7 +96,7 @@
                 {%- endif -%}
               </div>
               <figcaption class="text-sm text-gray-400 m-0">
-                <span class="text-white font-semibold">{{ hero_name | escape }}</span>, percorso Oasi Ormonale. <span class="block sm:inline">I risultati variano da persona a persona.</span>
+                <span class="text-white font-semibold">{{ hero_name | escape }}</span>, percorso Oasi Ormonale.
               </figcaption>
             {%- elsif hero_result != blank -%}
               <div class="w-full max-w-[240px] sm:max-w-[280px] mx-auto rounded-2xl overflow-hidden border border-white/10 bg-[#f6ede4] shadow-lg">
@@ -150,7 +150,7 @@
     <div class="w-full max-w-6xl mx-auto px-5 sm:px-6">
       <div class="w-full text-center mb-8 sm:mb-12 oo-reveal flex flex-col items-center gap-3 sm:gap-4">
         <h2 id="oo-results-title" class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-white leading-tight m-0">Guarda cosa hanno ottenuto altre donne come te</h2>
-        <p class="w-full max-w-2xl text-base sm:text-lg text-gray-300 leading-relaxed m-0">Sono foto vere, condivise da donne che hanno fatto il percorso Oasi Ormonale. Guardale una per una, con calma, e chiediti come ti sentiresti a vederti così. I risultati variano da persona a persona.</p>
+        <p class="w-full max-w-2xl text-base sm:text-lg text-gray-300 leading-relaxed m-0">Sono foto vere, condivise da donne che hanno fatto il percorso Oasi Ormonale. Guardale una per una, con calma, e chiediti come ti sentiresti a vederti così.</p>
       </div>
 
       <div class="relative w-full oo-reveal">
@@ -514,13 +514,13 @@
     </div>
   </section>
 
-  <!-- PROVE: testimonianze video (blocchi dell'editor, ospitati su GoHighLevel) -->
+  <!-- PROVE: testimonianze video (blocchi dell'editor: YouTube o file su GoHighLevel) -->
   {%- if show_slots -%}
   <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
     <div class="w-full max-w-5xl mx-auto px-5 sm:px-6">
       <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-4 sm:mb-6 oo-reveal text-white m-0 leading-tight">“Ho già provato di tutto. Come posso fidarmi?”</h2>
       <p class="w-full text-center text-gray-400 text-sm sm:text-base lg:text-lg oo-reveal flex flex-col sm:flex-row justify-center items-center gap-2 m-0 mb-10 sm:mb-14">
-        <svg class="ph-svg text-xl sm:text-2xl text-primary shrink-0" aria-hidden="true" focusable="false"><use href="#ph-fill-eyes"></use></svg> Ascolta le donne che hanno scelto Oasi Ormonale.
+        <svg class="ph-svg text-xl sm:text-2xl text-primary shrink-0" aria-hidden="true" focusable="false"><use href="#ph-fill-eyes"></use></svg> Cinque raccolte di testimonianze, divise per tema. Guarda quella che somiglia di più alla tua situazione.
       </p>
     </div>
 
@@ -529,13 +529,18 @@
         {%- for block in section.blocks -%}
           {%- assign titolo_video = block.settings.caption | default: 'Testimonianza Oasi Ormonale' -%}
           {%- assign ha_video = false -%}
-          {%- if block.settings.video_url != blank or block.settings.embed_url != blank -%}
+          {%- if block.settings.video_url != blank or block.settings.embed_url != blank or block.settings.youtube_id != blank -%}
             {%- assign ha_video = true -%}
           {%- endif -%}
           {%- if ha_video or s.video_placeholders -%}
-            <div {{ block.shopify_attributes }} class="{% if block.settings.vertical %}w-[calc(50%_-_0.375rem)] sm:w-[calc(50%_-_0.75rem)] lg:w-[calc(25%_-_1.125rem)]{% else %}w-full lg:w-[calc(50%_-_0.75rem)]{% endif %} flex flex-col gap-2.5 sm:gap-4 oo-glass p-2 sm:p-4 bg-[#252525]/30">
+            <div {{ block.shopify_attributes }} class="{% if block.settings.youtube_id != blank %}w-full md:w-[calc(50%_-_0.75rem)] lg:w-[calc(33.333%_-_1rem)]{% elsif block.settings.vertical %}w-[calc(50%_-_0.375rem)] sm:w-[calc(50%_-_0.75rem)] lg:w-[calc(25%_-_1.125rem)]{% else %}w-full lg:w-[calc(50%_-_0.75rem)]{% endif %} flex flex-col gap-2.5 sm:gap-4 oo-glass p-2 sm:p-4 bg-[#252525]/30">
               <div class="relative w-full {% if block.settings.vertical %}aspect-[9/16]{% else %}aspect-video{% endif %} rounded-xl overflow-hidden shadow-lg border border-white/5 bg-black">
-                {%- if block.settings.embed_url != blank -%}
+                {%- if block.settings.youtube_id != blank -%}
+                  <button type="button" data-oo-yt="{{ block.settings.youtube_id | strip | escape }}" data-oo-yt-name="{{ titolo_video | escape }}" class="absolute inset-0 w-full flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-[#3a1a2a] to-[#1c1c1c] text-center px-3 cursor-pointer border-0 p-0" aria-label="Guarda il video: {{ titolo_video | escape }}{% if block.settings.duration != blank %}, durata {{ block.settings.duration | escape }}{% endif %}">
+                    <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-primary border-2 border-white/30 flex items-center justify-center shadow-[0_0_40px_rgba(166,77,121,0.55)]" aria-hidden="true"><svg class="ph-svg text-4xl text-white" aria-hidden="true" focusable="false"><use href="#ph-fill-play"></use></svg></span>
+                    <span class="text-xs sm:text-sm text-gray-200 tracking-widest uppercase">Guarda il video{% if block.settings.duration != blank %} · {{ block.settings.duration | escape }}{% endif %}</span>
+                  </button>
+                {%- elsif block.settings.embed_url != blank -%}
                   <iframe loading="lazy" class="absolute inset-0 w-full h-full" src="{{ block.settings.embed_url | strip | escape }}" title="{{ titolo_video | escape }}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
                 {%- elsif block.settings.video_url != blank -%}
                   <video controls playsinline preload="metadata" data-oo-video="{{ titolo_video | escape }}" class="absolute inset-0 w-full h-full object-contain bg-black" src="{{ block.settings.video_url | strip | escape }}#t=0.1" aria-label="{{ titolo_video | escape }}"></video>
@@ -742,6 +747,22 @@
         if (sent) return;
         sent = true;
         track('oo_video_play', { video_name: v.getAttribute('data-oo-video') });
+      });
+    });
+
+    Array.prototype.forEach.call(app.querySelectorAll('[data-oo-yt]'), function (b) {
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-oo-yt-name') || '';
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.getAttribute('data-oo-yt')) + '?autoplay=1&rel=0&playsinline=1';
+        f.title = name;
+        f.className = 'absolute inset-0 w-full h-full';
+        f.setAttribute('frameborder', '0');
+        f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
+        f.setAttribute('allowfullscreen', '');
+        b.parentNode.replaceChild(f, b);
+        f.focus();
+        track('oo_video_play', { video_name: name, video_provider: 'youtube' });
       });
     });
 
@@ -978,6 +999,8 @@
       "name": "Video testimonianza",
       "settings": [
         { "type": "text", "id": "caption", "label": "Didascalia", "info": "Es. La storia di Luisa." },
+        { "type": "text", "id": "youtube_id", "label": "Video YouTube: codice", "info": "I soli 11 caratteri dopo v= nell'indirizzo (es. CAtA63rWwBs). Il video parte al clic, dal dominio youtube-nocookie.com. Ha la precedenza sugli altri due campi." },
+        { "type": "text", "id": "duration", "label": "Durata", "info": "Es. 9:50. Compare sul pulsante, solo per i video YouTube." },
         { "type": "text", "id": "video_url", "label": "Link diretto al video (file .mp4 su GoHighLevel)", "info": "Libreria media di GoHighLevel: copia l'URL del file. Senza link o codice di incorporamento il video non compare." },
         { "type": "text", "id": "embed_url", "label": "Oppure indirizzo da incorporare (iframe)", "info": "Solo il valore src dell'iframe fornito da GoHighLevel. Ha la precedenza sul link diretto." },
         { "type": "checkbox", "id": "vertical", "label": "Video verticale (9:16)", "default": true }
