@@ -1,7 +1,8 @@
 {% comment %}
   Section contract.
-  Landing page "Protocollo menopausa" per le campagne Meta: hero con promessa e testimonianza scritta, dolore fisico,
-  ribaltamento, promessa, meccanismo ormonale, soluzione con team e community, video, FAQ, richiesta di informazioni.
+  Landing page per le campagne Meta: hero con promessa e videotestimonianza, dolore fisico, ribaltamento, promessa,
+  meccanismo ormonale, "Chi sono io" della front woman, passaggi del percorso, video testimonianze, FAQ, richiesta
+  di informazioni. I video sono file o pagine ospitati su GoHighLevel (nessun incorporamento da Google Drive).
   Il modulo invia i dati al webhook di GoHighLevel e porta alla thank you page. Foto, indirizzo del webhook e
   della thank you page si cambiano dall'editor del tema. Il CSS sta in assets/oasi-lp-percorso.css
   (generato con Tailwind da tools/landing-menopausa/build.py: non modificarlo a mano).
@@ -18,11 +19,16 @@
   elsif s.host_photo_asset != blank
     assign host_img = s.host_photo_asset | asset_url
   endif
-  assign face_x = s.host_face_x | default: 50
-  assign face_y = s.host_face_y | default: 25
-  assign face_zoom = s.host_zoom | default: 2
-  assign face_dy = 40 | minus: face_y
-  assign face_dx = 50 | minus: face_x
+  assign hero_has_video = false
+  if s.hero_video_url != blank or s.hero_video_embed != blank
+    assign hero_has_video = true
+  endif
+  assign n_video = 0
+  for block in section.blocks
+    if block.settings.video_url != blank or block.settings.embed_url != blank
+      assign n_video = n_video | plus: 1
+    endif
+  endfor
 -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,8 +57,6 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center w-full">
 
         <div class="flex flex-col gap-5 sm:gap-7 lg:gap-9 oo-reveal oo-active items-center lg:items-start text-center lg:text-left w-full">
-          <span class="text-xs sm:text-sm font-semibold tracking-[0.15em] text-gray-400 uppercase w-full">Protocollo Oasi Ormonale per la menopausa</span>
-
           <h1 class="w-full text-[34px] sm:text-5xl lg:text-[58px] font-bold text-white leading-[1.15]">
             Puoi sentirti Donna <span class="oo-text-metallic font-serif italic drop-shadow-[0_0_15px_rgba(166,77,121,0.4)]">come non mai,</span> anche in menopausa.
           </h1>
@@ -62,36 +66,23 @@
             Oltre 4.000 donne hanno scelto Oasi Ormonale.
           </p>
 
-          {%- if s.host_name != blank and host_img != blank -%}
-            <div class="flex items-center gap-3 sm:gap-4 pt-1">
-              <span class="relative block w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full overflow-hidden border-2 border-primary/70 bg-white shrink-0 shadow-[0_0_20px_rgba(166,77,121,0.35)]">
-                <img src="{{ host_img }}" alt="{{ s.host_name | escape }}" width="72" height="72" loading="eager" class="absolute inset-0 w-full h-full object-cover" style="transform-origin: {{ face_x }}% {{ face_y }}%; transform: translate({{ face_dx }}%, {{ face_dy }}%) scale({{ face_zoom }});">
-              </span>
-              <span class="flex flex-col text-left">
-                <span class="text-xs sm:text-sm font-semibold tracking-[0.15em] text-gray-400 uppercase">Con {{ s.host_name | escape }}</span>
-                <span class="text-sm sm:text-base text-gray-200 font-light leading-snug">{{ s.host_role | escape }}</span>
-              </span>
-            </div>
-          {%- endif -%}
         </div>
 
         <div class="flex flex-col w-full oo-reveal oo-active" style="transition-delay: 200ms;">
           <figure class="oo-glass p-6 sm:p-8 md:p-10 relative flex flex-col gap-5 sm:gap-6 border-t-2 border-t-primary w-full shadow-2xl rounded-3xl m-0">
-            {%- if s.erika_photo != blank -%}
-              {%- assign alt_erika = s.erika_photo.alt | default: 'Erika, prima e dopo il percorso Oasi Ormonale' -%}
-              <div class="w-full rounded-2xl overflow-hidden border border-white/10">
-                {{ s.erika_photo | image_url: width: 900 | image_tag: loading: 'eager', width: 900, class: 'w-full h-auto block', alt: alt_erika, sizes: '(min-width: 1024px) 540px, 90vw' }}
+            {%- if hero_has_video -%}
+              {%- assign hero_name = s.hero_video_name | default: 'Una donna del percorso' -%}
+              <div class="relative w-full {% if s.hero_video_vertical %}max-w-[300px] mx-auto aspect-[9/16]{% else %}aspect-video{% endif %} rounded-2xl overflow-hidden border border-white/10 bg-black shadow-lg">
+                {%- if s.hero_video_embed != blank -%}
+                  <iframe class="absolute inset-0 w-full h-full" src="{{ s.hero_video_embed | strip | escape }}" title="Testimonianza di {{ hero_name | escape }}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                {%- else -%}
+                  <video controls playsinline preload="metadata" data-oo-video="{{ hero_name | escape }}" class="absolute inset-0 w-full h-full object-contain bg-black" src="{{ s.hero_video_url | strip | escape }}#t=0.1" aria-label="Testimonianza di {{ hero_name | escape }}"></video>
+                {%- endif -%}
               </div>
+              <figcaption class="text-sm text-gray-400 m-0">
+                <span class="text-white font-semibold">{{ hero_name | escape }}</span>, percorso Oasi Ormonale. <span class="block sm:inline">I risultati variano da persona a persona.</span>
+              </figcaption>
             {%- endif -%}
-            <div class="flex gap-3 sm:gap-4 items-start">
-              <i class="ph-fill ph-quotes text-3xl sm:text-4xl text-primaryLight shrink-0"></i>
-              <blockquote class="text-base sm:text-lg text-gray-100 leading-relaxed font-light m-0">
-                Nella prima settimana mi sono vista più piatta e con meno ritenzione. La cosa più incredibile: terza settimana, <strong class="text-white font-semibold">zero vampate, zero sbalzi d'umore</strong>.
-              </blockquote>
-            </div>
-            <figcaption class="text-sm text-gray-400 m-0 pl-0 sm:pl-12">
-              <span class="text-white font-semibold">Erika</span>, percorso Oasi Ormonale. <span class="block sm:inline">I risultati variano da persona a persona.</span>
-            </figcaption>
             <div class="w-full pt-1">
               <button type="button" data-oo-open class="w-full oo-cta-premium text-base sm:text-lg">Richiedi informazioni</button>
               <p class="text-xs sm:text-sm text-gray-400 text-center mt-3 m-0">Compili il modulo e ti ricontattiamo. Senza impegno.</p>
@@ -353,13 +344,13 @@
     </div>
   </section>
 
-  <!-- 6. LA SOLUZIONE: Oasi Ormonale, team e community -->
+  <!-- 6. LA SOLUZIONE: chi sono io, come funziona, garanzia -->
   <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
     <div class="w-full max-w-6xl mx-auto px-5 sm:px-6">
       {%- if s.host_name != blank and host_img != blank -%}
         {%- assign host_facts = s.host_facts | newline_to_br | split: '<br />' -%}
         <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-10 sm:mb-14 oo-reveal text-white m-0 leading-tight">
-          Ti presento <span class="oo-text-metallic italic font-bold">{{ s.host_name | escape }}.</span>
+          {{ s.host_section_title | default: 'Chi sono io per dirti tutto questo?' | escape }}
         </h2>
 
         <div class="oo-glass flex flex-col lg:flex-row overflow-hidden oo-reveal w-full rounded-3xl">
@@ -417,37 +408,7 @@
       {%- endif -%}
 
       <div class="w-full text-center mt-16 sm:mt-24 mb-8 sm:mb-12 oo-reveal flex flex-col items-center">
-        <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif mb-3 sm:mb-4 flex flex-col md:flex-row justify-center items-center gap-2 lg:gap-3 text-white leading-tight m-0">
-          <i class="ph-light ph-stethoscope text-primary text-3xl hidden md:block shrink-0"></i> Un team di specialiste del benessere ormonale femminile
-        </h3>
-        <p class="w-full text-gray-400 text-sm sm:text-base lg:text-lg m-0 max-w-2xl">Dottoresse che, solo dopo esami mirati, costruiscono il tuo percorso sulla tua firma ormonale. E una community di donne che stanno vivendo la tua stessa fase, per sentirti sostenuta ogni giorno.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16 oo-reveal w-full">
-        <div class="relative overflow-hidden rounded-2xl border border-white/10 w-full aspect-[3/4] sm:aspect-[4/5] shadow-2xl group bg-[#2a2a2a]">
-          <img src="https://assets.cdn.filesafe.space/fNHShT4mk8mc6arRPhOz/media/69fcaba4a3dd25aa2a561756.jpg" alt="Sara Pierucci" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 p-4 sm:p-5 bg-black/40 backdrop-blur-md border border-white/10 rounded-xl text-left">
-            <h4 class="text-white font-serif text-lg sm:text-xl font-bold uppercase tracking-wider mb-1.5 m-0">Sara Pierucci</h4>
-            <p class="text-gray-200 text-xs sm:text-sm font-light leading-tight m-0">Biologa Nutrizionista Specializzata nel Benessere Ormonale</p>
-          </div>
-        </div>
-        <div class="relative overflow-hidden rounded-2xl border border-white/10 w-full aspect-[3/4] sm:aspect-[4/5] shadow-2xl group bg-[#2a2a2a]">
-          <img src="https://cdn.shopify.com/s/files/1/0922/5004/6807/files/WhatsApp_Image_2026-01-28_at_20.41.53_vvv.jpg" alt="Rosa Irene" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 p-4 sm:p-5 bg-black/40 backdrop-blur-md border border-white/10 rounded-xl text-left">
-            <h4 class="text-white font-serif text-lg sm:text-xl font-bold uppercase tracking-wider mb-1.5 m-0">Rosa Irene</h4>
-            <p class="text-gray-200 text-xs sm:text-sm font-light leading-tight m-0">Medico specializzato in chirurgia</p>
-          </div>
-        </div>
-        <div class="relative overflow-hidden rounded-2xl border border-white/10 w-full aspect-[3/4] sm:aspect-[4/5] shadow-2xl group bg-[#2a2a2a] sm:col-span-2 sm:max-w-sm sm:mx-auto md:max-w-none md:col-span-1 md:mx-0">
-          <img src="https://assets.cdn.filesafe.space/fNHShT4mk8mc6arRPhOz/media/69fcaba43f4447300cec22cc.jpg" alt="Alessia Migliore" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 p-4 sm:p-5 bg-black/40 backdrop-blur-md border border-white/10 rounded-xl text-left">
-            <h4 class="text-white font-serif text-lg sm:text-xl font-bold uppercase tracking-wider mb-1.5 m-0">Alessia Migliore</h4>
-            <p class="text-gray-200 text-xs sm:text-sm font-light leading-tight m-0">Biologa Nutrizionista Specializzata nel Benessere Ormonale</p>
-          </div>
-        </div>
+        <h3 class="w-full text-2xl sm:text-3xl lg:text-4xl font-serif text-white leading-tight m-0">Come funziona il percorso</h3>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 oo-reveal w-full mb-12 sm:mb-16">
@@ -480,31 +441,34 @@
     </div>
   </section>
 
-  <!-- PROVE: testimonianze video (blocchi dell'editor, file di Google Drive) -->
-  {%- if section.blocks.size > 0 -%}
+  <!-- PROVE: testimonianze video (blocchi dell'editor, ospitati su GoHighLevel) -->
+  {%- if n_video > 0 -%}
   <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
     <div class="w-full max-w-5xl mx-auto px-5 sm:px-6">
       <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-4 sm:mb-6 oo-reveal text-white m-0 leading-tight">“Ho già provato di tutto. Come posso fidarmi?”</h2>
-      <p class="w-full text-center text-gray-400 text-sm sm:text-base lg:text-lg oo-reveal flex flex-col sm:flex-row justify-center items-center gap-2 m-0 mb-12 sm:mb-16">
+      <p class="w-full text-center text-gray-400 text-sm sm:text-base lg:text-lg oo-reveal flex flex-col sm:flex-row justify-center items-center gap-2 m-0 mb-10 sm:mb-14">
         <i class="ph-fill ph-eyes text-xl sm:text-2xl text-primary shrink-0"></i> Ascolta le donne che hanno scelto Oasi Ormonale.
       </p>
     </div>
 
-    <div class="relative w-full overflow-hidden oo-reveal max-w-7xl mx-auto">
-      <div class="hidden md:block absolute left-0 top-0 bottom-0 w-8 sm:w-16 lg:w-24 bg-gradient-to-r from-[#1c1c1c] to-transparent z-20 pointer-events-none"></div>
-      <div class="hidden md:block absolute right-0 top-0 bottom-0 w-8 sm:w-16 lg:w-24 bg-gradient-to-l from-[#1c1c1c] to-transparent z-20 pointer-events-none"></div>
-      <div class="flex flex-col md:flex-row md:overflow-x-auto gap-8 sm:gap-6 px-5 md:px-16 lg:px-24 md:snap-x md:snap-mandatory custom-scrollbar pb-6 pt-2 md:items-start">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 oo-reveal">
+      <div class="flex flex-wrap justify-center gap-3 sm:gap-6 w-full">
         {%- for block in section.blocks -%}
-          {%- assign titolo_video = block.settings.caption | default: 'Testimonianza Oasi Ormonale' -%}
-          <div {{ block.shopify_attributes }} class="md:snap-center shrink-0 w-full {% if block.settings.vertical %}max-w-[340px] mx-auto md:mx-0 md:w-[320px]{% else %}md:w-[560px] lg:w-[600px]{% endif %} flex flex-col gap-3 sm:gap-4 oo-glass p-3 sm:p-4 bg-[#252525]/30">
-            <div class="relative w-full {% if block.settings.vertical %}aspect-[9/16]{% else %}aspect-video{% endif %} rounded-xl overflow-hidden shadow-lg border border-white/5 bg-black">
-              <iframe loading="lazy" class="absolute top-0 left-0 w-full h-full" src="https://drive.google.com/file/d/{{ block.settings.drive_id | strip | escape }}/preview" title="{{ titolo_video | escape }}" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          {%- if block.settings.video_url != blank or block.settings.embed_url != blank -%}
+            {%- assign titolo_video = block.settings.caption | default: 'Testimonianza Oasi Ormonale' -%}
+            <div {{ block.shopify_attributes }} class="{% if block.settings.vertical %}w-[calc(50%_-_0.375rem)] sm:w-[calc(50%_-_0.75rem)] lg:w-[calc(25%_-_1.125rem)]{% else %}w-full lg:w-[calc(50%_-_0.75rem)]{% endif %} flex flex-col gap-2.5 sm:gap-4 oo-glass p-2 sm:p-4 bg-[#252525]/30">
+              <div class="relative w-full {% if block.settings.vertical %}aspect-[9/16]{% else %}aspect-video{% endif %} rounded-xl overflow-hidden shadow-lg border border-white/5 bg-black">
+                {%- if block.settings.embed_url != blank -%}
+                  <iframe loading="lazy" class="absolute inset-0 w-full h-full" src="{{ block.settings.embed_url | strip | escape }}" title="{{ titolo_video | escape }}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                {%- else -%}
+                  <video controls playsinline preload="metadata" data-oo-video="{{ titolo_video | escape }}" class="absolute inset-0 w-full h-full object-contain bg-black" src="{{ block.settings.video_url | strip | escape }}#t=0.1" aria-label="{{ titolo_video | escape }}"></video>
+                {%- endif -%}
+              </div>
+              <p class="text-gray-200 font-serif italic text-xs sm:text-base lg:text-lg text-center leading-snug px-1 m-0">{{ titolo_video | escape }}</p>
             </div>
-            <p class="text-gray-200 font-serif italic text-sm sm:text-base lg:text-lg text-center leading-snug px-2 m-0">{{ titolo_video | escape }}</p>
-          </div>
+          {%- endif -%}
         {%- endfor -%}
       </div>
-      <p class="hidden md:flex text-center text-gray-400 text-xs sm:text-sm items-center justify-center gap-2 mt-4 m-0"><i class="ph-bold ph-arrows-left-right text-primary shrink-0"></i> Scorri per vederle tutte</p>
     </div>
   </section>
   {%- endif -%}
@@ -677,6 +641,15 @@
       window.dataLayer.push(payload);
     }
 
+    Array.prototype.forEach.call(app.querySelectorAll('video[data-oo-video]'), function (v) {
+      var sent = false;
+      v.addEventListener('play', function () {
+        if (sent) return;
+        sent = true;
+        track('oo_video_play', { video_name: v.getAttribute('data-oo-video') });
+      });
+    });
+
     function openModal() {
       lastFocus = document.activeElement;
       modal.classList.remove('opacity-0', 'pointer-events-none');
@@ -806,14 +779,16 @@
     { "type": "text", "id": "host_role", "label": "Ruolo" },
     { "type": "image_picker", "id": "host_photo", "label": "Foto (dai File di Shopify)", "info": "Formato verticale 4:5. Se vuota si usa il file del campo sotto." },
     { "type": "text", "id": "host_photo_asset", "label": "Foto: nome del file nel tema", "info": "Es. oasi-host-linda.webp (cartella assets del tema)." },
-    { "type": "range", "id": "host_face_x", "label": "Volto: posizione orizzontale", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50, "info": "Serve al tondo nella prima schermata." },
-    { "type": "range", "id": "host_face_y", "label": "Volto: posizione verticale", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 25 },
-    { "type": "range", "id": "host_zoom", "label": "Tondo: ingrandimento", "min": 1, "max": 4, "step": 0.1, "default": 2 },
+    { "type": "text", "id": "host_section_title", "label": "Sezione: titolo", "default": "Chi sono io per dirti tutto questo?" },
     { "type": "text", "id": "host_story_title", "label": "Storia: titolo" },
     { "type": "richtext", "id": "host_story", "label": "Storia: testo" },
     { "type": "textarea", "id": "host_facts", "label": "Dati in elenco", "info": "Una riga per ogni dato." },
+    { "type": "header", "content": "Videotestimonianza nella prima schermata" },
+    { "type": "text", "id": "hero_video_name", "label": "Nome della donna", "info": "Compare sotto il video (es. Marcela)." },
+    { "type": "text", "id": "hero_video_url", "label": "Link diretto al video (file .mp4 su GoHighLevel)", "info": "Libreria media di GoHighLevel: copia l'URL del file. Vuoto e senza codice di incorporamento: il video non compare." },
+    { "type": "text", "id": "hero_video_embed", "label": "Oppure indirizzo da incorporare (iframe)", "info": "Solo il valore src dell'iframe fornito da GoHighLevel. Se compilato, ha la precedenza sul link diretto." },
+    { "type": "checkbox", "id": "hero_video_vertical", "label": "Video verticale (9:16)", "default": false },
     { "type": "header", "content": "Foto" },
-    { "type": "image_picker", "id": "erika_photo", "label": "Foto prima e dopo di Erika", "info": "Compare sopra la sua frase. Da usare solo con il consenso scritto di Erika. Vuoto: resta solo la frase." },
     { "type": "image_picker", "id": "women_photo_1", "label": "Donna in forma, foto 1", "info": "Sezione \"Può essere la tua seconda giovinezza\". Vuoto: la fila di foto non compare." },
     { "type": "image_picker", "id": "women_photo_2", "label": "Donna in forma, foto 2" },
     { "type": "image_picker", "id": "women_photo_3", "label": "Donna in forma, foto 3" },
@@ -826,8 +801,9 @@
       "type": "video",
       "name": "Video testimonianza",
       "settings": [
-        { "type": "text", "id": "drive_id", "label": "ID del file su Google Drive", "info": "La parte tra /file/d/ e /view del link. Il file deve essere condiviso con chiunque abbia il link." },
-        { "type": "text", "id": "caption", "label": "Didascalia" },
+        { "type": "text", "id": "caption", "label": "Didascalia", "info": "Es. La storia di Luisa." },
+        { "type": "text", "id": "video_url", "label": "Link diretto al video (file .mp4 su GoHighLevel)", "info": "Libreria media di GoHighLevel: copia l'URL del file. Senza link o codice di incorporamento il video non compare." },
+        { "type": "text", "id": "embed_url", "label": "Oppure indirizzo da incorporare (iframe)", "info": "Solo il valore src dell'iframe fornito da GoHighLevel. Ha la precedenza sul link diretto." },
         { "type": "checkbox", "id": "vertical", "label": "Video verticale (9:16)", "default": true }
       ]
     }

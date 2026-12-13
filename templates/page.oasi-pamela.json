@@ -7,39 +7,27 @@
         "video_1": {
           "type": "video",
           "settings": {
-            "drive_id": "1umn33A4gPk00gCtFRmdTIImgoxCS5hXt",
-            "caption": "La storia di Marcela",
-            "vertical": false
+            "caption": "La storia di Luisa",
+            "vertical": true
           }
         },
         "video_2": {
           "type": "video",
           "settings": {
-            "drive_id": "1Py8Cc6gt2MAmYWcXghACi0TmmRspg4W5",
-            "caption": "La storia di Luisa",
+            "caption": "La storia di Simona",
             "vertical": true
           }
         },
         "video_3": {
           "type": "video",
           "settings": {
-            "drive_id": "1bX9vFbxHeGODtueeiQ7iGuhT6vqh66mZ",
-            "caption": "La storia di Simona",
+            "caption": "La storia di Lauda",
             "vertical": true
           }
         },
         "video_4": {
           "type": "video",
           "settings": {
-            "drive_id": "1IHCq1BUYwm3dNPIHBP9l0tKSE8KctIJ5",
-            "caption": "La storia di Lauda",
-            "vertical": true
-          }
-        },
-        "video_5": {
-          "type": "video",
-          "settings": {
-            "drive_id": "11zWgP84eaeOLALy1lYgpQISWEZ9RhfPz",
             "caption": "La storia di Monica",
             "vertical": true
           }
@@ -49,8 +37,7 @@
         "video_1",
         "video_2",
         "video_3",
-        "video_4",
-        "video_5"
+        "video_4"
       ],
       "settings": {
         "typ_url": "https://oasiormonale.com/pages/typ-richiesta-info",
@@ -58,12 +45,10 @@
         "host_name": "Pamela",
         "host_role": "personal trainer",
         "host_photo_asset": "oasi-host-pamela.webp",
-        "host_face_x": 44,
-        "host_face_y": 19,
-        "host_zoom": 2.5,
         "host_story_title": "Mi è sempre importato capire cosa serve davvero a una donna.",
-        "host_story": "<p>Ho 44 anni, sono sarda e sono mamma da 15 anni.</p><p>Ho fatto parte dell'esercito, nel corpo dei Bersaglieri, dove si è accesa la mia passione per la corsa. Quella per l'allenamento è nata molto prima, a 7 anni, con la ginnastica ritmica.</p><p>Mi ha sempre appassionata capire e mettere in pratica ciò che serve a una donna per stare bene a 360 gradi, estetica compresa. Per questo sono diventata personal trainer specializzata in allenamento al femminile. Lavoro da sempre con le donne, one to one e in piccoli gruppi, con particolare attenzione a postura e mobilità.</p>",
-        "host_facts": "Personal trainer specializzata in allenamento al femminile\nCorso di riabilitazione funzionale\nIstruttrice di pilates mat\nLaureanda in Scienze motorie\nEx Bersagliere dell'esercito"
+        "host_story": "<p>Ti capisco, perché anch'io sono una donna e sono mamma. Ho 44 anni e so quanto è facile mettere se stesse all'ultimo posto, tra famiglia e impegni.</p><p>Il movimento mi accompagna da quando avevo 7 anni, con la ginnastica ritmica. Più avanti ho fatto parte dell'esercito, nel corpo dei Bersaglieri, e lì si è accesa la mia passione per la corsa.</p><p>Mi ha sempre appassionata capire e mettere in pratica ciò che serve a una donna per stare bene a 360 gradi, estetica compresa. Per questo ho studiato: mi sono specializzata come personal trainer in allenamento al femminile, ho seguito un corso di riabilitazione funzionale, sono istruttrice di pilates mat e sto completando la laurea in Scienze motorie.</p><p>Lavoro da sempre con le donne, una a una e in piccoli gruppi, con particolare attenzione a postura e mobilità. Lo dico perché, se oggi ti senti gonfia o stanca, forse ti serve anche qualcuno che guardi come ti muovi, oltre a quello che mangi.</p>",
+        "host_facts": "Personal trainer specializzata in allenamento al femminile\nCorso di riabilitazione funzionale\nIstruttrice di pilates mat\nLaureanda in Scienze motorie\nHa fatto parte dell'esercito, nel corpo dei Bersaglieri",
+        "hero_video_name": "Marcela"
       }
     }
   },

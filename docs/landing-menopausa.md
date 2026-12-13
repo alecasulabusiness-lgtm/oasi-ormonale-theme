@@ -26,50 +26,57 @@ Il vecchio indirizzo `/pages/typ-pa-menopausa` reindirizza (301) a quello nuovo.
 
 Per cambiare un testo del copy comune: modificare `tools/landing-menopausa/section.tpl.liquid`, poi dalla stessa cartella `npm install` (una volta) e `python3 build.py`, quindi commit di sezione e CSS. Le storie delle due donne stanno invece nei template JSON o nell'editor del tema, senza build.
 
-## Impostazioni della front woman (editor del tema, sezione "Oasi: landing menopausa" o file del template)
+## Impostazioni (editor del tema, sezione "Oasi: landing menopausa", o file del template)
 
 | Impostazione | Uso |
 | --- | --- |
 | `variant_id` | `linda` o `pamela`. Finisce nel dataLayer e nel payload verso il CRM, per separare i risultati del test |
-| `host_name`, `host_role` | Nome e ruolo, usati nel chip dell'hero ("Con Linda, nutrizionista") e nel titolo "Ti presento Linda." |
+| `host_name`, `host_role` | Nome e ruolo, usati nell'etichetta sopra il titolo della scheda ("Linda, nutrizionista") |
 | `host_photo` / `host_photo_asset` | Foto caricata dall'editor oppure nome del file in `assets/`. Vince la prima |
-| `host_face_x`, `host_face_y`, `host_zoom` | Punto del volto e ingrandimento per il ritaglio circolare dell'avatar nell'hero |
-| `host_story_title`, `host_story`, `host_facts` | Titolo della scheda, testo (rich text) ed elenco di fatti (uno per riga) |
+| `host_section_title` | Titolo della sezione. Predefinito "Chi sono io per dirti tutto questo?" |
+| `host_story_title`, `host_story`, `host_facts` | Titolo della scheda, testo in prima persona (rich text) ed elenco di fatti (uno per riga) |
+| `hero_video_name`, `hero_video_url`, `hero_video_embed`, `hero_video_vertical` | Videotestimonianza nella prima schermata (vedi sotto) |
 | `typ_url` | Pagina dopo l'invio. Predefinito `https://oasiormonale.com/pages/typ-richiesta-info` |
 | `webhook_url` | Webhook GoHighLevel. Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
 
-Se un host non è impostato, la sezione mostra il blocco precedente con la storia della madre. Le due versioni di test non lo usano.
+Se `host_name` non è impostato, la sezione mostra il blocco precedente con la storia della madre. Le due versioni di test non lo usano.
 
-## Video testimonianza
+## Video testimonianza (GoHighLevel, mai Google Drive)
 
-I video sono blocchi di tipo "Video testimonianza" (massimo 8): ID del file Drive, didascalia, flag verticale. L'incorporamento usa `https://drive.google.com/file/d/ID/preview`. Se non ci sono blocchi, la sezione sparisce.
+Nessun video è incorporato da Google Drive: il player di Drive ha il tasto che porta fuori dalla pagina. I video stanno nella libreria media di GoHighLevel e si riproducono nella pagina con il player nativo del browser (`<video controls playsinline>`).
 
-| Persona | Formato | ID Drive |
+Ogni video si imposta in uno di due modi:
+
+- **Link diretto**: l'URL del file `.mp4` nella libreria media di GoHighLevel (formato `https://assets.cdn.filesafe.space/.../media/....mp4`). È la scelta consigliata, funziona bene anche su mobile.
+- **Indirizzo da incorporare**: solo il valore `src` di un iframe fornito da GoHighLevel. Se compilato ha la precedenza sul link diretto.
+
+Un video senza link né indirizzo non compare. Se non ce n'è nessuno la sezione sparisce, e nella prima schermata resta solo il pulsante.
+
+| Dove | Chi | Formato |
 | --- | --- | --- |
-| Marcela | 16:9 | `1umn33A4gPk00gCtFRmdTIImgoxCS5hXt` |
-| Luisa | 9:16 | `1Py8Cc6gt2MAmYWcXghACi0TmmRspg4W5` |
-| Simona | 9:16 | `1bX9vFbxHeGODtueeiQ7iGuhT6vqh66mZ` |
-| Lauda (nome da confermare, viene dal nome del file) | 9:16 | `1IHCq1BUYwm3dNPIHBP9l0tKSE8KctIJ5` |
-| Monica | 9:16 | `11zWgP84eaeOLALy1lYgpQISWEZ9RhfPz` |
+| Prima schermata (`hero_video_*`) | Marcela | 16:9 |
+| Sezione "Ho già provato di tutto" (blocchi "Video testimonianza") | Luisa, Simona, Lauda, Monica | 9:16, quattro in fila su desktop, due per riga su mobile |
 
-Drive non è pensato per servire video a una landing con traffico a pagamento: i file pesano da 100 a 368 MB, il caricamento è lento e la riproduzione può essere limitata da Google. Per la versione definitiva conviene caricarli su YouTube (non in elenco), Vimeo o Shopify Files.
+I file sorgente sono nella cartella Drive `01_MENOPAUSA` (da qui vanno caricati su GoHighLevel): `Marcela_Marambio_Editata_169.mp4`, `Luisa_Ghezzi_Editata_916.mp4`, `Simona_Maddalena_Editata_916.mp4`, `Lauda_Bassoli_Editata_916.mp4`, `Monica_Gambino_Editata_916.mov` (il `.mov` va convertito in `.mp4`). Il nome "Lauda" viene dal file e va confermato.
+
+Evento nel dataLayer all'avvio di ogni video: `oo_video_play` con `video_name` e `variant`.
 
 ## Struttura (secondo l'analisi)
 
 | Blocco | Contenuto |
 | --- | --- |
-| Hero | Titolo in positivo ("Puoi sentirti Donna come non mai, anche in menopausa."), sub-titolo con riprova sociale, chip con la front woman, testimonianza scritta di Erika, CTA "Richiedi informazioni", fascia stampa |
+| Hero | Titolo in positivo ("Puoi sentirti Donna come non mai, anche in menopausa."), sub-titolo con riprova sociale, videotestimonianza, CTA "Richiedi informazioni", fascia stampa |
 | 1. Dolore fisico | Prima e oggi: gonfiore, chili, vestiti, stanchezza |
 | 2. Espansione del dolore | Frustrazione, tentativi falliti, solitudine, le frasi che si sentono |
 | 3. Ribaltamento | La menopausa come seconda giovinezza, la femminilità ancora viva, foto di donne |
 | 4. Promessa | Quattro risultati nella vita di ogni giorno |
 | 5. Meccanismo unico | Perché diete e allenamenti classici spesso non bastano, firma ormonale |
-| 6. Soluzione e community | "Ti presento Linda/Pamela." con foto e storia, team di specialiste, community, tre passaggi, garanzia |
-| Prove e chiusura | Cinque video testimonianza, richiesta finale, FAQ |
+| 6. Soluzione | "Chi sono io per dirti tutto questo?": foto e storia in prima persona della front woman, "Come funziona il percorso" (tre passaggi), garanzia |
+| Prove e chiusura | Quattro video testimonianza, richiesta finale, FAQ |
 
 ## Fonte delle storie
 
-Le storie di Linda e Pamela usano solo ciò che è scritto nelle loro interviste, senza aggiunte.
+Le storie di Linda e Pamela usano solo i fatti scritti nelle loro interviste. Il collegamento ai dolori della pagina è lavoro di copy e va approvato da loro.
 
 - **Linda**: 52 anni, nata a Catania, vive a Viterbo, sposata, una figlia di 11 anni, ex farmacista, seconda laurea in Nutrizione, specializzata in nutrizione al femminile, oltre 100 donne aiutate, rubrica mensile su Tusciaweb da tre anni, studio a Viterbo, insulino-resistenza. Il passaggio sui disturbi alimentari dell'intervista è stato lasciato fuori di proposito (tema sensibile, serve il suo consenso esplicito). I nomi di marito, figlia e cane non compaiono.
 - **Pamela**: 44 anni, sarda, mamma da 15 anni, Bersaglieri, ginnastica ritmica a 7 anni, personal trainer specializzata in allenamento al femminile, corso di riabilitazione funzionale, istruttrice di pilates mat, laureanda in Scienze motorie (non è "dottoressa"), lavora one to one e in piccoli gruppi, attenzione a postura e mobilità.
@@ -80,10 +87,12 @@ L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, cano
 
 - **CTA**: tutte "Richiedi informazioni" (prima "Voglio Rinascere Ora", "Torna a piacerti", "Inizia Ora"...), da nove a cinque, senza effetto lampo né pulsazione.
 - **Titolo e sub-titolo**: in positivo, con riprova sociale. L'eyebrow "Quando hai smesso di provarci…" è tolto.
-- **Promessa generica** ("Già dalla prima settimana vedrai un addome più piatto…") sostituita dalla frase di Erika, parola per parola come nella trascrizione.
+- **Promessa generica** ("Già dalla prima settimana vedrai un addome più piatto…") sostituita da una testimonianza (prima la frase di Erika, ora un video).
 - **Sezioni tolte**: "Non è solo una fase, non è solo l'età", la griglia dei sei benefici (ormone della crescita, rughe, libido), la linea del tempo "dopo 7-10 giorni… dal 21° giorno", "Niente farmaci o pillole", "tonicità muscolare come a 30 anni". Erano promesse sanitarie e di tempi molto forti.
-- **Storia della madre** (51 kg): sostituita nelle due versioni di test dalla storia della front woman.
-- **Video**: i testimonial YouTube sono sostituiti dai cinque video Drive. Tolta la testimonianza sull'endometriosi (cita una patologia e un esito).
+- **Storia della madre** (51 kg): sostituita nelle due versioni di test dalla storia della front woman, scritta in prima persona come percorso (punto di partenza, studio, risultato) con un motivo che la lega ai dolori della pagina. Tolti città di nascita e di residenza, studio, età della figlia.
+- **Prima schermata**: tolti la riga "Protocollo Oasi Ormonale per la menopausa" e il tondo con la presentatrice. La frase scritta di Erika è sostituita da una videotestimonianza.
+- **Team**: tolta la sezione con le tre professioniste (Sara Pierucci, Rosa Irene, Alessia Migliore).
+- **Video**: i testimonial YouTube e i player di Drive sono sostituiti da video ospitati su GoHighLevel. Tolta la testimonianza sull'endometriosi (cita una patologia e un esito).
 - **Garanzia**: non dice più "100% senza domande": rimanda alla garanzia "Soddisfatti o Rimborsati" e alle condizioni.
 - **FAQ**: tolti i rischi cardiovascolari, osteoporosi e declino cognitivo dalla risposta sui 50 anni.
 - **Footer**: tolto il link ai Termini e condizioni. Restano Privacy e Cookie Policy.
@@ -92,8 +101,8 @@ L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, cano
 
 ## Da sapere prima di far partire il traffico
 
-1. **Foto di Erika**: non c'era in nessun file del negozio. Si carica dall'editor, solo con il suo consenso scritto. Le immagini "PrimaDopo1-3" in Shopify Files mostrano una donna giovane e non sono sue: non sono state usate.
+1. **Video su GoHighLevel**: vanno caricati nella libreria media e i link inseriti nei template (vedi sopra). Finché mancano, le pagine non mostrano nessun video.
 2. **Garanzia e Termini**: la landing prometteva il rimborso al 100%; l'articolo 7 dei Termini V3 prevede revisioni gratuite e poi un rimborso parziale e proporzionato. Vanno allineati prima di tornare a promettere il 100%.
 3. **Meta e GTM**: gli script arrivano dal container GTM dell'app XO Insert Code come sulle altre pagine. I tag Meta devono avere come trigger i nuovi indirizzi (`/pages/percorso-linda`, `/pages/percorso-pamela`, oppure una regola `/pages/percorso-`) e un evento sulla pagina dopo l'invio (`/pages/typ-richiesta-info`).
 4. **Pagina dopo l'invio**: è la versione GemPages della TYP, con il copyright 2025 ancora nel piè di pagina.
-5. **Affermazioni da validare**: "primo percorso in Italia", "oltre 4.000 donne" (già sul sito), i risultati di Erika. Sono dichiarazioni verificabili da chi controlla la pubblicità (AGCM, provider di pagamento): serve documentazione. Vale anche per "più di 100 donne aiutate" di Linda.
+5. **Affermazioni da validare**: "primo percorso in Italia", "oltre 4.000 donne" (già sul sito), i risultati raccontati nei video. Sono dichiarazioni verificabili da chi controlla la pubblicità (AGCM, provider di pagamento): serve documentazione. Vale anche per "più di 100 donne aiutate" di Linda.
