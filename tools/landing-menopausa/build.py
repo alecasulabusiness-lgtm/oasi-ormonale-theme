@@ -6,7 +6,7 @@ Uso (dalla cartella tools/landing-menopausa, dopo `npm install`):
 
 Legge  section.tpl.liquid (markup, con le icone come <i class="ph-... ph-nome">), custom.css, tailwind.config.js
 Scrive ../../sections/oasi-landing-menopausa.liquid   (markup con le icone come SVG incorporati)
-       ../../assets/oasi-lp-menopausa.css             (utility Tailwind usate + stile personalizzato, minificato)
+       ../../assets/oasi-lp-percorso.css             (utility Tailwind usate + stile personalizzato, minificato)
 """
 import re
 import subprocess
@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CORE = HERE / 'node_modules' / '@phosphor-icons' / 'core' / 'assets'
 SECTION_OUT = REPO / 'sections' / 'oasi-landing-menopausa.liquid'
-CSS_OUT = REPO / 'assets' / 'oasi-lp-menopausa.css'
+CSS_OUT = REPO / 'assets' / 'oasi-lp-percorso.css'
 
 # Icone usate solo dal JavaScript (non compaiono come <i> nel markup).
 EXTRA_ICONS = [('bold', 'spinner')]
