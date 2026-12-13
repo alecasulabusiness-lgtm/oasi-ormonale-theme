@@ -2,7 +2,7 @@
   Section contract.
   Landing page per le campagne Meta: hero con promessa e videotestimonianza, carrellata prima e dopo, dolore fisico,
   ribaltamento, promessa, meccanismo ormonale, "Chi sono io" della front woman, passaggi del percorso, garanzia
-  Soddisfatti o Rimborsati, video testimonianze, FAQ, richiesta di informazioni. I video sono file o pagine ospitati su GoHighLevel (nessun incorporamento da Google Drive).
+  Soddisfatta o Rimborsata, video testimonianze, FAQ, richiesta di informazioni. I video sono file o pagine ospitati su GoHighLevel (nessun incorporamento da Google Drive).
   Il modulo invia i dati al webhook di GoHighLevel e porta alla thank you page. Foto, indirizzo del webhook e
   della thank you page si cambiano dall'editor del tema. Il CSS sta in assets/oasi-lp-percorso.css
   (generato con Tailwind da tools/landing-menopausa/build.py: non modificarlo a mano).
@@ -24,11 +24,19 @@
     assign hero_has_video = true
   endif
   assign n_video = 0
+  assign n_slot = 0
   for block in section.blocks
     if block.settings.video_url != blank or block.settings.embed_url != blank
       assign n_video = n_video | plus: 1
     endif
+    assign n_slot = n_slot | plus: 1
   endfor
+  assign show_slots = false
+  if n_video > 0 or s.video_placeholders
+    if n_slot > 0
+      assign show_slots = true
+    endif
+  endif
   assign results_lines = s.results_images | newline_to_br | split: '<br />'
   assign n_results = 0
   for riga in results_lines
@@ -94,13 +102,10 @@
               <div class="w-full max-w-[240px] sm:max-w-[280px] mx-auto rounded-2xl overflow-hidden border border-white/10 bg-[#f6ede4] shadow-lg">
                 <img src="{{ hero_result | asset_url }}" alt="Prima e dopo di una donna del percorso Oasi Ormonale" width="900" height="1200" decoding="async" class="block w-full h-auto">
               </div>
-              <figcaption class="text-sm text-gray-300 text-center m-0">
-                Una donna del percorso Oasi Ormonale. <span class="block sm:inline">I risultati variano da persona a persona.</span>
-              </figcaption>
             {%- endif -%}
             <div class="w-full pt-1">
               <button type="button" data-oo-open class="w-full oo-cta-premium text-base sm:text-lg">Richiedi informazioni</button>
-              <p class="text-xs sm:text-sm text-gray-400 text-center mt-3 m-0">Compili il modulo e ti ricontattiamo. Senza impegno.</p>
+              <p class="text-xs sm:text-sm text-gray-400 text-center mt-3 m-0">Compili il modulo e ti ricontattiamo.</p>
             </div>
           </figure>
         </div>
@@ -144,8 +149,8 @@
   <section class="pt-6 pb-14 sm:pb-20 lg:pb-24 relative z-10 w-full" aria-labelledby="oo-results-title">
     <div class="w-full max-w-6xl mx-auto px-5 sm:px-6">
       <div class="w-full text-center mb-8 sm:mb-12 oo-reveal flex flex-col items-center gap-3 sm:gap-4">
-        <h2 id="oo-results-title" class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-white leading-tight m-0">Alcuni risultati reali</h2>
-        <p class="w-full max-w-2xl text-base sm:text-lg text-gray-300 leading-relaxed m-0">Sono donne che hanno fatto il percorso Oasi Ormonale e hanno scelto di condividere le loro foto. I risultati variano da persona a persona.</p>
+        <h2 id="oo-results-title" class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-white leading-tight m-0">Guarda cosa hanno ottenuto altre donne come te</h2>
+        <p class="w-full max-w-2xl text-base sm:text-lg text-gray-300 leading-relaxed m-0">Sono foto vere, condivise da donne che hanno fatto il percorso Oasi Ormonale. Guardale una per una, con calma, e chiediti come ti sentiresti a vederti così. I risultati variano da persona a persona.</p>
       </div>
 
       <div class="relative w-full oo-reveal">
@@ -496,42 +501,11 @@
         <div class="relative z-10 w-full flex flex-col items-center text-center gap-4 sm:gap-5">
           <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center shadow-[0_0_40px_rgba(166,77,121,0.55)] shrink-0"><i class="ph-fill ph-seal-check text-5xl sm:text-6xl text-primaryLight"></i></div>
           <span class="inline-block px-4 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primaryLight text-xs sm:text-sm tracking-widest uppercase font-bold">La nostra garanzia</span>
-          <h3 class="w-full text-4xl sm:text-5xl lg:text-6xl font-serif text-white leading-tight m-0">Soddisfatti o <span class="oo-text-metallic font-bold">Rimborsati</span></h3>
-          <p class="w-full max-w-3xl text-base sm:text-lg lg:text-xl text-gray-100 leading-relaxed m-0">Le dottoresse di Oasi Ormonale sanno sulla loro pelle cosa significa star male, investire soldi, tempo e speranze e non avere risultati. Per questo il percorso ha una garanzia scritta, che si aggiunge a quella prevista dalla legge.</p>
+          <h3 class="w-full text-4xl sm:text-5xl lg:text-6xl font-serif text-white leading-tight m-0">Soddisfatta o <span class="oo-text-metallic font-bold">Rimborsata</span></h3>
+          <p class="w-full max-w-3xl text-lg sm:text-xl lg:text-2xl text-gray-100 leading-relaxed m-0">Le dottoresse di Oasi Ormonale sanno sulla loro pelle cosa significa investire soldi, tempo e speranze senza vedere risultati. Per questo il rischio lo prendiamo noi: se segui il percorso e i risultati non arrivano, ti rimborsiamo.</p>
         </div>
 
-        <div class="relative z-10 w-full">
-          <p class="w-full text-center text-sm sm:text-base font-bold tracking-[0.15em] text-primaryLight uppercase mb-5 sm:mb-6 m-0">Come funziona, in tre passaggi</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full">
-            <div class="rounded-2xl bg-black/35 border border-white/10 p-5 sm:p-6 flex flex-col gap-3 text-left">
-              <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center shrink-0">1</div>
-              <h4 class="text-lg sm:text-xl font-bold text-white m-0 leading-snug">Ce lo dici entro 30 giorni</h4>
-              <p class="text-base text-gray-200 leading-relaxed m-0">Dopo aver ricevuto il tuo piano nutrizionale, ci scrivi cosa non ti convince. Bastano poche righe, anche in modo informale.</p>
-            </div>
-            <div class="rounded-2xl bg-black/35 border border-white/10 p-5 sm:p-6 flex flex-col gap-3 text-left">
-              <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center shrink-0">2</div>
-              <h4 class="text-lg sm:text-xl font-bold text-white m-0 leading-snug">Verifichiamo e correggiamo</h4>
-              <p class="text-base text-gray-200 leading-relaxed m-0">Entro 5 giorni lavorativi controlliamo se c'è un difetto. Se c'è, il piano viene rivisto gratuitamente con la biologa nutrizionista, fino a 2 volte.</p>
-            </div>
-            <div class="rounded-2xl bg-primary/15 border border-primary/50 p-5 sm:p-6 flex flex-col gap-3 text-left">
-              <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center shrink-0">3</div>
-              <h4 class="text-lg sm:text-xl font-bold text-white m-0 leading-snug">Se resti insoddisfatta, ti rimborsiamo</h4>
-              <p class="text-base text-gray-100 leading-relaxed m-0">Dopo le 2 revisioni gratuite, se sei ancora insoddisfatta hai diritto a un <strong class="text-white">rimborso parziale, proporzionato al pacchetto scelto</strong>.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="relative z-10 w-full rounded-2xl bg-black/35 border border-white/10 p-5 sm:p-7 text-left">
-          <p class="w-full text-sm sm:text-base font-bold tracking-[0.15em] text-primaryLight uppercase mb-4 m-0">Si applica quando</p>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 sm:gap-y-4 w-full">
-            <li class="flex items-start gap-3 text-base text-gray-100 leading-relaxed"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-xl"></i><span class="w-full">il piano nutrizionale non è personalizzato sulle informazioni che ci hai dato</span></li>
-            <li class="flex items-start gap-3 text-base text-gray-100 leading-relaxed"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-xl"></i><span class="w-full">il piano contiene errori gravi o non è realizzabile nella vita di tutti i giorni</span></li>
-            <li class="flex items-start gap-3 text-base text-gray-100 leading-relaxed"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-xl"></i><span class="w-full">il primo incontro non avviene nei tempi concordati</span></li>
-            <li class="flex items-start gap-3 text-base text-gray-100 leading-relaxed"><i class="ph-fill ph-check-circle text-primary mt-0.5 shrink-0 text-xl"></i><span class="w-full">il supporto del team manca per più di 14 giorni consecutivi, o la piattaforma è fuori uso per più di 7 giorni</span></li>
-          </ul>
-        </div>
-
-        <p class="relative z-10 w-full max-w-3xl text-center text-xs sm:text-sm text-gray-400 leading-relaxed m-0">Garanzia commerciale volontaria, valida in aggiunta alla garanzia legale. Le condizioni complete ti vengono spiegate prima di iniziare.</p>
+        <p class="relative z-10 w-full max-w-3xl text-center text-xs sm:text-sm text-gray-400 leading-relaxed m-0">Le condizioni ti vengono spiegate prima di iniziare.</p>
       </div>
 
       <div class="mt-10 sm:mt-14 flex justify-center w-full oo-reveal">
@@ -541,7 +515,7 @@
   </section>
 
   <!-- PROVE: testimonianze video (blocchi dell'editor, ospitati su GoHighLevel) -->
-  {%- if n_video > 0 -%}
+  {%- if show_slots -%}
   <section class="py-16 sm:py-20 lg:py-24 relative z-10 w-full">
     <div class="w-full max-w-5xl mx-auto px-5 sm:px-6">
       <h2 class="w-full text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-4 sm:mb-6 oo-reveal text-white m-0 leading-tight">“Ho già provato di tutto. Come posso fidarmi?”</h2>
@@ -553,14 +527,23 @@
     <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 oo-reveal">
       <div class="flex flex-wrap justify-center gap-3 sm:gap-6 w-full">
         {%- for block in section.blocks -%}
+          {%- assign titolo_video = block.settings.caption | default: 'Testimonianza Oasi Ormonale' -%}
+          {%- assign ha_video = false -%}
           {%- if block.settings.video_url != blank or block.settings.embed_url != blank -%}
-            {%- assign titolo_video = block.settings.caption | default: 'Testimonianza Oasi Ormonale' -%}
+            {%- assign ha_video = true -%}
+          {%- endif -%}
+          {%- if ha_video or s.video_placeholders -%}
             <div {{ block.shopify_attributes }} class="{% if block.settings.vertical %}w-[calc(50%_-_0.375rem)] sm:w-[calc(50%_-_0.75rem)] lg:w-[calc(25%_-_1.125rem)]{% else %}w-full lg:w-[calc(50%_-_0.75rem)]{% endif %} flex flex-col gap-2.5 sm:gap-4 oo-glass p-2 sm:p-4 bg-[#252525]/30">
               <div class="relative w-full {% if block.settings.vertical %}aspect-[9/16]{% else %}aspect-video{% endif %} rounded-xl overflow-hidden shadow-lg border border-white/5 bg-black">
                 {%- if block.settings.embed_url != blank -%}
                   <iframe loading="lazy" class="absolute inset-0 w-full h-full" src="{{ block.settings.embed_url | strip | escape }}" title="{{ titolo_video | escape }}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                {%- else -%}
+                {%- elsif block.settings.video_url != blank -%}
                   <video controls playsinline preload="metadata" data-oo-video="{{ titolo_video | escape }}" class="absolute inset-0 w-full h-full object-contain bg-black" src="{{ block.settings.video_url | strip | escape }}#t=0.1" aria-label="{{ titolo_video | escape }}"></video>
+                {%- else -%}
+                  <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-[#3a1a2a] to-[#1c1c1c] text-center px-3">
+                    <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary/25 border border-primary/60 flex items-center justify-center" aria-hidden="true"><i class="ph-fill ph-play text-3xl text-white"></i></span>
+                    <span class="text-xs sm:text-sm text-gray-300 tracking-widest uppercase">Video in arrivo</span>
+                  </div>
                 {%- endif -%}
               </div>
               <p class="text-gray-100 font-medium text-sm sm:text-base lg:text-lg text-center leading-snug px-1 m-0">{{ titolo_video | escape }}</p>
@@ -602,7 +585,7 @@
               <span class="text-sm sm:text-base lg:text-lg font-serif flex items-center gap-3"><i class="ph-fill ph-chart-line-down text-primary text-xl lg:text-2xl hidden md:block shrink-0"></i> E se non vedessi risultati?</span>
               <span class="relative ml-4 h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180 bg-black/50 rounded-full flex items-center justify-center p-1 border border-white/10"><i class="ph-bold ph-caret-down text-sm shrink-0"></i></span>
             </summary>
-            <div class="px-4 sm:px-5 lg:px-7 pb-4 sm:pb-5 lg:pb-7 text-gray-300 leading-relaxed font-light border-t border-white/5 pt-3 sm:pt-4 text-sm sm:text-base w-full text-left">Hai la garanzia “Soddisfatti o Rimborsati”. Se entro 30 giorni dalla consegna del piano ci scrivi che qualcosa non va e verifichiamo un difetto, il piano viene rivisto gratuitamente, fino a 2 volte. Se resti insoddisfatta anche dopo le revisioni, hai diritto a un rimborso parziale, proporzionato al pacchetto scelto. Le condizioni complete ti vengono spiegate prima di iniziare.</div>
+            <div class="px-4 sm:px-5 lg:px-7 pb-4 sm:pb-5 lg:pb-7 text-gray-300 leading-relaxed font-light border-t border-white/5 pt-3 sm:pt-4 text-sm sm:text-base w-full text-left">Hai la garanzia “Soddisfatta o Rimborsata”: se segui il percorso e i risultati non arrivano, ti rimborsiamo. Le condizioni ti vengono spiegate prima di iniziare.</div>
           </details>
 
           <details class="oo-glass group [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:bg-white/5 transition-colors border border-white/5 w-full text-left">
@@ -626,7 +609,7 @@
               <span class="text-sm sm:text-base lg:text-lg font-serif flex items-center gap-3"><i class="ph-fill ph-user-circle text-primary text-xl lg:text-2xl hidden md:block shrink-0"></i> Non sono sicura che sia per me</span>
               <span class="relative ml-4 h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180 bg-black/50 rounded-full flex items-center justify-center p-1 border border-white/10"><i class="ph-bold ph-caret-down text-sm shrink-0"></i></span>
             </summary>
-            <div class="px-4 sm:px-5 lg:px-7 pb-4 sm:pb-5 lg:pb-7 text-gray-300 leading-relaxed font-light border-t border-white/5 pt-3 sm:pt-4 text-sm sm:text-base w-full text-left">Richiedi informazioni: in una breve chiamata capiamo insieme se il tuo profilo è adatto al percorso, senza impegno.</div>
+            <div class="px-4 sm:px-5 lg:px-7 pb-4 sm:pb-5 lg:pb-7 text-gray-300 leading-relaxed font-light border-t border-white/5 pt-3 sm:pt-4 text-sm sm:text-base w-full text-left">Richiedi informazioni: in una breve chiamata capiamo insieme se il tuo profilo è adatto al percorso.</div>
           </details>
 
           <details class="oo-glass group [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:bg-white/5 transition-colors border border-white/5 w-full text-left">
@@ -976,6 +959,8 @@
     { "type": "text", "id": "hero_video_url", "label": "Link diretto al video (file .mp4 su GoHighLevel)", "info": "Libreria media di GoHighLevel: copia l'URL del file. Vuoto e senza codice di incorporamento: il video non compare." },
     { "type": "text", "id": "hero_video_embed", "label": "Oppure indirizzo da incorporare (iframe)", "info": "Solo il valore src dell'iframe fornito da GoHighLevel. Se compilato, ha la precedenza sul link diretto." },
     { "type": "checkbox", "id": "hero_video_vertical", "label": "Video verticale (9:16)", "default": false },
+    { "type": "header", "content": "Video testimonianze" },
+    { "type": "checkbox", "id": "video_placeholders", "label": "Mostra i riquadri anche senza video", "info": "Solo per l'anteprima: i riquadri senza link compaiono con la scritta Video in arrivo. Spegnere prima di mandare traffico alla pagina.", "default": false },
     { "type": "header", "content": "Prima e dopo" },
     { "type": "textarea", "id": "results_images", "label": "Carrellata: nomi dei file", "info": "Un nome per riga, nell'ordine in cui compaiono (es. oasi-risultato-01.webp, cartella assets del tema). Vuoto: la carrellata non compare. Usare solo foto con il consenso scritto della persona." },
     { "type": "text", "id": "hero_result_image", "label": "Prima schermata: foto prima e dopo", "info": "Nome del file nel tema. Compare sopra il pulsante solo se non c'è un video. Vuoto: nessuna foto." },

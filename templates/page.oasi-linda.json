@@ -50,7 +50,8 @@
         "host_facts": "Ex farmacista, con una seconda laurea in Nutrizione\nSpecializzata in nutrizione al femminile, dal ciclo alla menopausa\nPiù di 100 donne aiutate a ritrovare equilibrio\nRubrica mensile di nutrizione e stile di vita su Tusciaweb da tre anni",
         "hero_video_name": "Marcela",
         "results_images": "oasi-risultato-01.webp\noasi-risultato-02.webp\noasi-risultato-03.webp\noasi-risultato-04.webp\noasi-risultato-05.webp\noasi-risultato-06.webp\noasi-risultato-07.webp\noasi-risultato-08.webp\noasi-risultato-09.webp\noasi-risultato-10.webp\noasi-risultato-11.webp\noasi-risultato-12.webp",
-        "hero_result_image": "oasi-risultato-02.webp"
+        "hero_result_image": "oasi-risultato-02.webp",
+        "video_placeholders": true
       }
     }
   },

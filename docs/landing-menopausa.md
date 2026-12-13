@@ -38,6 +38,7 @@ Per cambiare un testo del copy comune: modificare `tools/landing-menopausa/secti
 | `host_story_title`, `host_story`, `host_facts` | Titolo della scheda, testo in prima persona (rich text) ed elenco di fatti (uno per riga) |
 | `hero_video_name`, `hero_video_url`, `hero_video_embed`, `hero_video_vertical` | Videotestimonianza nella prima schermata (vedi sotto) |
 | `results_images` | Carrellata prima e dopo: un nome di file per riga, nell'ordine in cui compaiono (cartella `assets/`). Vuoto: la carrellata e l'ingrandimento non compaiono |
+| `video_placeholders` | Casella per l'anteprima: mostra i riquadri dei blocchi video anche senza link, con la scritta "Video in arrivo". Oggi è accesa nei due template. Va spenta, o i link vanno inseriti, prima di mandare traffico |
 | `hero_result_image` | Foto prima e dopo nella prima schermata, sopra il pulsante. Compare solo finché non c'è un video. Nei template è `oasi-risultato-02.webp` |
 | `typ_url` | Pagina dopo l'invio. Predefinito `https://oasiormonale.com/pages/typ-richiesta-info` |
 | `webhook_url` | Webhook GoHighLevel. Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
@@ -53,7 +54,7 @@ Ogni video si imposta in uno di due modi:
 - **Link diretto**: l'URL del file `.mp4` nella libreria media di GoHighLevel (formato `https://assets.cdn.filesafe.space/.../media/....mp4`). È la scelta consigliata, funziona bene anche su mobile.
 - **Indirizzo da incorporare**: solo il valore `src` di un iframe fornito da GoHighLevel. Se compilato ha la precedenza sul link diretto.
 
-Un video senza link né indirizzo non compare. Se non ce n'è nessuno la sezione sparisce. Nella prima schermata, finché manca il video di Marcela, sopra il pulsante c'è una foto prima e dopo (`hero_result_image`); quando si inserisce il video, la foto sparisce da sola.
+Un video senza link né indirizzo non compare. Se non ce n'è nessuno la sezione sparisce, salvo che sia acceso `video_placeholders` (vedi sotto). Nella prima schermata, finché manca il video di Marcela, sopra il pulsante c'è una foto prima e dopo (`hero_result_image`); quando si inserisce il video, la foto sparisce da sola.
 
 | Dove | Chi | Formato |
 | --- | --- | --- |
@@ -66,7 +67,7 @@ Evento nel dataLayer all'avvio di ogni video: `oo_video_play` con `video_name` e
 
 ## Carrellata prima e dopo
 
-Subito dopo la prima schermata: titolo "Alcuni risultati reali", carosello orizzontale con scorrimento a scatti (dita su mobile, frecce su desktop) e pulsante "Richiedi informazioni". Toccando una foto si apre a schermo intero, con frecce, tasti freccia, Esc, swipe e ritorno del focus. Evento nel dataLayer all'apertura: `oo_result_zoom` con `result_index` e `variant`. Le immagini portano già nel file la dicitura "Foto condivise con consenso. I risultati variano da persona a persona.". Prima di pubblicare serve il consenso scritto di ogni persona fotografata, anche per l'uso in inserzioni Meta.
+Subito dopo la prima schermata: titolo "Guarda cosa hanno ottenuto altre donne come te", carosello orizzontale con scorrimento a scatti (dita su mobile, frecce su desktop) e pulsante "Richiedi informazioni". Toccando una foto si apre a schermo intero, con frecce, tasti freccia, Esc, swipe e ritorno del focus. Evento nel dataLayer all'apertura: `oo_result_zoom` con `result_index` e `variant`. Le immagini portano già nel file la dicitura "Foto condivise con consenso. I risultati variano da persona a persona.". Prima di pubblicare serve il consenso scritto di ogni persona fotografata, anche per l'uso in inserzioni Meta.
 
 ## Struttura (secondo l'analisi)
 
@@ -79,7 +80,7 @@ Subito dopo la prima schermata: titolo "Alcuni risultati reali", carosello orizz
 | 3. Ribaltamento | La menopausa come seconda giovinezza, la femminilità ancora viva, foto di donne |
 | 4. Promessa | Quattro risultati nella vita di ogni giorno |
 | 5. Meccanismo unico | Perché diete e allenamenti classici spesso non bastano, firma ormonale |
-| 6. Soluzione | "Chi sono io per dirti tutto questo?": foto e storia in prima persona della front woman, "Come funziona il percorso" (1 firma ormonale delineata dal medico, 2 nutrizione ormonale con la biologa nutrizionista, 3 tracciamento delle fasi ormonali, anche in menopausa), garanzia "Soddisfatti o Rimborsati" in un riquadro grande con tre passaggi e i casi in cui si applica |
+| 6. Soluzione | "Chi sono io per dirti tutto questo?": foto e storia in prima persona della front woman, "Come funziona il percorso" (1 firma ormonale delineata dal medico, 2 nutrizione ormonale con la biologa nutrizionista, 3 tracciamento delle fasi ormonali, anche in menopausa), garanzia "Soddisfatta o Rimborsata" in un riquadro grande, con poche righe di testo |
 | Prove e chiusura | Quattro video testimonianza, richiesta finale, FAQ |
 
 ## Fonte delle storie
@@ -87,9 +88,9 @@ Subito dopo la prima schermata: titolo "Alcuni risultati reali", carosello orizz
 Le storie di Linda e Pamela usano solo i fatti scritti nelle loro interviste. Il collegamento ai dolori della pagina è lavoro di copy e va approvato da loro.
 
 - **Linda**: 52 anni, nata a Catania, vive a Viterbo, sposata, una figlia di 11 anni, ex farmacista, seconda laurea in Nutrizione, specializzata in nutrizione al femminile, oltre 100 donne aiutate, rubrica mensile su Tusciaweb da tre anni, studio a Viterbo, insulino-resistenza. Il passaggio sui disturbi alimentari dell'intervista è stato lasciato fuori di proposito (tema sensibile, serve il suo consenso esplicito). I nomi di marito, figlia e cane non compaiono.
-- **Pamela**: 44 anni, sarda, mamma da 15 anni, Bersaglieri, ginnastica ritmica a 7 anni, personal trainer specializzata in allenamento al femminile, corso di riabilitazione funzionale, istruttrice di pilates mat, laureanda in Scienze motorie (non è "dottoressa"), lavora one to one e in piccoli gruppi, attenzione a postura e mobilità.
+- **Pamela**: 44 anni, sarda, mamma da 15 anni, Bersaglieri, ginnastica ritmica a 7 anni, specializzata in allenamento al femminile (non va presentata come personal trainer: nella pagina il ruolo è "esperta di movimento e postura"), corso di riabilitazione funzionale, istruttrice di pilates mat, laureanda in Scienze motorie (non è "dottoressa"), lavora one to one e in piccoli gruppi, attenzione a postura e mobilità.
 
-L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, canotta bianca = Pamela. Va confermato. Per invertire basta scambiare `host_photo_asset` nei due template.
+L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, canotta bianca = Pamela. La foto di Pamela è stata poi modificata con l'AI (camice bianco sopra una maglia bianca al posto della canotta, stessa posa, stesso volto e stesso sfondo): serve il consenso di Pamela e un controllo della somiglianza. Il camice suggerisce una qualifica sanitaria che lei non ha. Va confermato. Per invertire basta scambiare `host_photo_asset` nei due template.
 
 ## Cosa è cambiato rispetto alla versione precedente
 
@@ -101,7 +102,10 @@ L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, cano
 - **Prima schermata**: tolti la riga "Protocollo Oasi Ormonale per la menopausa" e il tondo con la presentatrice. La frase scritta di Erika è sostituita da una videotestimonianza.
 - **Team**: tolta la sezione con le tre professioniste (Sara Pierucci, Rosa Irene, Alessia Migliore).
 - **Video**: i testimonial YouTube e i player di Drive sono sostituiti da video ospitati su GoHighLevel. Tolta la testimonianza sull'endometriosi (cita una patologia e un esito).
-- **Garanzia**: non dice più "100% senza domande". Il riquadro "Fatti, non opinioni" è diventato un blocco grande "Soddisfatti o Rimborsati", con il testo che segue l'articolo 7 dei Termini V3: segnalazione entro 30 giorni dalla consegna del piano, verifica entro 5 giorni lavorativi, fino a 2 revisioni gratuite, poi rimborso parziale e proporzionato al pacchetto scelto. Elenca anche i casi oggettivi in cui si applica (art. 7.2). Non rimanda ai Termini.
+- **Garanzia**: non dice più "100% senza domande". Il riquadro "Fatti, non opinioni" è diventato un blocco grande "Soddisfatta o Rimborsata", scritto al femminile e in poche righe: le dottoresse conoscono il costo di investire senza risultati, il rischio lo prende l'azienda, se si segue il percorso e i risultati non arrivano si rimborsa. Tolti i tre passaggi e l'elenco dei casi. Resta una riga piccola: "Le condizioni ti vengono spiegate prima di iniziare."
+- **Prima schermata**: tolta la didascalia sotto la foto prima e dopo e tolto "Senza impegno" sotto il pulsante (anche nelle FAQ).
+- **Carrellata**: titolo e sottotitolo riscritti in stile risposta diretta, senza numeri o tempi inventati. Resta la frase "I risultati variano da persona a persona".
+- **Video testimonianze**: la sezione è visibile su entrambe le pagine con quattro riquadri "Video in arrivo", finché mancano i link GoHighLevel.
 - **Leggibilità**: il corsivo con grazie (Playfair) resta solo nei titoli. I testi correnti (le tre frasi del ribaltamento, le frasi tra virgolette, le voci dell'elenco prima e oggi, i sottotitoli dei blocchi, le didascalie dei video) sono in Inter non corsivo, più grandi e con più contrasto. Nel CSS il peso `font-light` vale 400 invece di 300 per tutto il testo corrente della landing.
 - **Sub-titolo della prima schermata**: tolta la frase "Oltre 4.000 donne hanno scelto Oasi Ormonale.".
 - **Come funziona**: passaggio 1 "La tua firma ormonale" con il medico che la delinea, passaggio 2 "Nutrizione ormonale", passaggio 3 "Tracciamento delle tue fasi ormonali" (al posto di "Supporto continuo"). La chiusura del blocco "meccanismo" è allineata (firma ormonale delineata dal medico, piano costruito dalla biologa nutrizionista).
@@ -112,8 +116,8 @@ L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, cano
 
 ## Da sapere prima di far partire il traffico
 
-1. **Video su GoHighLevel**: vanno caricati nella libreria media e i link inseriti nei template (vedi sopra). Finché mancano, le pagine non mostrano nessun video.
-2. **Garanzia e Termini**: il nome "Soddisfatti o Rimborsati" fa pensare a un rimborso totale. L'articolo 7 dei Termini V3 prevede invece revisioni gratuite del piano e poi un rimborso parziale e proporzionato, e la landing lo dice in chiaro. Se si vuole promettere di più, va cambiato prima l'articolo 7, poi la pagina.
+1. **Video su GoHighLevel**: vanno caricati nella libreria media e i link inseriti nei template (vedi sopra). Finché mancano, le pagine mostrano i riquadri "Video in arrivo" (casella `video_placeholders`) e nella prima schermata la foto prima e dopo.
+2. **Garanzia e Termini**: "Soddisfatta o Rimborsata, se i risultati non arrivano ti rimborsiamo" promette più di quanto dica l'articolo 7 dei Termini V3, che prevede revisioni gratuite del piano (fino a 2) e poi un rimborso parziale e proporzionato, solo per i casi oggettivi elencati. Chi controlla la pubblicità (AGCM, Meta, provider di pagamento) può contestare la differenza. Va allineato l'articolo 7 (o il testo della pagina) prima di spendere in inserzioni. Anche l'articolo 7 porta ancora il titolo "Soddisfatti o Rimborsati".
 3. **Meta e GTM**: gli script arrivano dal container GTM dell'app XO Insert Code come sulle altre pagine. I tag Meta devono avere come trigger i nuovi indirizzi (`/pages/percorso-linda`, `/pages/percorso-pamela`, oppure una regola `/pages/percorso-`) e un evento sulla pagina dopo l'invio (`/pages/typ-richiesta-info`).
 4. **Pagina dopo l'invio**: è la versione GemPages della TYP, con il copyright 2025 ancora nel piè di pagina.
 5. **Affermazioni da validare**: "primo percorso in Italia", "oltre 4.000 donne" (tolta da questa pagina, ma ancora altrove sul sito), i risultati raccontati nei video. Sono dichiarazioni verificabili da chi controlla la pubblicità (AGCM, provider di pagamento): serve documentazione. Vale anche per "più di 100 donne aiutate" di Linda.

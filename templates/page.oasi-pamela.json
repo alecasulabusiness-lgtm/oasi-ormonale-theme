@@ -43,14 +43,15 @@
         "typ_url": "https://oasiormonale.com/pages/typ-richiesta-info",
         "variant_id": "pamela",
         "host_name": "Pamela",
-        "host_role": "personal trainer",
+        "host_role": "esperta di movimento e postura",
         "host_photo_asset": "oasi-host-pamela.webp",
         "host_story_title": "Mi è sempre importato capire cosa serve davvero a una donna.",
-        "host_story": "<p>Ti capisco, perché anch'io sono una donna e sono mamma. Ho 44 anni e so quanto è facile mettere se stesse all'ultimo posto, tra famiglia e impegni.</p><p>Il movimento mi accompagna da quando avevo 7 anni, con la ginnastica ritmica. Più avanti ho fatto parte dell'esercito, nel corpo dei Bersaglieri, e lì si è accesa la mia passione per la corsa.</p><p>Mi ha sempre appassionata capire e mettere in pratica ciò che serve a una donna per stare bene a 360 gradi, estetica compresa. Per questo ho studiato: mi sono specializzata come personal trainer in allenamento al femminile, ho seguito un corso di riabilitazione funzionale, sono istruttrice di pilates mat e sto completando la laurea in Scienze motorie.</p><p>Lavoro da sempre con le donne, una a una e in piccoli gruppi, con particolare attenzione a postura e mobilità. Lo dico perché, se oggi ti senti gonfia o stanca, forse ti serve anche qualcuno che guardi come ti muovi, oltre a quello che mangi.</p>",
-        "host_facts": "Personal trainer specializzata in allenamento al femminile\nCorso di riabilitazione funzionale\nIstruttrice di pilates mat\nLaureanda in Scienze motorie\nHa fatto parte dell'esercito, nel corpo dei Bersaglieri",
+        "host_story": "<p>Ti capisco, perché anch'io sono una donna e sono mamma. Ho 44 anni e so quanto è facile mettere se stesse all'ultimo posto, tra famiglia e impegni.</p><p>Il movimento mi accompagna da quando avevo 7 anni, con la ginnastica ritmica. Più avanti ho fatto parte dell'esercito, nel corpo dei Bersaglieri, e lì si è accesa la mia passione per la corsa.</p><p>Mi ha sempre appassionata capire e mettere in pratica ciò che serve a una donna per stare bene a 360 gradi, estetica compresa. Per questo ho studiato: mi sono specializzata in allenamento al femminile, ho seguito un corso di riabilitazione funzionale, sono istruttrice di pilates mat e sto completando la laurea in Scienze motorie.</p><p>Lavoro da sempre con le donne, una a una e in piccoli gruppi, con particolare attenzione a postura e mobilità. Lo dico perché, se oggi ti senti gonfia o stanca, forse ti serve anche qualcuno che guardi come ti muovi, oltre a quello che mangi.</p>",
+        "host_facts": "Specializzata in allenamento al femminile\nCorso di riabilitazione funzionale\nIstruttrice di pilates mat\nLaureanda in Scienze motorie\nHa fatto parte dell'esercito, nel corpo dei Bersaglieri",
         "hero_video_name": "Marcela",
         "results_images": "oasi-risultato-01.webp\noasi-risultato-02.webp\noasi-risultato-03.webp\noasi-risultato-04.webp\noasi-risultato-05.webp\noasi-risultato-06.webp\noasi-risultato-07.webp\noasi-risultato-08.webp\noasi-risultato-09.webp\noasi-risultato-10.webp\noasi-risultato-11.webp\noasi-risultato-12.webp",
-        "hero_result_image": "oasi-risultato-02.webp"
+        "hero_result_image": "oasi-risultato-02.webp",
+        "video_placeholders": true
       }
     }
   },
