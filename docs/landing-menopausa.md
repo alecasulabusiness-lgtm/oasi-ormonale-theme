@@ -13,7 +13,7 @@ La parola "menopausa" non compare in nessun indirizzo, né delle landing né del
 | Versione Pamela | `/pages/percorso-pamela` | `page.oasi-pamela` |
 | Pagina dopo l'invio (TYP) | `/pages/typ-richiesta-info` | GemPages |
 
-Il vecchio indirizzo `/pages/typ-pa-menopausa` reindirizza (301) a quello nuovo. `/pages/menopausa` non esiste più. Le tre landing sono `noindex`.
+Il vecchio indirizzo `/pages/typ-pa-menopausa` reindirizza (301) a quello nuovo. `/pages/menopausa` non esiste più. Le tre landing sono `noindex`: lo fa il metafield di pagina `seo.hidden` = 1 (tipo intero), che va impostato anche su ogni nuova versione. Le pagine si creano con titolo "Percorso <nome>", handle `percorso-<nome>` e suffisso di template `oasi-<nome>`.
 
 ## File
 
