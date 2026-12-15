@@ -7,7 +7,7 @@
   della thank you page si cambiano dall'editor del tema. Il CSS sta in assets/oasi-lp-percorso.css
   (generato con Tailwind da tools/landing-menopausa/build.py: non modificarlo a mano).
   @example
-  <!-- Template page.oasi-linda o page.oasi-pamela, pagine percorso-linda e percorso-pamela -->
+  <!-- Template page.oasi-linda, page.oasi-pamela o page.oasi-mafalda, pagine percorso-linda, percorso-pamela e percorso-mafalda -->
 {% endcomment %}
 {%- liquid
   assign s = section.settings
@@ -1018,7 +1018,7 @@
   "name": "Oasi: landing menopausa",
   "settings": [
     { "type": "header", "content": "Chi presenta la pagina" },
-    { "type": "text", "id": "variant_id", "label": "Nome della versione", "info": "Per il test: finisce nel dataLayer e nel CRM (es. linda, pamela)." },
+    { "type": "text", "id": "variant_id", "label": "Nome della versione", "info": "Per il test: finisce nel dataLayer e nel CRM (es. linda, pamela, mafalda)." },
     { "type": "text", "id": "host_name", "label": "Nome", "info": "Vuoto: la pagina non mostra nessuna presentatrice e usa la storia di fondazione." },
     { "type": "text", "id": "host_role", "label": "Ruolo" },
     { "type": "image_picker", "id": "host_photo", "label": "Foto (dai File di Shopify)", "info": "Formato verticale 4:5. Se vuota si usa il file del campo sotto." },

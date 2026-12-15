@@ -17,6 +17,7 @@ TEMPLATES = [
     "templates/page.oasi-typ-setter.json",
     "templates/page.oasi-linda.json",
     "templates/page.oasi-pamela.json",
+    "templates/page.oasi-mafalda.json",
     "sections/header-group.json",
     "sections/footer-group.json",
 ]

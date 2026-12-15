@@ -1,0 +1,85 @@
+{
+  "layout": "theme.oasi-legal",
+  "sections": {
+    "main": {
+      "type": "oasi-landing-menopausa",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "caption": "Menopausa",
+            "youtube_id": "CAtA63rWwBs",
+            "duration": "25:39",
+            "vertical": false,
+            "thumb_asset": "oasi-video-01.webp"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "caption": "Perdita di peso",
+            "youtube_id": "QA3YsY100EM",
+            "duration": "9:50",
+            "vertical": false,
+            "thumb_asset": "oasi-video-02.webp"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "caption": "Fame emotiva",
+            "youtube_id": "d4xvYo5HoBo",
+            "duration": "7:02",
+            "vertical": false,
+            "thumb_asset": "oasi-video-03.webp"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "caption": "Le avevano provate tutte!",
+            "youtube_id": "ABASRSozoew",
+            "duration": "4:57",
+            "vertical": false,
+            "thumb_asset": "oasi-video-04.webp"
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "caption": "Patologie ormonali",
+            "youtube_id": "5-KkG6VhK1s",
+            "duration": "14:53",
+            "vertical": false,
+            "thumb_asset": "oasi-video-05.webp"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5"
+      ],
+      "settings": {
+        "typ_url": "https://oasiormonale.com/pages/typ-richiesta-info",
+        "variant_id": "mafalda",
+        "host_name": "Mafalda",
+        "host_role": "biologa nutrizionista",
+        "host_photo_asset": "oasi-host-mafalda.webp",
+        "host_story_title": "Dopo i 40 anni ho conosciuto da vicino i sintomi della perimenopausa.",
+        "host_story": "<p>Ti capisco, perché anch'io sono una donna e sono mamma. So bene cosa vuol dire far stare tutto in una giornata.</p><p>Il mio percorso è iniziato in laboratorio, dove lavoro ancora oggi come biologa. Lì ho imparato a leggere ciò che il corpo racconta attraverso le analisi: ormoni, parametri metabolici, segnali che spesso arrivano molto prima dei sintomi.</p><p>La maternità mi ha dato la spinta decisiva. Volevo educare mio figlio a una corretta alimentazione e ho ripreso a studiare. Ho scoperto il cibo come strumento di salute e di prevenzione, e mi sono laureata in Scienze della Nutrizione Umana.</p><p>Dopo i 40 anni ho sentito che il mio corpo stava cambiando e ho conosciuto da vicino la perimenopausa. Negli stessi anni ho accolto in studio molte donne: ho ascoltato le loro storie e i loro sintomi, il loro sentirsi spesso confuse e poco comprese. Da lì ho deciso di dedicarmi a loro e allo studio degli ormoni femminili nelle diverse fasi della vita.</p><p>Nel mio lavoro insegno abitudini sane e sostenibili, perché ogni donna possa diventare autonoma nella cura di sé.</p>",
+        "host_facts": "Biologa nutrizionista iscritta all'Albo dei Biologi\nLaurea in Biologia Generale e Applicata e laurea magistrale in Scienze della Nutrizione Umana\nBiologa in un laboratorio di analisi cliniche, con consulenze su perimenopausa e menopausa\nMaster in Comunicazione Scientifica, articoli per Salutarmente e Microbiologia Italia\nOspite a Sicilia in Diretta: grasso addominale, menopausa e peso che cambia",
+        "hero_video_name": "Marcela",
+        "results_images": "oasi-risultato-01.webp\noasi-risultato-02.webp\noasi-risultato-03.webp\noasi-risultato-04.webp\noasi-risultato-05.webp\noasi-risultato-06.webp\noasi-risultato-07.webp\noasi-risultato-08.webp\noasi-risultato-09.webp\noasi-risultato-10.webp\noasi-risultato-11.webp\noasi-risultato-12.webp",
+        "hero_result_image": "oasi-risultato-02.webp",
+        "video_placeholders": false,
+        "webhook_url": "https://services.leadconnectorhq.com/hooks/fNHShT4mk8mc6arRPhOz/webhook-trigger/b1c56c75-10f3-426f-af96-1aabc1eae82f"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

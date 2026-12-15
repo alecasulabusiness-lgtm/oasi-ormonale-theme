@@ -1,6 +1,6 @@
-# Landing percorso ormonale: versioni di test Linda e Pamela
+# Landing percorso ormonale: versioni di test Linda, Pamela e Mafalda
 
-Landing per le campagne Meta sul dimagrimento in menopausa. Rifatta dalla versione HTML precedente (Tailwind via CDN, fuori da Shopify) seguendo l'analisi sulla coerenza tra ads e pagina. Esistono due versioni identiche per tutto il copy: cambia solo la front woman (foto, storia, titolo della sua scheda). Così il test A/B misura l'effetto della persona e nient'altro.
+Landing per le campagne Meta sul dimagrimento in menopausa. Rifatta dalla versione HTML precedente (Tailwind via CDN, fuori da Shopify) seguendo l'analisi sulla coerenza tra ads e pagina. Esistono tre versioni identiche per tutto il copy: cambia solo la front woman (foto, storia, titolo della sua scheda). Così il test A/B misura l'effetto della persona e nient'altro.
 
 ## Indirizzi
 
@@ -9,20 +9,21 @@ La parola "menopausa" non compare in nessun indirizzo, né delle landing né del
 | Pagina | Indirizzo | Template |
 | --- | --- | --- |
 | Versione Linda | `/pages/percorso-linda` | `page.oasi-linda` |
+| Versione Mafalda | `/pages/percorso-mafalda` | `page.oasi-mafalda` |
 | Versione Pamela | `/pages/percorso-pamela` | `page.oasi-pamela` |
 | Pagina dopo l'invio (TYP) | `/pages/typ-richiesta-info` | GemPages |
 
-Il vecchio indirizzo `/pages/typ-pa-menopausa` reindirizza (301) a quello nuovo. `/pages/menopausa` non esiste più. Le due landing sono `noindex`.
+Il vecchio indirizzo `/pages/typ-pa-menopausa` reindirizza (301) a quello nuovo. `/pages/menopausa` non esiste più. Le tre landing sono `noindex`.
 
 ## File
 
 | File | Cosa fa |
 | --- | --- |
-| `templates/page.oasi-linda.json`, `templates/page.oasi-pamela.json` | Template di pagina: layout `theme.oasi-legal` (senza header e footer del sito, con gli script dell'app GTM), una sezione, tutte le impostazioni della front woman e i cinque video |
+| `templates/page.oasi-linda.json`, `templates/page.oasi-pamela.json`, `templates/page.oasi-mafalda.json` | Template di pagina: layout `theme.oasi-legal` (senza header e footer del sito, con gli script dell'app GTM), una sezione, tutte le impostazioni della front woman e i cinque video |
 | `sections/oasi-landing-menopausa.liquid` | Markup, modulo e JavaScript. Generato: non si modifica a mano |
 | `assets/oasi-lp-percorso.css` | CSS compilato (utility Tailwind usate + stile personalizzato). Generato |
 | `assets/oasi-video-01.webp` … `oasi-video-05.webp` | Anteprime delle cinque testimonianze YouTube (fotogramma predefinito di ogni video, 960×540), ospitate nel tema così la pagina non contatta Google prima del clic |
-| `assets/oasi-host-linda.webp`, `assets/oasi-host-pamela.webp` | Foto delle due front woman, ritagliate in 4:5 |
+| `assets/oasi-host-linda.webp`, `assets/oasi-host-pamela.webp`, `assets/oasi-host-mafalda.webp` | Foto delle tre front woman, ritagliate in 4:5 |
 | `assets/oasi-risultato-01.webp` … `oasi-risultato-12.webp` | Le 12 immagini prima e dopo (900×1200), ritagliate dalle storie Instagram con logo e didascalia di consenso |
 | `tools/landing-menopausa/` | Sorgenti e build: `section.tpl.liquid` (markup), `custom.css`, `tailwind.config.js`, `build.py` |
 
@@ -39,12 +40,12 @@ Per cambiare un testo del copy comune: modificare `tools/landing-menopausa/secti
 | `host_story_title`, `host_story`, `host_facts` | Titolo della scheda, testo in prima persona (rich text) ed elenco di fatti (uno per riga) |
 | `hero_video_name`, `hero_video_url`, `hero_video_embed`, `hero_video_vertical` | Videotestimonianza nella prima schermata (vedi sotto) |
 | `results_images` | Carrellata prima e dopo: un nome di file per riga, nell'ordine in cui compaiono (cartella `assets/`). Vuoto: la carrellata e l'ingrandimento non compaiono |
-| `video_placeholders` | Casella per l'anteprima: mostra i riquadri dei blocchi video anche senza link, con la scritta "Video in arrivo". Oggi è spenta nei due template, perché i riquadri hanno i video YouTube. Va spenta, o i link vanno inseriti, prima di mandare traffico |
+| `video_placeholders` | Casella per l'anteprima: mostra i riquadri dei blocchi video anche senza link, con la scritta "Video in arrivo". Oggi è spenta nei tre template, perché i riquadri hanno i video YouTube. Va spenta, o i link vanno inseriti, prima di mandare traffico |
 | `hero_result_image` | Foto prima e dopo nella prima schermata, sopra il pulsante. Compare solo finché non c'è un video. Nei template è `oasi-risultato-02.webp` |
 | `typ_url` | Pagina dopo l'invio. Predefinito `https://oasiormonale.com/pages/typ-richiesta-info` |
-| `webhook_url` | Webhook GoHighLevel di questa pagina. Ogni template lo imposta in modo esplicito (oggi lo stesso indirizzo per Linda e Pamela). Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
+| `webhook_url` | Webhook GoHighLevel di questa pagina. Ogni template lo imposta in modo esplicito (oggi lo stesso indirizzo per Linda, Pamela e Mafalda). Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
 
-Se `host_name` non è impostato, la sezione mostra il blocco precedente con la storia della madre. Le due versioni di test non lo usano.
+Se `host_name` non è impostato, la sezione mostra il blocco precedente con la storia della madre. Le tre versioni di test non lo usano.
 
 ## Video testimonianza (YouTube e GoHighLevel, mai Google Drive)
 
@@ -88,12 +89,14 @@ Subito dopo la prima schermata: titolo "Guarda cosa hanno ottenuto altre donne c
 
 ## Fonte delle storie
 
-Le storie di Linda e Pamela usano solo i fatti scritti nelle loro interviste. Il collegamento ai dolori della pagina è lavoro di copy e va approvato da loro.
+Le storie di Linda, Pamela e Mafalda usano solo i fatti scritti nelle loro interviste e schede. Il collegamento ai dolori della pagina è lavoro di copy e va approvato da loro.
 
 - **Linda**: 52 anni, nata a Catania, vive a Viterbo, sposata, una figlia di 11 anni, ex farmacista, seconda laurea in Nutrizione, specializzata in nutrizione al femminile, oltre 100 donne aiutate, rubrica mensile su Tusciaweb da tre anni, studio a Viterbo, insulino-resistenza. Il passaggio sui disturbi alimentari dell'intervista è stato lasciato fuori di proposito (tema sensibile, serve il suo consenso esplicito). I nomi di marito, figlia e cane non compaiono.
 - **Pamela**: 44 anni, sarda, mamma da 15 anni, Bersaglieri, ginnastica ritmica a 7 anni, specializzata in allenamento al femminile (non va presentata come personal trainer: nella pagina il ruolo è "professionista esperta di salute ormonale femminile", dicitura voluta dal cliente: le qualifiche elencate sono tutte legate al movimento, quindi servono i titoli reali in salute ormonale prima di usare la dicitura in pubblicità), corso di riabilitazione funzionale, istruttrice di pilates mat, laureanda in Scienze motorie (non è "dottoressa"), lavora one to one e in piccoli gruppi, attenzione a postura e mobilità.
 
-L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, canotta bianca = Pamela. La foto di Pamela è stata poi modificata con l'AI (camice bianco sopra una maglia bianca al posto della canotta, stessa posa, stesso volto e stesso sfondo): serve il consenso di Pamela e un controllo della somiglianza. Il camice suggerisce una qualifica sanitaria che lei non ha. Va confermato. Per invertire basta scambiare `host_photo_asset` nei due template.
+- **Mafalda**: Mafalda De Vita, biologa nutrizionista iscritta all'Albo dei Biologi (sez. A), laurea in Biologia Generale e Applicata (Federico II, Napoli) e laurea magistrale in Scienze della Nutrizione Umana LM-61 (San Raffaele, Roma), biologa in un laboratorio di analisi cliniche dove fa anche consulenze nutrizionali con focus su perimenopausa e menopausa, mamma di un figlio, sintomi della perimenopausa dopo i 40 anni, master in Comunicazione Scientifica (Make It So e Aboca), articoli per Salutarmente e Microbiologia Italia, due volte ospite di "Sicilia in Diretta" (grasso addominale; menopausa e peso che cambia), ospite del podcast di Microbiologia Italia su Spotify. Fonte: la sua scheda di presentazione. Nella pagina l'età non compare (la scheda non la dà). La frase "non do solo una dieta" della scheda è stata riscritta in positivo ("insegno abitudini sane e sostenibili"). Restano fuori dalla pagina i corsi di aggiornamento (primi 1000 giorni, nefropatico, ristorazione collettiva) e le location (studio, casa, spazio all'aperto). Il nome è "Mafalda" come per le altre due; con "Dott.ssa Mafalda De Vita" il test non sarebbe più alla pari.
+
+La foto di Mafalda è il ritaglio 4:5 della sua scheda grafica, senza altre modifiche da parte mia. Non so se l'immagine ricevuta sia una fotografia originale o già elaborata: va confermata l'origine e il consenso all'uso in pubblicità. Per Linda e Pamela, l'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, canotta bianca = Pamela. La foto di Pamela è stata poi modificata con l'AI (camice bianco sopra una maglia bianca al posto della canotta, stessa posa, stesso volto e stesso sfondo): serve il consenso di Pamela e un controllo della somiglianza. Il camice suggerisce una qualifica sanitaria che lei non ha. Va confermato. Per invertire basta scambiare `host_photo_asset` nei due template.
 
 ## Cosa è cambiato rispetto alla versione precedente
 
@@ -101,7 +104,7 @@ L'abbinamento foto-nome è stato dedotto: camice bianco e occhiali = Linda, cano
 - **Titolo e sub-titolo**: in positivo, con riprova sociale. L'eyebrow "Quando hai smesso di provarci…" è tolto.
 - **Promessa generica** ("Già dalla prima settimana vedrai un addome più piatto…") sostituita da una testimonianza (prima la frase di Erika, ora un video).
 - **Sezioni tolte**: "Non è solo una fase, non è solo l'età", la griglia dei sei benefici (ormone della crescita, rughe, libido), la linea del tempo "dopo 7-10 giorni… dal 21° giorno", "Niente farmaci o pillole", "tonicità muscolare come a 30 anni". Erano promesse sanitarie e di tempi molto forti.
-- **Storia della madre** (51 kg): sostituita nelle due versioni di test dalla storia della front woman, scritta in prima persona come percorso (punto di partenza, studio, risultato) con un motivo che la lega ai dolori della pagina. Tolti città di nascita e di residenza, studio, età della figlia.
+- **Storia della madre** (51 kg): sostituita nelle tre versioni di test dalla storia della front woman, scritta in prima persona come percorso (punto di partenza, studio, risultato) con un motivo che la lega ai dolori della pagina. Tolti città di nascita e di residenza, studio, età della figlia.
 - **Prima schermata**: tolti la riga "Protocollo Oasi Ormonale per la menopausa" e il tondo con la presentatrice. La frase scritta di Erika è sostituita da una videotestimonianza.
 - **Team**: tolta la sezione con le tre professioniste (Sara Pierucci, Rosa Irene, Alessia Migliore).
 - **Video**: i testimonial YouTube e i player di Drive sono sostituiti da video ospitati su GoHighLevel. Tolta la testimonianza sull'endometriosi (cita una patologia e un esito).
@@ -130,8 +133,8 @@ Il modulo invia un POST JSON al `webhook_url` della pagina (trigger "Inbound Web
 | `phone` | Normalizzato: senza spazi o simboli, `00` diventa `+`, senza prefisso si aggiunge `+39`. Il modulo accetta solo `+` seguito da 8-15 cifre |
 | `phone_raw` | Il numero come scritto dalla persona |
 | `source` | Sempre "Landing Page Menopausa" |
-| `funnel` | `percorso-linda` o `percorso-pamela`: è il campo con cui il workflow distingue le due pagine |
-| `variant` | `linda` o `pamela` |
+| `funnel` | `percorso-linda`, `percorso-pamela` o `percorso-mafalda`: è il campo con cui il workflow distingue le pagine |
+| `variant` | `linda`, `pamela` o `mafalda` |
 | `url`, `page_url` | Indirizzo della pagina, parametri compresi |
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content` | Dall'indirizzo della pagina |
 | `fbclid`, `gclid`, `fbp`, `fbc` | Identificativi delle campagne Meta e Google |
@@ -145,7 +148,7 @@ Comportamento dell'invio:
 - **Campo trappola `website`** (nascosto): se compilato, porta alla TYP senza chiamare il CRM.
 - **Doppio invio**: il pulsante resta disabilitato mentre la richiesta è in corso.
 
-Webhook separato per pagina: la sezione è la stessa, ma ogni template ha il suo `webhook_url`. Per avere due workflow GHL distinti basta creare un secondo trigger "Inbound Webhook", incollare il nuovo indirizzo in `templates/page.oasi-pamela.json` (o `page.oasi-linda.json`) e fare il push. Con un solo workflow, le due pagine si distinguono dal campo `funnel`.
+Webhook separato per pagina: la sezione è la stessa, ma ogni template ha il suo `webhook_url`. Per avere due workflow GHL distinti basta creare un secondo trigger "Inbound Webhook", incollare il nuovo indirizzo in `templates/page.oasi-pamela.json` (o `page.oasi-linda.json`) e fare il push. Con un solo workflow, le tre pagine si distinguono dal campo `funnel`.
 
 Verifiche fatte: prova locale con webhook simulato (200, 500, rete caduta, risposta in 6 secondi, campo trappola, telefono non valido) su entrambe le pagine; il preflight CORS dei due endpoint GHL noti (`OPTIONS`) risponde `access-control-allow-origin: *` con `POST` e intestazioni consentiti. Non è stato inviato nessun lead di prova al CRM.
 
@@ -157,6 +160,6 @@ Spazi verticali ridotti per la lettura da telefono: sezioni da 64 a 48 px sopra 
 
 1. **Video su GoHighLevel**: vanno caricati nella libreria media e i link inseriti nei template (vedi sopra). Serve solo quello di Marcela per la prima schermata: finché manca, in alto c'è la foto prima e dopo.
 2. **Garanzia e Termini**: "Soddisfatta o Rimborsata, se i risultati non arrivano ti rimborsiamo" promette più di quanto dica l'articolo 7 dei Termini V3, che prevede revisioni gratuite del piano (fino a 2) e poi un rimborso parziale e proporzionato, solo per i casi oggettivi elencati. Chi controlla la pubblicità (AGCM, Meta, provider di pagamento) può contestare la differenza. Va allineato l'articolo 7 (o il testo della pagina) prima di spendere in inserzioni. Anche l'articolo 7 porta ancora il titolo "Soddisfatti o Rimborsati".
-3. **Meta e GTM**: gli script arrivano dal container GTM dell'app XO Insert Code come sulle altre pagine. I tag Meta devono avere come trigger i nuovi indirizzi (`/pages/percorso-linda`, `/pages/percorso-pamela`, oppure una regola `/pages/percorso-`) e un evento sulla pagina dopo l'invio (`/pages/typ-richiesta-info`).
+3. **Meta e GTM**: gli script arrivano dal container GTM dell'app XO Insert Code come sulle altre pagine. I tag Meta devono avere come trigger i nuovi indirizzi (`/pages/percorso-linda`, `/pages/percorso-pamela`, `/pages/percorso-mafalda`, oppure una regola `/pages/percorso-`) e un evento sulla pagina dopo l'invio (`/pages/typ-richiesta-info`).
 4. **Pagina dopo l'invio**: è la versione GemPages della TYP, con il copyright 2025 ancora nel piè di pagina.
 5. **Affermazioni da validare**: "primo percorso in Italia", "oltre 4.000 donne" (tolta da questa pagina, ma ancora altrove sul sito), i risultati raccontati nei video. Sono dichiarazioni verificabili da chi controlla la pubblicità (AGCM, provider di pagamento): serve documentazione. Vale anche per "più di 100 donne aiutate" di Linda.
