@@ -55,3 +55,7 @@ Testo 20 px su telefono e 21 da 1000 px in su. Nessun testo sotto i 16 px, trann
 - `oasi-linda-foto.webp`, `oasi-linda-sorriso.webp`: fotogrammi dai video di Linda.
 - `oasi-linda-braccia-conserte.webp`: scontorno di `oasi-host-linda.webp`.
 - `oasi-firma-linda.svg`: firma provvisoria (font La Belle Aurore).
+
+## Se una modifica non compare online
+
+Il tema si aggiorna da GitHub, di solito in meno di un minuto. Se dopo qualche minuto la pagina è ancora quella vecchia, la notifica a Shopify può essersi persa: il commit successivo sullo stesso ramo porta online anche quello rimasto indietro.
