@@ -1,7 +1,7 @@
 /* Landing del libro gratuito (sezione oasi-landing-libro). Palette e font arrivano da oasi-brand.css.
    Il segno ricorrente è il tratto a penna (.ol-strike, .ol-line__pen): Linda che barra i consigli sbagliati. */
 
-.ol { font-family: var(--oasi-text); font-size: 19px; line-height: 1.55; color: var(--oasi-burgundy); background: var(--oasi-white); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+.ol { font-family: var(--oasi-text); font-size: 20px; line-height: 1.55; color: var(--oasi-burgundy); background: var(--oasi-white); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 .ol *, .ol *::before, .ol *::after { box-sizing: border-box; }
 .ol [hidden] { display: none !important; }
 .ol :where(p, h1, h2, ul, figure, dialog) { margin: 0; padding: 0; }
@@ -15,15 +15,15 @@
 .ol-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
 .ol-ico { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
-.ol-h1 { font-size: clamp(1.55rem, 7.7vw, 2.5rem); line-height: 1.07; letter-spacing: -.03em; }
-.ol-h2 { font-size: clamp(2.05rem, 8.2vw, 2.7rem); line-height: 1.08; letter-spacing: -.03em; }
-.ol-h2--xl { font-size: clamp(2.3rem, 9.4vw, 3.1rem); }
+.ol-h1 { font-size: clamp(1.35rem, 7.4vw, 2.6rem); line-height: 1.12; letter-spacing: -.03em; }
+.ol-h2 { font-size: clamp(2.05rem, 8.6vw, 2.8rem); line-height: 1.12; letter-spacing: -.03em; }
+.ol-h2--xl { font-size: clamp(2.2rem, 9.4vw, 3.1rem); }
 .ol-h1 strong, .ol-h2 strong { font-weight: 700; }
 .ol-h1 span, .ol-h1 strong { display: block; }
 .ol-keep { display: inline-block; }
 
 /* Bottone */
-.ol-btn { appearance: none; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; padding: 12px 26px; border: 0; border-radius: 999px; background: var(--oasi-burgundy); color: var(--oasi-white); font: 600 1.16rem/1.2 var(--oasi-display); letter-spacing: -.01em; text-align: center; cursor: pointer; transition: background-color .18s, transform .18s; }
+.ol-btn { appearance: none; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; padding: 12px 26px; border: 0; border-radius: 999px; background: var(--oasi-burgundy); color: var(--oasi-white); font: 600 1.22rem/1.2 var(--oasi-display); letter-spacing: -.01em; text-align: center; cursor: pointer; transition: background-color .18s, transform .18s; }
 .ol-btn:hover { background: var(--oasi-tint); }
 .ol-btn:active { transform: scale(.985); }
 .ol-btn:disabled { background: var(--oasi-brown); color: var(--oasi-white); cursor: default; }
@@ -36,24 +36,28 @@
 .ol-strike path { fill: none; stroke: var(--oasi-rose); stroke-width: 5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* Prezzo e scadenza */
-.ol-price { display: flex; align-items: center; gap: 9px; font-family: var(--oasi-display); white-space: nowrap; line-height: 1; }
-.ol-price__old { position: relative; font-size: 1.2rem; font-weight: 400; }
-.ol-price__old .ol-strike path { stroke: var(--oasi-tint); stroke-width: 3px; }
-.ol-price__new { font-size: 3.1rem; font-weight: 700; letter-spacing: -.055em; }
-.ol-dead__text { text-wrap: balance; font: 600 .97rem/1.2 var(--oasi-display); letter-spacing: -.01em; }
-.ol-count { display: flex; gap: 13px; margin-top: 5px; }
+.ol-price { display: flex; align-items: center; gap: 12px; font-family: var(--oasi-display); white-space: nowrap; line-height: 1; }
+.ol-price__old { position: relative; font-size: 1.75rem; font-weight: 400; letter-spacing: -.02em; }
+/* In diagonale e sottile: barra il prezzo e lascia leggere il numero. */
+.ol-price__old .ol-strike { transform: rotate(-14deg); }
+.ol-price__old .ol-strike path { stroke: var(--oasi-tint); stroke-width: 2.5px; }
+.ol-price__new { font-size: 3.2rem; font-weight: 700; letter-spacing: -.055em; }
+.ol-dead__text { text-wrap: balance; font: 600 1.25rem/1.25 var(--oasi-display); letter-spacing: -.015em; }
+.ol-count { display: flex; gap: 14px; margin-top: 6px; }
 .ol-count span { display: grid; justify-items: start; }
-.ol-count b { font: 500 1.3rem/1.1 var(--oasi-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.ol-count i { font-style: normal; font-size: .84rem; line-height: 1.2; }
+.ol-count b { font: 500 1.45rem/1.1 var(--oasi-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.ol-count i { font-style: normal; font-size: 1rem; line-height: 1.2; }
 .is-over .ol-count { display: none; }
 
 /* 1. Prima schermata. Il bordo bianco (.ol-table) fa da tavolo: Linda sta dietro, il libro ci sta appoggiato sopra.
    L'immagine del libro comprende l'ombra: --b è l'altezza del solo libro. */
 .ol-libro { --b: 200px; width: calc(var(--b) * .974); }
 .ol-libro .ol-book { width: 100%; max-width: none; }
-.ol-hero { --art: clamp(200px, min(90vw, 100svh - var(--testi, 334px)), 470px); position: relative; isolation: isolate; overflow: clip; background: var(--oasi-white); padding-bottom: 14px; }
-.ol-hero:has([data-h="b"]:not([hidden]), [data-h="c"]:not([hidden])) { --testi: 368px; }
-.ol-lead { font-size: 1.03rem; font-weight: 500; line-height: 1.25; margin-bottom: 6px; }
+/* --testi: altezza di tutto quello che sta sopra e sotto la foto, bottone compreso. Una riga di titolo vale circa 8.3vw. */
+.ol-hero { --art: clamp(168px, min(90vw, 100svh - (var(--testi, 45.7vw + 196px))), 470px); position: relative; isolation: isolate; overflow: clip; background: var(--oasi-white); padding-bottom: 32px; }
+.ol-hero:has([data-h="b"]:not([hidden])) { --testi: 37.4vw + 196px; }
+.ol-hero:has([data-h="c"]:not([hidden])) { --testi: 54vw + 196px; }
+.ol-lead { margin-bottom: 8px; font: 600 clamp(1.06rem, 5vw, 1.35rem)/1.25 var(--oasi-display); letter-spacing: -.02em; color: var(--oasi-wine); }
 .ol-hero__head { position: relative; z-index: 4; margin-inline: -20px; padding: 16px 20px 4px; background: var(--oasi-blush); text-align: center; }
 .ol-hero__art { position: relative; height: var(--art); margin-inline: -20px; background: var(--oasi-blush); }
 .ol-hero__shape { position: absolute; fill: var(--oasi-rose); }
@@ -65,16 +69,19 @@
 .ol-table--d { display: none; }
 .ol-hero__offer { position: relative; z-index: 4; }
 .ol-offer { padding-top: 6px; }
-.ol-offer__row { display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 14px; }
-.ol-offer__row .ol-dead { flex: 0 1 auto; min-width: 0; }
-.ol-hero__sub { margin-top: 24px; font-size: 1.16rem; }
+.ol-offer__row { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 4px 28px; margin-bottom: 14px; }
+.ol-offer__row .ol-dead { display: contents; }
+.ol-offer__row .ol-dead__text { grid-area: 1 / 1 / 2 / -1; text-align: center; }
+.ol-offer__row .ol-count { margin-top: 0; }
+.is-over .ol-offer__row .ol-price { grid-column: 1 / -1; justify-content: center; }
+.ol-hero__sub { margin-top: 26px; font-size: 1.35rem; line-height: 1.5; }
 .ol-edge { position: absolute; z-index: 1; left: 0; bottom: -1px; width: 100%; height: 56px; fill: var(--oasi-white); }
 .ol-edge--top { top: -1px; bottom: auto; }
 
 /* 2. Il caos dei consigli */
-.ol-chaos { padding: 24px 0 48px; }
+.ol-chaos { padding: 54px 0 52px; }
 .ol-chaos__grid { display: grid; gap: 30px; margin-top: 54px; }
-.ol-prose { display: grid; gap: 1.05em; align-content: center; }
+.ol-prose { display: grid; gap: 1em; align-content: center; }
 .ol-posts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 6px; margin-top: 30px; padding: 6px 4px; }
 .ol-post { background: var(--oasi-white); border: 1px solid var(--oasi-blush); box-shadow: 0 10px 26px -14px rgba(75, 28, 34, .5); }
 .ol-post--1 { transform: rotate(-3.5deg); }
@@ -84,12 +91,13 @@
 .ol-post__top { display: flex; align-items: center; gap: 7px; padding: 8px 9px; }
 .ol-post__top i { width: 20px; height: 20px; border-radius: 50%; background: var(--oasi-blush); }
 .ol-post__top b { width: 46%; height: 7px; border-radius: 4px; background: var(--oasi-blush); }
-.ol-post__tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 12px; text-align: center; font: 700 clamp(1.16rem, 5.6vw, 1.5rem)/1.08 var(--oasi-display); letter-spacing: -.03em; }
-/* Il testo è doppio: quello sopra è trasparente e porta il tratto a penna su ogni riga. */
-.ol-post__txt, .ol-post__pen { grid-area: 1 / 1; padding: 0 .1em; }
-.ol-post__pen { color: transparent; }
-.ol-post__pen span { padding: 0 .32em; margin: 0 -.32em; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15C36 7 82 18 120 10S176 7 197 11' fill='none' stroke='%237d2f3f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 50% 64% / 100% .6em no-repeat; }
-.ol-post--2 .ol-post__pen span, .ol-post--3 .ol-post__pen span { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15C36 7 82 18 120 10S176 7 197 11' fill='none' stroke='%23db9aa8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ol-post__tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 12px; text-align: center; font: 700 clamp(1.16rem, 5.9vw, 1.55rem)/1.12 var(--oasi-display); letter-spacing: -.03em; }
+/* La croce a penna sta dietro al testo: il consiglio resta leggibile. */
+.ol-post__txt { position: relative; }
+.ol-post__pen { position: absolute; inset: 9%; width: 82%; height: 82%; overflow: visible; }
+.ol-post__pen path { fill: none; stroke: var(--oasi-rose); stroke-width: 9; stroke-linecap: round; }
+.ol-post--2 .ol-post__pen path { stroke: var(--oasi-tint); }
+.ol-post--3 .ol-post__pen path { stroke: var(--oasi-burgundy); }
 .ol-post--1 .ol-post__tile { background: var(--oasi-cream); }
 .ol-post--2 .ol-post__tile { background: var(--oasi-burgundy); color: var(--oasi-cream); }
 .ol-post--3 .ol-post__tile { background: var(--oasi-wine); color: var(--oasi-cream); }
@@ -100,7 +108,7 @@
 .ol-line__base { stroke: var(--oasi-rose); stroke-width: 3; stroke-dasharray: 3 11; }
 .ol-line__pen { stroke: var(--oasi-burgundy); stroke-width: 7; }
 .ol-line__dot { fill: var(--oasi-burgundy); }
-.ol-line text { font: 500 25px var(--oasi-display); letter-spacing: -.02em; fill: var(--oasi-burgundy); }
+.ol-line text { font: 500 30px var(--oasi-display); letter-spacing: -.02em; fill: var(--oasi-burgundy); }
 
 /* Il tratto si scopre da sinistra a destra, una volta sola. Senza JavaScript è già disegnato. */
 .will-draw .ol-post__pen, .will-draw .ol-line__pen { clip-path: inset(-20% 105% -20% -5%); }
@@ -115,18 +123,18 @@
 
 /* 3. Linda */
 .ol-linda { background: var(--oasi-cream); padding: 52px 0 46px; }
-.ol-will { display: grid; gap: 18px; text-align: center; max-width: 760px; margin-inline: auto; }
+.ol-will { display: grid; gap: 1em; max-width: 780px; margin-inline: auto; }
 .ol-will .ol-h2 { margin-bottom: 6px; }
 .ol-will__key { font-weight: 600; }
 .ol-story { display: grid; gap: 34px; margin-top: 48px; }
 .ol-story__photo { width: 100%; aspect-ratio: 864 / 1000; object-fit: cover; object-position: 50% 30%; border-radius: 22px 22px 22px 110px; }
-.ol-story__hi { font: 500 1.42rem/1.28 var(--oasi-display); letter-spacing: -.02em; }
+.ol-story__hi { font: 500 1.5rem/1.3 var(--oasi-display); letter-spacing: -.02em; }
 .ol-sign { width: 190px; margin-top: 4px; }
-.ol-bridge { margin-top: 52px; font: 300 clamp(1.7rem, 7vw, 2.6rem)/1.14 var(--oasi-display); letter-spacing: -.03em; text-align: center; text-wrap: balance; }
+.ol-bridge { margin-top: 52px; font: 300 clamp(1.8rem, 7.6vw, 2.7rem)/1.18 var(--oasi-display); letter-spacing: -.03em; text-wrap: balance; }
 .ol-bridge strong { font-weight: 700; }
 .ol-proofs { background: var(--oasi-wine); color: var(--oasi-cream); }
 .ol-proofs__list { display: grid; padding-block: 10px; }
-.ol-proofs li { display: flex; align-items: center; gap: 16px; padding: 16px 0; font: 500 1.1rem/1.25 var(--oasi-display); letter-spacing: -.01em; }
+.ol-proofs li { display: flex; align-items: center; gap: 16px; padding: 15px 0; font: 500 1.2rem/1.3 var(--oasi-display); letter-spacing: -.01em; }
 .ol-proofs li + li { border-top: 1px dashed rgba(219, 154, 168, .55); }
 .ol-proofs .ol-ico { font-size: 34px; color: var(--oasi-rose); }
 
@@ -136,9 +144,9 @@
 .ol-inside__book { margin-inline: -8px; }
 .ol-inside__intro { font-weight: 600; }
 .ol-topics { margin-top: 10px; }
-.ol-topics li { display: grid; grid-template-columns: 50px 1fr; gap: 16px; align-items: start; padding: 18px 0; border-bottom: 2px dashed var(--oasi-blush); line-height: 1.45; }
+.ol-topics li { display: grid; grid-template-columns: 50px 1fr; gap: 16px; align-items: start; padding: 18px 0; border-bottom: 2px dashed var(--oasi-blush); line-height: 1.5; }
 .ol-topics .ol-ico { width: 50px; height: 50px; padding: 11px; border-radius: 50%; background: var(--oasi-blush); }
-.ol-topics strong { display: block; font: 700 1.26rem/1.2 var(--oasi-display); letter-spacing: -.02em; margin-bottom: 3px; }
+.ol-topics strong { display: block; font: 700 1.36rem/1.25 var(--oasi-display); letter-spacing: -.02em; margin-bottom: 4px; }
 .ol-inside__end { margin: 24px 0 22px; }
 
 /* 5. Offerta */
@@ -151,59 +159,62 @@
 .ol-deal__text .ol-h2 { margin-bottom: 4px; }
 .ol-deal__box { display: grid; gap: 16px; margin-top: 10px; }
 .ol-deal .ol-price__new { font-size: 5.2rem; }
-.ol-deal .ol-price__old { font-size: 1.7rem; }
+.ol-deal .ol-price__old { font-size: 2.3rem; }
 .ol-deal .ol-price { gap: 20px; }
 .ol-deal .ol-price__old .ol-strike path { stroke: var(--oasi-rose); stroke-width: 4px; }
-.ol-deal .ol-dead__text { font-size: 1.26rem; }
+.ol-deal .ol-dead__text { font-size: 1.3rem; line-height: 1.35; text-wrap: pretty; }
 .ol-deal .ol-count { gap: 22px; margin-top: 10px; }
 .ol-deal .ol-count b { font-size: 2.1rem; }
-.ol-deal .ol-count i { font-size: 1rem; }
+.ol-deal .ol-count i { font-size: 1.06rem; }
+.ol-gift { display: grid; gap: 1em; }
 
 /* 6. Domande */
 .ol-faq { background: var(--oasi-white); padding: 50px 0 54px; }
 .ol-faq__list { margin-top: 18px; }
 .ol-faq details { border-bottom: 2px dashed var(--oasi-blush); }
-.ol-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; font: 600 1.18rem/1.28 var(--oasi-display); letter-spacing: -.015em; cursor: pointer; list-style: none; }
+.ol-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; font: 600 1.26rem/1.32 var(--oasi-display); letter-spacing: -.015em; cursor: pointer; list-style: none; }
 .ol-faq summary::-webkit-details-marker { display: none; }
 .ol-faq summary .ol-ico { font-size: 24px; transition: transform .2s; }
 .ol-faq details[open] summary .ol-ico { transform: rotate(180deg); }
-.ol-faq details > div { display: grid; gap: .8em; padding: 0 38px 24px 0; }
+.ol-faq details > div { display: grid; gap: .8em; padding: 0 0 26px; }
 
 /* 7. Chiusura e fondo */
 .ol-close { position: relative; isolation: isolate; background: var(--oasi-blush); padding-top: 48px; overflow: hidden; }
 .ol-close__grid { display: grid; gap: 26px; }
 .ol-close__text { display: grid; gap: 18px; }
+.ol-close__dead { font: 600 1.3rem/1.3 var(--oasi-display); letter-spacing: -.015em; }
 .ol-close__art { position: relative; margin-inline: -20px; height: clamp(330px, 92vw, 460px); }
 .ol-close__art .ol-hero__shape { height: 112%; left: 50%; top: 8%; transform: translateX(-48%); }
 .ol-close__linda { position: absolute; left: 50%; top: 0; height: 142%; width: auto; max-width: none; transform: translateX(-36%); }
 .ol-close__book { --b: 235px; position: absolute; z-index: 3; left: -2%; bottom: -8px; }
 .ol-close .ol-table { fill: var(--oasi-cream); }
 .ol-foot { background: var(--oasi-cream); color: var(--oasi-burgundy); padding: 26px 0 30px; }
-.ol-foot__links { display: flex; flex-wrap: wrap; gap: 2px 22px; font-size: .95rem; }
-.ol-foot__links a { padding: 7px 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.ol-foot__legal { margin-top: 12px; font-size: .74rem; line-height: 1.45; color: #6b4a45; }
+.ol-foot__links { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 1.06rem; line-height: 1.3; }
+.ol-foot__links a { padding: 9px 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ol-foot__legal { margin-top: 10px; max-width: 82ch; font-size: .88rem; line-height: 1.5; color: #6b4a45; }
 
 /* Barra in basso */
 .ol-bar { position: fixed; z-index: 40; inset: auto 0 0; background: var(--oasi-burgundy); color: var(--oasi-cream); padding: 9px 0 calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px -12px rgba(75, 28, 34, .6); }
-.ol-bar p { font: 500 1rem/1.2 var(--oasi-display); text-align: center; margin-bottom: 7px; }
+.ol-bar p { font: 500 1.06rem/1.25 var(--oasi-display); text-align: center; margin-bottom: 7px; }
 .ol-bar .ol-btn { min-height: 54px; }
 
 /* Pop-up */
-.ol-pop { width: min(100% - 24px, 480px); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 26px 22px 24px; border: 0; border-radius: 24px; background: var(--oasi-white); color: var(--oasi-burgundy); overflow: auto; overscroll-behavior: contain; font-size: 1.06rem; }
+.ol-pop { width: min(100% - 24px, 480px); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 26px 22px 24px; border: 0; border-radius: 24px; background: var(--oasi-white); color: var(--oasi-burgundy); overflow: auto; overscroll-behavior: contain; font-size: 1.12rem; line-height: 1.45; }
 .ol-pop::backdrop { background: rgba(47, 16, 21, .72); }
 .ol-pop__x { position: absolute; z-index: 2; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 24px; cursor: pointer; }
 .ol-pop__x:hover { background: var(--oasi-cream); }
-.ol-pop h2 { font-size: 1.62rem; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; padding-right: 30px; }
-.ol-pop__book { --b: 118px; margin: 0 -26px 0 -12px; }
-.ol-pop__top { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-bottom: 18px; }
+.ol-pop h2 { font-size: 1.7rem; line-height: 1.12; letter-spacing: -.03em; font-weight: 700; padding-right: 30px; }
+.ol-pop__book { --b: 96px; margin: 0 -20px 0 -10px; }
+.ol-pop__top { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-bottom: 14px; }
 .ol-pop__top p { margin-top: 5px; }
 .ol-pop form { display: grid; gap: 14px; }
-.ol-field { display: grid; gap: 5px; font-weight: 600; }
-.ol-field input { width: 100%; height: 54px; padding: 0 16px; border: 2px solid var(--oasi-brown); border-radius: 12px; background: var(--oasi-white); color: inherit; font: 400 1.1rem/1 var(--oasi-text); }
+.ol-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ol-field { display: grid; gap: 4px; min-width: 0; font-weight: 600; }
+.ol-field input { width: 100%; height: 54px; padding: 0 14px; border: 2px solid var(--oasi-brown); border-radius: 12px; background: var(--oasi-white); color: inherit; font: 400 1.15rem/1.2 var(--oasi-text); }
 .ol-field input:focus { outline: 3px solid var(--oasi-rose); outline-offset: 0; border-color: var(--oasi-burgundy); }
 .ol-field input[aria-invalid] { border-color: #b3261e; background: #fdf3f2; }
 .ol-field__why { font-size: 1rem; margin-top: -8px; }
-.ol-check { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.ol-check { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 1.06rem; line-height: 1.4; cursor: pointer; }
 .ol-check input { width: 26px; height: 26px; margin: 0; accent-color: var(--oasi-burgundy); }
 .ol-check input[aria-invalid] { outline: 2px solid #b3261e; outline-offset: 2px; border-radius: 4px; }
 .ol-check a { color: inherit; text-decoration: underline; }
@@ -212,13 +223,13 @@
 .ol-pop [data-ol-step="done"] { display: grid; gap: 14px; outline: none; }
 .ol-pop [data-ol-step="done"] strong { overflow-wrap: anywhere; }
 
-@media (max-width: 389px) {
-  .ol-lead { font-size: .94rem; }
-}
-
 @media (max-width: 374px) {
-  .ol-count { gap: 9px; }
-  .ol-price__new { font-size: 2.6rem; }
+  .ol-offer .ol-count { gap: 9px; }
+  .ol-offer .ol-count b { font-size: 1.3rem; }
+  .ol-offer .ol-price { gap: 8px; }
+  .ol-offer .ol-price__old { font-size: 1.5rem; }
+  .ol-offer .ol-price__new { font-size: 2.45rem; }
+  .ol-offer__row { column-gap: 14px; }
 }
 
 @media (max-width: 639px) and (max-height: 700px) {
@@ -236,21 +247,35 @@
   .ol-pop { padding: 34px 34px 32px; }
 }
 
-@media (min-width: 900px) {
-  .ol { font-size: 20px; }
+/* Tablet */
+@media (min-width: 640px) and (max-width: 999px) {
   .ol-wrap { padding-inline: 40px; }
-  .ol-h1 { font-size: clamp(2.3rem, 3.5vw, 3.2rem); line-height: 1.07; }
-  .ol-h1 span > strong { white-space: nowrap; }
-  .ol-h2 { font-size: clamp(2.7rem, 4.2vw, 3.7rem); line-height: 1.05; }
-  .ol-h2--xl { font-size: clamp(3.2rem, 5.2vw, 4.7rem); line-height: 1.02; }
+  .ol-hero__head, .ol-hero__art, .ol-close__art { margin-inline: -40px; }
+  .ol-hero__head { padding-inline: 40px; }
+  .ol-btn { max-width: 480px; }
+  .ol-hero .ol-btn { margin-inline: auto; }
+  .ol-hero__sub { max-width: 30em; margin-inline: auto; text-align: center; text-wrap: balance; }
+  .ol-hero { padding-bottom: 38px; }
+  .ol-line { max-width: 560px; }
+  .ol-story { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .ol-story__photo { aspect-ratio: 3 / 4; }
+  .ol-close__book { left: 9%; }
+}
+
+@media (min-width: 1000px) {
+  .ol { font-size: 21px; }
+  .ol-wrap { padding-inline: 40px; }
+  .ol-h1 { font-size: clamp(2.1rem, 3.35vw, 3.25rem); line-height: 1.1; }
+  .ol-h2 { font-size: clamp(2.7rem, 4.2vw, 3.7rem); line-height: 1.08; }
+  .ol-h2--xl { font-size: clamp(3.1rem, 5vw, 4.5rem); line-height: 1.05; }
   .ol-btn { width: auto; min-width: 330px; min-height: 66px; padding-inline: 38px; font-size: 1.22rem; }
 
-  .ol-hero { --h: clamp(560px, 53vw, 780px); padding: 0; background: var(--oasi-blush); }
-  .ol-hero__grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 40px; grid-template-rows: 1fr auto auto auto 1.5fr; min-height: var(--h); }
+  .ol-hero { --h: clamp(620px, 53vw, 800px); padding: 0; background: var(--oasi-blush); }
+  .ol-hero__grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 40px; grid-template-rows: minmax(28px, 1fr) auto auto auto minmax(76px, 1.5fr); min-height: var(--h); }
   .ol-hero__grid > * { grid-column: 1; }
   .ol-hero__head { grid-row: 2; margin: 0; padding: 0; background: none; text-align: left; }
-  .ol-lead { font-size: 1.1rem; margin-bottom: 10px; }
-  .ol-hero__sub { grid-row: 3; position: relative; z-index: 4; margin-top: 16px; max-width: 29em; font-size: 1.1rem; }
+  .ol-lead { font-size: clamp(1.2rem, 1.75vw, 1.6rem); margin-bottom: 16px; }
+  .ol-hero__sub { grid-row: 3; position: relative; z-index: 4; margin-top: 20px; max-width: min(26em, 100% - 44px); font-size: clamp(1.25rem, 1.65vw, 1.5rem); text-wrap: balance; }
   .ol-hero__offer { grid-row: 4; margin-top: 26px; }
   .ol-hero__art { position: static; grid-column: 2; grid-row: 1 / -1; height: var(--h); margin: 0; background: none; overflow: visible; }
   .ol-hero__art .ol-hero__shape { height: calc(var(--h) * .93); max-width: none; top: 9%; left: 50%; transform: translateX(2%); }
@@ -259,19 +284,22 @@
   .ol-table { height: 96px; }
   .ol-table--d { display: block; }
   .ol-table--m { display: none; }
-  .ol-offer { padding: 0; max-width: 430px; }
-  .ol-offer__row { margin-bottom: 20px; justify-content: flex-start; gap: 42px; }
+  .ol-offer { padding: 0; max-width: min(470px, 100% - 44px); }
+  .ol-offer__row { margin-bottom: 20px; justify-content: start; gap: 6px clamp(20px, 3vw, 44px); }
+  .ol-offer__row .ol-price { grid-row: 1 / 3; }
+  .ol-offer__row .ol-dead__text { grid-area: 1 / 2; text-align: left; }
+  .is-over .ol-offer__row .ol-price { grid-column: 1; }
   .ol-offer .ol-btn { width: 100%; }
   .ol-price { gap: 16px; }
-  .ol-dead__text { font-size: 1.1rem; }
+  .ol-dead__text { font-size: 1.25rem; }
   .ol-price__new { font-size: 4.4rem; }
-  .ol-price__old { font-size: 1.5rem; }
+  .ol-price__old { font-size: 2.1rem; }
   .ol-count { gap: 26px; }
   .ol-count b { font-size: 1.6rem; }
-  .ol-count i { font-size: .95rem; }
+  .ol-count i { font-size: 1.06rem; }
   .ol-edge { height: 90px; }
 
-  .ol-chaos { padding: 66px 0 96px; }
+  .ol-chaos { padding: 104px 0 104px; }
   .ol-chaos__title { max-width: 17em; }
   .ol-chaos__grid { grid-template-columns: 1fr 1.05fr; gap: 84px; margin-top: 78px; align-items: center; }
   .ol-posts { max-width: none; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 44px -14px 0; padding: 0; }
@@ -281,34 +309,40 @@
   .ol-post__tile { font-size: clamp(1.5rem, 2.2vw, 1.95rem); padding: 18px; }
 
   .ol-linda { padding: 112px 0 92px; }
-  .ol-will { gap: 20px; }
+  .ol-will { gap: 22px; max-width: 1040px; text-align: center; }
+  .ol-will p { max-width: 780px; margin-inline: auto; }
   .ol-story { grid-template-columns: 1fr 1.08fr; gap: 88px; margin-top: 92px; align-items: center; }
   .ol-story__photo { border-radius: 30px 30px 30px 170px; aspect-ratio: 864 / 1080; }
   .ol-story__hi { font-size: 1.75rem; line-height: 1.22; }
   .ol-sign { width: 230px; }
-  .ol-bridge { margin-top: 88px; }
+  .ol-bridge { margin-top: 92px; text-align: center; }
   .ol-proofs__list { grid-template-columns: repeat(4, 1fr); column-gap: 32px; padding-block: 30px; }
-  .ol-proofs li { align-items: flex-start; flex-direction: column; gap: 12px; font-size: 1.08rem; }
+  .ol-proofs li { align-items: flex-start; flex-direction: column; gap: 12px; font-size: 1.2rem; }
 
   .ol-inside { padding: 110px 0 110px; }
   .ol-inside .ol-h2 { max-width: 15em; }
   .ol-inside__grid { grid-template-columns: 1.02fr 1fr; gap: 72px; margin-top: 52px; align-items: start; }
-  .ol-inside__book { position: sticky; top: 60px; margin: 0 0 0 -70px; }
+  .ol-inside__book { position: sticky; top: 14vh; margin: 0 0 0 max(-70px, -3.4vw); }
   .ol-topics li { grid-template-columns: 58px 1fr; gap: 20px; }
   .ol-topics .ol-ico { width: 58px; height: 58px; padding: 13px; }
 
-  .ol-deal { padding: 170px 0 130px; }
-  .ol-deal__grid { grid-template-columns: 1fr 1.1fr; gap: 84px; align-items: center; }
-  .ol-deal__book .ol-libro { --b: 470px; }
-  .ol-deal__box { grid-template-columns: auto 1fr; gap: 22px 56px; align-items: center; margin-top: 16px; }
-  .ol-deal__box .ol-btn { grid-column: 1 / -1; }
-  .ol-deal__box .ol-btn { width: 100%; }
-  .ol-deal .ol-price__new { font-size: 7rem; }
+  .ol-deal { padding: 170px 0 116px; }
+  .ol-deal__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(48px, 6vw, 84px); align-items: center; }
+  .ol-deal__book .ol-libro { --b: min(470px, 33vw); }
+  .ol-deal__box { grid-template-columns: auto 1fr; gap: 18px clamp(24px, 2.8vw, 40px); align-items: center; margin-top: 16px; }
+  .ol-deal__box .ol-dead { display: contents; }
+  .ol-deal__box .ol-dead__text { grid-area: 1 / 1 / 2 / -1; }
+  .ol-deal__box .ol-count { margin-top: 0; }
+  .ol-deal__box .ol-btn { grid-column: 1 / -1; width: 100%; }
+  .ol-deal .ol-price__new { font-size: clamp(4.6rem, 6.8vw, 6rem); }
+  .ol-deal .ol-price__old { font-size: clamp(2.2rem, 3.4vw, 3rem); }
+  .ol-deal .ol-count { gap: clamp(14px, 1.5vw, 22px); }
 
   .ol-faq { padding: 110px 0 116px; }
   .ol-faq__grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 72px; align-items: start; }
   .ol-faq__list { margin-top: -8px; }
-  .ol-faq summary { font-size: 1.3rem; padding: 24px 0; }
+  .ol-faq details > div { padding-right: 60px; }
+  .ol-faq summary { font-size: 1.4rem; padding: 24px 0; }
 
   .ol-close { padding-top: 0; }
   .ol-close__grid { grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
@@ -318,7 +352,6 @@
   .ol-close__linda { height: 118%; top: 34px; transform: translateX(-18%); }
   .ol-close__book { --b: 350px; left: -9%; bottom: -10px; }
   .ol-foot { padding: 30px 0 36px; }
-  .ol-foot__legal { font-size: .72rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

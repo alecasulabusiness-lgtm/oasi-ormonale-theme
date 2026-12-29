@@ -1,5 +1,6 @@
 """Unisce libro e ombra: ombra color bordeaux scuro, che sfuma prima dei bordi, e ritaglio.
-Uso: python libro_componi.py r-solo.png r-ombra.png oasi-libro-copertina.webp   (serve Pillow e numpy)"""
+Uso: python libro_componi.py r-solo.png r-ombra.png uscita.webp [aperto]   (serve Pillow e numpy)
+"aperto" è per il libro aperto visto dall'alto: l'ombra resta tutta attorno."""
 import sys, numpy as np
 from PIL import Image
 solo = Image.open(sys.argv[1]).convert('RGBA'); omb = Image.open(sys.argv[2]).convert('RGBA')
@@ -8,9 +9,10 @@ bw, bh = x1 - x0, y1 - y0
 H, W = solo.height, solo.width
 yy, xx = np.mgrid[0:H, 0:W].astype(float)
 def liscio(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
-sinistra, destra, sotto = .16, .46, .13          # margini dell'ombra, in frazioni del libro
+aperto = len(sys.argv) > 4
+sinistra, destra, sotto = (.05, .09, .09) if aperto else (.16, .46, .13)     # margini dell'ombra, in frazioni del libro
 f = liscio((xx - (x0 - sinistra * bw)) / (sinistra * bw)) * liscio(((x1 + destra * bw) - xx) / (destra * bw * .9))
-f *= liscio(((y1 + sotto * bh) - yy) / (sotto * bh * .8)) * liscio((yy - (y0 + .42 * bh)) / (.30 * bh))
+f *= liscio(((y1 + sotto * bh) - yy) / (sotto * bh * .8)) * (liscio((yy - (y0 - .02 * bh)) / (.12 * bh)) if aperto else liscio((yy - (y0 + .42 * bh)) / (.30 * bh)))
 a_o = np.asarray(omb.getchannel('A'), float) / 255; a_l = np.asarray(solo.getchannel('A'), float) / 255
 ombra = np.clip(a_o * f * .82, 0, 1)
 rgb = np.asarray(solo.convert('RGB'), float); tinta = np.array([52, 20, 25], float)
