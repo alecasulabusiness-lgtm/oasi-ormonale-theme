@@ -1,0 +1,27 @@
+{
+  "layout": "theme.oasi-legal",
+  "sections": {
+    "main": {
+      "type": "oasi-landing-libro",
+      "settings": {
+        "deadline_date": "",
+        "deadline_time": "23:59",
+        "price_full": "19 €",
+        "expired_text": "Il libro non è più gratis.",
+        "headline_default": "a",
+        "headline_a": "Dimagrire in menopausa:\nla guida definitiva, scritta da chi la vive veramente",
+        "headline_b": "Dimagrire in menopausa:\ni 45 falsi miti da smontare prima della prossima dieta",
+        "headline_c": "Come dimagrire in menopausa\nsenza vivere di rinunce e senza passare le sere in palestra",
+        "author_name": "Linda",
+        "webhook_url": "",
+        "typ_url": "",
+        "ask_phone": false,
+        "phone_reason": "",
+        "company_info": "Ambition Health Group LTD, Suite A, 82 James Carter Road, Mildenhall, United Kingdom, IP28 7DE\nCompany Registration No. 17233321, Partita IVA GB526656372",
+        "privacy_url": "https://www.iubenda.com/privacy-policy/12323298",
+        "cookie_url": "https://www.iubenda.com/privacy-policy/12323298/cookie-policy"
+      }
+    }
+  },
+  "order": ["main"]
+}
