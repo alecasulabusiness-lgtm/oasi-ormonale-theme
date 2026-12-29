@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Copertina piatta del libro (fronte e dorso), poi resa in 3D da libro_blender.py. Provvisoria: va sostituita quando c'è quella vera. -->
+<html lang="it"><head><meta charset="utf-8"><style>
+@font-face { font-family: Geologica; font-weight: 100 900; src: url('../../assets/geologica-latin-wght-normal.woff2') format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 720px; height: 930px; display: flex; font-family: Geologica; }
+.d { position: relative; width: 80px; background: #4b1c22; color: #ebccd2; }
+.d span { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; font-size: 25px; font-weight: 500; }
+.d img { position: absolute; left: 25px; bottom: 44px; width: 30px; }
+.f { position: relative; width: 640px; background: #4b1c22; color: #f6ede4; overflow: hidden; }
+.segno { position: absolute; right: -190px; bottom: -150px; width: 760px; }
+.int { position: absolute; inset: 66px 44px 54px 62px; display: flex; flex-direction: column; }
+.tit { font-weight: 700; font-size: 86px; line-height: .98; letter-spacing: -.035em; }
+.sot { margin-top: 42px; font-weight: 400; font-size: 50px; line-height: 1.14; letter-spacing: -.02em; color: #ebccd2; }
+.sot b { font-weight: 600; color: #f6ede4; position: relative; display: inline-block; }
+.sot svg { position: absolute; left: -10px; top: 14px; width: calc(100% + 20px); height: 38px; overflow: visible; }
+.piede { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; }
+.aut { font-weight: 600; font-size: 40px; line-height: 1.12; }
+.aut small { display: block; font-weight: 300; font-size: 28px; color: #ebccd2; }
+.piede img { width: 138px; }
+</style></head><body>
+<div class="d"><span>Come rimettersi in forma in menopausa</span><img src="../../assets/oasi-pictogram-white.svg"></div>
+<div class="f"><svg class="segno" viewBox="324.941 143.742 198.160 216.531" fill="#65333c"><path d="M 474.867188 295.421875 C 480.113281 274.117188 473.351562 240.671875 466.523438 218.796875 C 464.695312 212.941406 462.214844 207.519531 458.683594 202.660156 C 452.742188 194.496094 442.777344 190.925781 432.917969 193.449219 C 427.539062 194.824219 422.570312 196.84375 417.53125 199.464844 C 394.363281 211.53125 373.675781 227.300781 356.160156 246.636719 C 348.597656 254.988281 343.1875 264.242188 340.683594 274.9375 C 337.144531 290.054688 342.921875 303.824219 356.410156 311.769531 C 374.429688 322.382812 394.984375 328.730469 416.160156 330.011719 C 442.308594 331.59375 468.296875 322.097656 474.867188 295.421875 M 480.945312 345.183594 C 451.148438 360.273438 403.078125 351.152344 371.519531 340.105469 C 362.871094 337.078125 355.339844 333.15625 347.554688 328.601562 C 332.988281 320.089844 324.941406 305.132812 326.472656 287.671875 C 329.773438 250.046875 346.53125 204.40625 372.007812 176.105469 C 392.660156 153.167969 428.289062 143.742188 451.183594 167.386719 C 465.417969 182.085938 477.929688 197.710938 489.347656 214.800781 C 508.277344 243.144531 523.101562 277.070312 511.257812 310.382812 C 505.828125 325.664062 495.417969 337.855469 480.945312 345.183594 "/></svg>
+<div class="int"><div class="tit">Come rimettersi in forma in menopausa</div>
+<div class="sot">45 <b>falsi miti<svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="M3 21 C40 12 86 24 122 15 S178 10 197 17" fill="none" stroke="#db9aa8" stroke-width="6" stroke-linecap="round"/></svg></b><br>e cosa fare invece</div>
+<div class="piede"><div class="aut">Linda<small>biologa nutrizionista</small></div><img src="../../assets/oasi-logo-white.svg"></div></div></div>
+</body></html>

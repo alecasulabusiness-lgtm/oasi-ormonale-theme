@@ -12,7 +12,6 @@
   assign dl = st.deadline_date | strip
   assign dl_parts = dl | split: '-'
   assign al_data = 'al [DATA]'
-  assign il_data = 'il [DATA]'
   assign dl_ok = false
   if dl_parts.size == 3
     assign dl_day = dl_parts[2] | plus: 0
@@ -22,19 +21,15 @@
       assign mese = mesi[dl_m]
       if dl_day == 8 or dl_day == 11
         assign al_data = "all'" | append: dl_day | append: ' ' | append: mese
-        assign il_data = "l'" | append: dl_day | append: ' ' | append: mese
       elsif dl_day == 1
         assign al_data = 'al 1° ' | append: mese
-        assign il_data = 'il 1° ' | append: mese
       else
         assign al_data = 'al ' | append: dl_day | append: ' ' | append: mese
-        assign il_data = 'il ' | append: dl_day | append: ' ' | append: mese
       endif
     endif
   endif
 
   assign hdef = st.headline_default | default: 'a'
-  assign autrice = st.author_name | default: 'Linda' | escape
 -%}
 
 {%- capture logo_shape -%}<path d="M 474.867188 295.421875 C 480.113281 274.117188 473.351562 240.671875 466.523438 218.796875 C 464.695312 212.941406 462.214844 207.519531 458.683594 202.660156 C 452.742188 194.496094 442.777344 190.925781 432.917969 193.449219 C 427.539062 194.824219 422.570312 196.84375 417.53125 199.464844 C 394.363281 211.53125 373.675781 227.300781 356.160156 246.636719 C 348.597656 254.988281 343.1875 264.242188 340.683594 274.9375 C 337.144531 290.054688 342.921875 303.824219 356.410156 311.769531 C 374.429688 322.382812 394.984375 328.730469 416.160156 330.011719 C 442.308594 331.59375 468.296875 322.097656 474.867188 295.421875 M 480.945312 345.183594 C 451.148438 360.273438 403.078125 351.152344 371.519531 340.105469 C 362.871094 337.078125 355.339844 333.15625 347.554688 328.601562 C 332.988281 320.089844 324.941406 305.132812 326.472656 287.671875 C 329.773438 250.046875 346.53125 204.40625 372.007812 176.105469 C 392.660156 153.167969 428.289062 143.742188 451.183594 167.386719 C 465.417969 182.085938 477.929688 197.710938 489.347656 214.800781 C 508.277344 243.144531 523.101562 277.070312 511.257812 310.382812 C 505.828125 325.664062 495.417969 337.855469 480.945312 345.183594 "></path>{%- endcapture -%}
@@ -45,7 +40,7 @@
   {%- if st.book_cover != blank -%}
     {{ st.book_cover | image_url: width: 900 | image_tag: widths: '300, 450, 670, 900', sizes: '(min-width: 900px) 380px, 40vw', class: 'ol-book', alt: 'Copertina del libro Come rimettersi in forma in menopausa' }}
   {%- else -%}
-    <img class="ol-book" src="{{ 'oasi-libro-copertina.webp' | asset_url }}" width="670" height="1060" alt="Copertina del libro Come rimettersi in forma in menopausa" LOADING>
+    <img class="ol-book" src="{{ 'oasi-libro-copertina.webp' | asset_url }}" width="980" height="1142" alt="Copertina del libro Come rimettersi in forma in menopausa" LOADING>
   {%- endif -%}
 {%- endcapture -%}
 
@@ -78,8 +73,6 @@
 >
   <section class="ol-hero" data-ol-sec="hero">
     <div class="ol-wrap ol-hero__grid">
-      <img class="ol-logo" src="{{ 'oasi-logo-burgundy.svg' | asset_url }}" width="150" height="102" alt="Oasi Ormonale">
-
       <div class="ol-hero__head">
         <p class="ol-lead">Per le donne in pre-menopausa e menopausa</p>
         <h1 class="ol-h1" id="ol-h1">
@@ -109,26 +102,23 @@
             <img src="{{ 'oasi-linda-braccia-conserte.webp' | asset_url }}" width="595" height="870" alt="Linda, biologa nutrizionista, a braccia conserte" fetchpriority="high">
           {%- endif -%}
         </div>
-        <div class="ol-hero__book">{{ book_cover | replace: 'LOADING', 'loading="eager"' }}</div>
+        <svg class="ol-table ol-table--m" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V34C260 8 620 2 900 12 1130 20 1300 34 1440 52V90Z"></path></svg>
+        <div class="ol-hero__book ol-libro">{{ book_cover | replace: 'LOADING', 'loading="eager"' }}</div>
       </div>
 
       <div class="ol-hero__offer">
         <div class="ol-offer">
-          <p class="ol-offer__title">"Come rimettersi in forma in menopausa"</p>
-          <p class="ol-offer__line">45 falsi miti smontati uno a uno, con cosa fare al loro posto</p>
           <div class="ol-offer__row">
             {{ price_block }}
             {{ deadline_block }}
           </div>
           <button type="button" class="ol-btn" data-ol-open="hero">Scarica il libro gratis</button>
-          <p class="ol-micro">Senza carta di credito. Ti arriva via email e lo leggi dal telefono.</p>
         </div>
       </div>
 
       <p class="ol-hero__sub">Hai già provato a mangiare meno, a digiunare, ad allenarti fino a sfinirti, e il peso è tornato? Qui trovi cosa ti serve e cosa puoi lasciar perdere.</p>
-      <p class="ol-hero__trust">Di {{ autrice }}, biologa nutrizionista, 52 anni. Oltre 150 donne in menopausa aiutate personalmente.</p>
     </div>
-    <svg class="ol-edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V30C170 4 360 6 540 38 710 68 800 80 960 84 1120 88 1290 88 1440 78V90Z"></path></svg>
+    <svg class="ol-table ol-table--d" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V62C190 78 380 74 570 50 750 27 900 10 1090 8 1240 7 1350 16 1440 28V90Z"></path></svg>
   </section>
 
   <section class="ol-chaos" data-ol-sec="chaos">
@@ -180,7 +170,6 @@
           {%- else -%}
             <img class="ol-story__photo" src="{{ 'oasi-linda-foto.webp' | asset_url }}" width="864" height="1120" alt="Linda sorridente, in camice" loading="lazy">
           {%- endif -%}
-          <div class="ol-story__book">{{ book_cover | replace: 'LOADING', 'loading="lazy"' }}</div>
         </div>
         <div class="ol-prose ol-story__text">
           <p class="ol-story__hi">Ciao, sono Linda. Ho 52 anni, una figlia, un lavoro, e in menopausa ci sono dentro anch'io.</p>
@@ -243,18 +232,16 @@
     <div class="ol-wrap ol-deal__grid">
       <div class="ol-deal__book">
         <svg class="ol-deal__shape" viewBox="324.941 143.742 198.160 216.531" aria-hidden="true" focusable="false">{{ logo_shape }}</svg>
-        {{ book_cover | replace: 'LOADING', 'loading="lazy"' }}
+        <div class="ol-libro">{{ book_cover | replace: 'LOADING', 'loading="lazy"' }}</div>
       </div>
       <div class="ol-deal__text">
         <h2 class="ol-h2">Per questo libro <strong class="ol-keep">non ti chiedo un euro</strong></h2>
         <p>Te lo dico schietta: mi serve solo un'email a cui mandartelo. Niente carta, niente abbonamenti.</p>
-        <p>Perché è gratis solo fino {{ al_data | escape }}? Perché a gennaio si riparte con l'ennesima dieta, e vorrei che il libro ti arrivasse prima.</p>
-        <p>Dopo {{ il_data | escape }} va in vendita a {{ prezzo }}.</p>
+        <p>Perché te lo regalo? Perché sono una donna come te e ci sono passata anch'io. So quanto si fatica a capire a chi dare retta, e se posso risparmiare un po' di quella fatica ad altre donne, lo faccio volentieri.</p>
         <div class="ol-deal__box">
           {{ price_block }}
           {{ deadline_block }}
           <button type="button" class="ol-btn ol-btn--rose" data-ol-open="offerta">Scarica il libro gratis</button>
-          <p class="ol-micro">Ti arriva via email e resta tuo.</p>
         </div>
       </div>
     </div>
@@ -277,7 +264,6 @@
     <div class="ol-wrap ol-close__grid">
       <div class="ol-close__text">
         <h2 class="ol-h2 ol-h2--xl"><strong>Prima della prossima dieta,</strong> leggi il libro.</h2>
-        <p class="ol-close__dead" data-ol-deadline>Gratis fino {{ al_data | escape }}</p>
         <button type="button" class="ol-btn" data-ol-open="chiusura">Scarica il libro gratis</button>
       </div>
       <div class="ol-close__art">
@@ -287,17 +273,21 @@
         {%- else -%}
           <img class="ol-close__linda" src="{{ 'oasi-linda-sorriso.webp' | asset_url }}" width="750" height="1185" alt="Linda sorridente" loading="lazy">
         {%- endif -%}
-        <div class="ol-close__book">{{ book_cover | replace: 'LOADING', 'loading="lazy"' }}</div>
+        <svg class="ol-table ol-table--m" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V34C260 8 620 2 900 12 1130 20 1300 34 1440 52V90Z"></path></svg>
+        <div class="ol-close__book ol-libro">{{ book_cover | replace: 'LOADING', 'loading="lazy"' }}</div>
       </div>
     </div>
+    <svg class="ol-table ol-table--d" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V62C190 78 380 74 570 50 750 27 900 10 1090 8 1240 7 1350 16 1440 28V90Z"></path></svg>
   </section>
 
   <footer class="ol-foot" data-ol-sec="foot">
     <div class="ol-wrap">
-      <img src="{{ 'oasi-logo-white.svg' | asset_url }}" width="130" height="88" alt="Oasi Ormonale" loading="lazy">
-      <p>Il libro ha scopo informativo e non sostituisce il parere del medico, soprattutto se hai una patologia o segui una terapia.</p>
-      {%- if st.company_info != blank -%}<p>{{ st.company_info | escape | newline_to_br }}</p>{%- endif -%}
-      <p><a href="{{ st.privacy_url | escape }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a> <a href="{{ st.cookie_url | escape }}" target="_blank" rel="noopener noreferrer">Cookie Policy</a></p>
+      <p class="ol-foot__links">
+        {%- if st.contact_email != blank %}<a href="mailto:{{ st.contact_email | strip | escape }}">{{ st.contact_email | strip | escape }}</a>{% endif %}
+        <a href="{{ st.privacy_url | escape }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="{{ st.cookie_url | escape }}" target="_blank" rel="noopener noreferrer">Cookie Policy</a>
+      </p>
+      {%- if st.disclaimer != blank %}<p class="ol-foot__legal">{{ st.disclaimer | escape | newline_to_br }}</p>{% endif %}
     </div>
   </footer>
 
@@ -312,7 +302,7 @@
     <button type="button" class="ol-pop__x" data-ol-close aria-label="Chiudi"><svg class="ol-ico" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg></button>
     <div data-ol-step="form">
       <div class="ol-pop__top">
-        <div class="ol-pop__book">{{ book_cover | replace: 'LOADING', 'loading="lazy"' }}</div>
+        <div class="ol-pop__book ol-libro">{{ book_cover | replace: 'LOADING', 'loading="lazy"' }}</div>
         <div>
           <h2 id="ol-pop-title">A quale email te lo mando?</h2>
           <p>Gratis, senza carta di credito.</p>
@@ -552,13 +542,12 @@
     { "type": "textarea", "id": "headline_b", "label": "Titolo B", "default": "Dimagrire in menopausa:\ni 45 falsi miti da smontare prima della prossima dieta" },
     { "type": "textarea", "id": "headline_c", "label": "Titolo C", "default": "Come dimagrire in menopausa\nsenza vivere di rinunce e senza passare le sere in palestra" },
     { "type": "header", "content": "Linda" },
-    { "type": "text", "id": "author_name", "label": "Nome e cognome", "default": "Linda", "info": "Compare nella riga di fiducia: Di Linda Cognome, biologa nutrizionista." },
     { "type": "image_picker", "id": "hero_photo", "label": "Foto a braccia conserte", "info": "Sfondo trasparente. Vuoto: foto attuale." },
     { "type": "image_picker", "id": "story_photo", "label": "Foto in cucina con il libro", "info": "Verticale. Vuoto: fotogramma dai video di Linda." },
     { "type": "image_picker", "id": "close_photo", "label": "Foto della chiusura", "info": "Sfondo trasparente." },
     { "type": "image_picker", "id": "signature", "label": "Firma a mano", "info": "Sfondo trasparente. Vuoto: firma provvisoria." },
     { "type": "header", "content": "Libro" },
-    { "type": "image_picker", "id": "book_cover", "label": "Copertina (mockup)", "info": "Sfondo trasparente. Vuoto: copertina provvisoria." },
+    { "type": "image_picker", "id": "book_cover", "label": "Copertina (mockup)", "info": "Libro in 3D con sfondo trasparente e ombra inclusa. Vuoto: copertina provvisoria." },
     { "type": "image_picker", "id": "book_open", "label": "Libro aperto (mockup)" },
     { "type": "header", "content": "Modulo" },
     { "type": "text", "id": "webhook_url", "label": "Webhook GoHighLevel", "info": "Il workflow che manda il libro via email. Senza, il modulo avvisa che non è attivo." },
@@ -566,7 +555,8 @@
     { "type": "checkbox", "id": "ask_phone", "label": "Chiedi anche il telefono", "default": false },
     { "type": "text", "id": "phone_reason", "label": "Telefono: a cosa serve", "info": "Compare sotto il campo telefono." },
     { "type": "header", "content": "Fondo pagina" },
-    { "type": "textarea", "id": "company_info", "label": "Dati aziendali e P. IVA" },
+    { "type": "text", "id": "contact_email", "label": "Email", "default": "ufficio@oasiormonale.com" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer" },
     { "type": "text", "id": "privacy_url", "label": "Link Privacy Policy", "default": "https://www.iubenda.com/privacy-policy/12323298" },
     { "type": "text", "id": "cookie_url", "label": "Link Cookie Policy", "default": "https://www.iubenda.com/privacy-policy/12323298/cookie-policy" }
   ]
