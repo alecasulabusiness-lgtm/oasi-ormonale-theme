@@ -265,7 +265,7 @@
 @media (min-width: 1000px) {
   .ol { font-size: 21px; }
   .ol-wrap { padding-inline: 40px; }
-  .ol-h1 { font-size: clamp(2.1rem, 3.35vw, 3.25rem); line-height: 1.1; }
+  .ol-h1 { font-size: clamp(2.1rem, 3.35vw, 3.02rem); line-height: 1.1; }
   .ol-h2 { font-size: clamp(2.7rem, 4.2vw, 3.7rem); line-height: 1.08; }
   .ol-h2--xl { font-size: clamp(3.1rem, 5vw, 4.5rem); line-height: 1.05; }
   .ol-btn { width: auto; min-width: 330px; min-height: 66px; padding-inline: 38px; font-size: 1.22rem; }
@@ -327,7 +327,7 @@
   .ol-topics .ol-ico { width: 58px; height: 58px; padding: 13px; }
 
   .ol-deal { padding: 170px 0 116px; }
-  .ol-deal__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(48px, 6vw, 84px); align-items: center; }
+  .ol-deal__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(44px, 5vw, 72px); align-items: center; }
   .ol-deal__book .ol-libro { --b: min(470px, 33vw); }
   .ol-deal__box { grid-template-columns: auto 1fr; gap: 18px clamp(24px, 2.8vw, 40px); align-items: center; margin-top: 16px; }
   .ol-deal__box .ol-dead { display: contents; }
