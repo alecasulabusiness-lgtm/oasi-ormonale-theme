@@ -12,7 +12,8 @@
 .ol :where(h1, h2) { font-family: var(--oasi-display); font-weight: 300; color: inherit; text-transform: none; text-wrap: balance; }
 .ol :where(strong) { font-weight: 600; }
 .ol :focus-visible { outline: 3px solid var(--oasi-tint); outline-offset: 3px; }
-.ol :is(a, summary):focus-visible { border-radius: 6px; }
+/* Solo link e domande: bottoni e campi tengono la loro forma. */
+.ol a:focus-visible, .ol summary:focus-visible { border-radius: 6px; }
 .ol-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
 .ol-ico { width: 1em; height: 1em; fill: currentColor; flex: none; }
 

@@ -58,4 +58,4 @@ Testo 20 px su telefono e 21 da 1000 px in su. Nessun testo sotto i 16 px, trann
 
 ## Se una modifica non compare online
 
-Il tema si aggiorna da GitHub, di solito in meno di un minuto. Se dopo qualche minuto la pagina è ancora quella vecchia, la notifica a Shopify può essersi persa: il commit successivo sullo stesso ramo porta online anche quello rimasto indietro.
+Il tema si aggiorna da GitHub, di solito in meno di un minuto. Se resta indietro, serve un nuovo commit che tocchi un file del tema (una modifica alla sola guida non basta), oppure si controlla il collegamento in Negozio online > Temi.
