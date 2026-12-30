@@ -1,24 +1,21 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
+  "layout": "theme.oasi-legal",
   "sections": {
-    "gp_section_643586973641999153": {
+    "main": {
+      "type": "oasi-typ-quiz",
       "settings": {
-        "checksum": "d54a6a9b6f930f1f48771c4ed9ea6c3f89b4d49469eb6276331c7a5173f8d36c_1_1_1_0__1",
-        "section_preload": "true"
-      },
-      "type": "gp-section-643586973641999153"
+        "heading": "Grazie.",
+        "subheading": "<p>Abbiamo ricevuto le risposte al tuo questionario.</p>",
+        "lead": "<p>Adesso i tuoi dati verranno analizzati dalle nostre professioniste.</p>",
+        "box_title": "Importante",
+        "box_text": "<p>A breve verrai contattata da un nostro numero che inizia con <strong>+39 339…</strong></p><p>È una delle nostre <strong>Specialiste del Benessere Ormonale</strong> che ti chiama per fissare il tuo appuntamento.</p>",
+        "privacy_url": "https://www.iubenda.com/privacy-policy/12323298",
+        "cookie_url": "https://www.iubenda.com/privacy-policy/12323298/cookie-policy",
+        "disclaimer": "Questo sito non fa parte del sito Facebook o Facebook Inc. Inoltre, questo sito NON è approvato da Facebook in alcun modo. FACEBOOK è un marchio registrato di FACEBOOK, Inc."
+      }
     }
   },
   "order": [
-    "gp_section_643586973641999153"
-  ],
-  "layout": "theme.gempages.blank"
+    "main"
+  ]
 }
