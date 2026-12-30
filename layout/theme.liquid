@@ -25,7 +25,7 @@
 
 {% unless template contains 'checkout' %}
   {% if request.host == 'shop.oasiormonale.com' %}
-    {% assign excluded_paths = '/pages/oasi-ormonale-1,/pages/typ-p-a,/pages/oasi-ormonale-home-page,/pages/chi-siamo,/pages/oasi-ormonale-i-nostri-brand,/pages/oasi-ormonale-lavora-con-noi,/pages/progettoleonessa,/pages/typ-pl,pages/copy-of-progetto-leonessa-nuova-abbreviata-alessio,/pages/typ-celebrities,/pages/landing-page-alessia,/pages/typ-protocollo-pa-alessia,/pages/termini-e-condizioni,pages/typ-rec-pt' | split: ',' %}
+    {% assign excluded_paths = '/pages/oasi-ormonale-1,/pages/typ-p-a,/pages/oasi-ormonale-home-page,/pages/chi-siamo,/pages/oasi-ormonale-i-nostri-brand,/pages/oasi-ormonale-lavora-con-noi,/pages/progettoleonessa,/pages/typ-pl,pages/copy-of-progetto-leonessa-nuova-abbreviata-alessio,/pages/typ-celebrities,/pages/landing-page-alessia,/pages/typ-protocollo-pa-alessia,/pages/termini-e-condizioni,pages/typ-rec-pt,/pages/libro-linda,/pages/typ-libro-linda' | split: ',' %}
     {% assign should_redirect = true %}
     
     {% for path in excluded_paths %}

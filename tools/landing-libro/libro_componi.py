@@ -1,6 +1,7 @@
 """Unisce libro e ombra: ombra color bordeaux scuro, che sfuma prima dei bordi, e ritaglio.
 Uso: python libro_componi.py r-solo.png r-ombra.png uscita.webp [aperto]   (serve Pillow e numpy)
-"aperto" è per il libro aperto visto dall'alto: l'ombra resta tutta attorno."""
+"aperto" è per il libro aperto visto dall'alto: l'ombra resta tutta attorno.
+Toglie anche il velo grigio del riflesso: la correzione è tarata sul bordeaux, con una copertina di un altro colore va rimisurata o tolta."""
 import sys, numpy as np
 from PIL import Image
 solo = Image.open(sys.argv[1]).convert('RGBA'); omb = Image.open(sys.argv[2]).convert('RGBA')
@@ -16,6 +17,8 @@ f *= liscio(((y1 + sotto * bh) - yy) / (sotto * bh * .8)) * (liscio((yy - (y0 - 
 a_o = np.asarray(omb.getchannel('A'), float) / 255; a_l = np.asarray(solo.getchannel('A'), float) / 255
 ombra = np.clip(a_o * f * .82, 0, 1)
 rgb = np.asarray(solo.convert('RGB'), float); tinta = np.array([52, 20, 25], float)
+if not aperto:                                                               # toglie il velo grigio del riflesso: il bordeaux torna quello del brand
+    velo = np.array([0, 11, 9], float); rgb = np.clip(rgb - velo, 0, None) * 255 / (255 - velo)
 A = a_l + ombra * (1 - a_l)
 C = (rgb * a_l[..., None] + tinta * (ombra * (1 - a_l))[..., None]) / np.maximum(A, 1e-6)[..., None]
 out = Image.fromarray(np.dstack([C, A * 255]).clip(0, 255).astype('uint8'), 'RGBA')
