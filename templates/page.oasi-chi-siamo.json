@@ -96,57 +96,6 @@
         "button_url": "https://wa.me/+393296912328"
       }
     },
-    "stories": {
-      "type": "oasi-videos",
-      "settings": {
-        "tone": "light",
-        "label": "Le storie",
-        "heading": "Per gli altri sono pazienti,",
-        "heading_fade": "per noi sono leonesse:",
-        "intro": "E ci piace celebrare le loro vittorie. Eccone alcune:",
-        "button_label": "Scopri Oasi Ormonale",
-        "button_url": "https://wa.me/+393296912328"
-      },
-      "blocks": {
-        "stories_1": {
-          "type": "video",
-          "settings": {
-            "video_url": "https://youtu.be/R0xIBtepwII",
-            "quote": "Da stanca e senza energie a rinata",
-            "who": "Monica ce l'ha fatta!"
-          }
-        },
-        "stories_2": {
-          "type": "video",
-          "settings": {
-            "video_url": "https://youtu.be/rMPCQhE_7qM",
-            "quote": "Meno 6 kg e di nuovo taglia 42",
-            "who": "Cristina svela perché Oasi non è una dieta qualunque!"
-          }
-        },
-        "stories_3": {
-          "type": "video",
-          "settings": {
-            "video_url": "https://youtu.be/7_Y4otQyJuc",
-            "quote": "Mi hanno sempre detto che all’endometriosi non c’è soluzione. Oasi mi ha aiutata!"
-          }
-        },
-        "stories_4": {
-          "type": "video",
-          "settings": {
-            "video_url": "https://youtu.be/tv0aJ0pn9Qk",
-            "quote": "-7 kg, -14 cm in vita e -13 cm sui fianchi, senza patire la fame",
-            "who": "Il percorso di Antonella"
-          }
-        }
-      },
-      "block_order": [
-        "stories_1",
-        "stories_2",
-        "stories_3",
-        "stories_4"
-      ]
-    },
     "plan": {
       "type": "oasi-split",
       "settings": {
@@ -164,7 +113,7 @@
         "tone": "white",
         "eyebrow": "Il futuro a cui ambiamo?",
         "heading": "Lo stiamo man mano già realizzando.",
-        "body": "<p>Oasi Ormonale non è un’idea, o un progetto nel cassetto.<br>È una realtà in forte crescita che sta impattando su tantissime donne.</p><p>Donne che hanno smesso di subire il proprio corpo e hanno imparato a comprenderlo.<br>Che prendono decisioni informate sul proprio corpo.<br>Che celebrano la propria unicità invece di cercare di somigliare a qualcun altro.</p><p>Ogni testimonianza racconta la stessa storia: <strong>la trasformazione da vittima inconsapevole a protagonista consapevole del proprio benessere.</strong></p><p>Il futuro che stiamo costruendo è fatto di donne che non hanno più bisogno di <strong>salvatori</strong> e guru, perché hanno gli strumenti per essere le salvatrici di se stesse.</p>",
+        "body": "<p>Oasi Ormonale non è un’idea, o un progetto nel cassetto.<br>È una realtà in forte crescita che sta impattando su tantissime donne.</p><p>Donne che hanno smesso di subire il proprio corpo e hanno imparato a comprenderlo.<br>Che prendono decisioni informate sul proprio corpo.<br>Che celebrano la propria unicità invece di cercare di somigliare a qualcun altro.</p><p>Il futuro che stiamo costruendo è fatto di donne che non hanno più bisogno di <strong>salvatori</strong> e guru, perché hanno gli strumenti per essere le salvatrici di se stesse.</p>",
         "button_label": "Scopri Oasi Ormonale",
         "button_url": "https://wa.me/+393296912328"
       }
@@ -177,7 +126,6 @@
     "team_title",
     "team",
     "stat",
-    "stories",
     "plan",
     "future"
   ]

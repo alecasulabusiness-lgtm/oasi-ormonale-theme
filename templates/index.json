@@ -352,61 +352,6 @@
         "padding_bottom": 104
       }
     },
-    "stories": {
-      "type": "oasi-videos",
-      "blocks": {
-        "stories_1": {
-          "type": "video",
-          "settings": {
-            "video_url": "https://youtu.be/R0xIBtepwII",
-            "quote": "Da stanca e senza energie a rinata",
-            "who": "Monica ce l'ha fatta!"
-          }
-        },
-        "stories_2": {
-          "type": "video",
-          "settings": {
-            "video_url": "https://youtu.be/rMPCQhE_7qM",
-            "quote": "Meno 6 kg e di nuovo taglia 42",
-            "who": "Cristina svela perché Oasi non è una dieta qualunque!"
-          }
-        },
-        "stories_3": {
-          "type": "video",
-          "settings": {
-            "video_url": "https://youtu.be/7_Y4otQyJuc",
-            "quote": "Mi hanno sempre detto che all’endometriosi non c’è soluzione. Oasi mi ha aiutata!",
-            "who": ""
-          }
-        },
-        "stories_4": {
-          "type": "video",
-          "settings": {
-            "video_url": "https://youtu.be/tv0aJ0pn9Qk",
-            "quote": "-7 kg, -14 cm in vita e -13 cm sui fianchi, senza patire la fame",
-            "who": "Il percorso di Antonella"
-          }
-        }
-      },
-      "block_order": [
-        "stories_1",
-        "stories_2",
-        "stories_3",
-        "stories_4"
-      ],
-      "settings": {
-        "tone": "light",
-        "anchor": "",
-        "label": "Le storie",
-        "heading": "Per gli altri sono pazienti,",
-        "heading_fade": "per noi sono leonesse:",
-        "intro": "E ci piace celebrare le loro vittorie. Eccone alcune:",
-        "button_label": "",
-        "button_url": "",
-        "padding_top": 112,
-        "padding_bottom": 96
-      }
-    },
     "guarantee": {
       "type": "oasi-split",
       "blocks": {
@@ -468,7 +413,6 @@
     "statement",
     "protocol",
     "specialists",
-    "stories",
     "guarantee"
   ]
 }
