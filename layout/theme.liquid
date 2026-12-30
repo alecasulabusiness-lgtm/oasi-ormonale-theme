@@ -85,7 +85,8 @@
       <meta name="robots" content="noindex">
       <meta http-equiv="refresh" content="0; url={{ oasi_policy_redirect }}">
     {%- endif -%}
-    <meta name="description" content="Oasi Ormonale si basa su solide basi scientifiche: biochimica, biologia, chimica e fisiologia spiegano i meccanismi del nostro corpo e come esso risponde a ...">
+    {%- comment -%} Solo se la pagina non ha una sua descrizione: quella la scrive già meta-tags. {%- endcomment -%}
+    {% if page_description == blank %}<meta name="description" content="Oasi Ormonale si basa su solide basi scientifiche: biochimica, biologia, chimica e fisiologia spiegano i meccanismi del nostro corpo e come esso risponde a ...">{% endif %}
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
