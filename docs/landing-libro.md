@@ -9,7 +9,7 @@ Personalizza > pagina "Libro Linda" > sezione "Oasi: landing libro".
 
 | Impostazione | A cosa serve | Finché è vuota |
 |---|---|---|
-| Webhook GoHighLevel | Fa partire il workflow che manda il libro via email | Il modulo avvisa che non è attivo e non invia nulla |
+| Webhook GoHighLevel | Fa partire il workflow che registra il contatto e avvisa la specialista | Il modulo avvisa che non è attivo e non invia nulla |
 | Foto, firma, copertina, libro aperto | Sostituiscono le immagini provvisorie | Restano quelle del tema |
 
 Già compilati: ultimo giorno gratis (`2027-01-31`, fino alle 23:59 ora italiana; aggiorna tutti i testi con la data e il conto alla rovescia) e valore del libro (`39 €`, barrato).
