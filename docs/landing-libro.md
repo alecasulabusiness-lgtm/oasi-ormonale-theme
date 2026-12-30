@@ -12,6 +12,8 @@ Personalizza > pagina "Libro Linda" > sezione "Oasi: landing libro".
 | Webhook GoHighLevel | Fa partire il workflow che registra il contatto e avvisa la specialista | Dopo il modulo si apre WhatsApp con la richiesta già scritta. In GHL non arriva niente |
 | Foto, firma, copertina, libro aperto | Sostituiscono le immagini provvisorie | Restano quelle del tema |
 
+Il webhook del libro è inserito dal 30/12/2026 ed è solo di questa pagina. Per abbinare i campi, il workflow in GHL ha bisogno di una prima richiesta di esempio.
+
 Già compilati: ultimo giorno gratis (`2027-01-31`, fino alle 23:59 ora italiana; aggiorna tutti i testi con la data e il conto alla rovescia) e valore del libro (`39 €`, barrato).
 
 ## Comportamento
