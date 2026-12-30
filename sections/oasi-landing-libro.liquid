@@ -261,7 +261,7 @@
         <details><summary>È davvero gratis?<svg class="ol-ico" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><div><p>Sì. Lo scarichi, lo leggi e resta tuo.</p></div></details>
         <details><summary>Ho pochissimo tempo, fa per me?<svg class="ol-ico" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><div><p>Sì, ne ho poco anch'io. Leggi un mito alla volta, anche mentre aspetti che bolla l'acqua della pasta.</p></div></details>
         <details><summary>Serve fare diete drastiche o andare in palestra?<svg class="ol-ico" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><div><p>No. Nel libro trovi cosa ti serve e cosa puoi lasciar perdere, palestra compresa. Poi scegli tu da dove cominciare.</p></div></details>
-        <details><summary>Come lo ricevo?<svg class="ol-ico" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><div><p>Clicchi il bottone, lasci i tuoi dati e il libro ti arriva nella posta. Se non lo vedi, controlla nello spam.</p></div></details>
+        <details><summary>Come lo ricevo?<svg class="ol-ico" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><div><p>Clicchi il bottone e lasci i tuoi dati. Poi ti contatta una mia specialista per inviarti la guida.</p></div></details>
       </div>
     </div>
   </section>
@@ -312,7 +312,7 @@
         <div class="ol-pop__book ol-libro">{{ book_cover | replace: 'LOADING', 'loading="lazy"' }}</div>
         <div>
           <h2 id="ol-pop-title">Dove te lo mando?</h2>
-          <p>Gratis, senza carta di credito.</p>
+          <p>Ti contatterà una mia specialista per inviarti la guida.</p>
         </div>
       </div>
       <form id="ol-form" novalidate>
@@ -324,15 +324,14 @@
         <label class="ol-field"><span>Numero di telefono</span><input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required maxlength="30"{% if st.phone_reason != blank %} aria-describedby="ol-tel-why"{% endif %}></label>
         {%- if st.phone_reason != blank -%}<p class="ol-field__why" id="ol-tel-why">{{ st.phone_reason | escape }}</p>{%- endif -%}
         <div class="ol-trap" aria-hidden="true"><label>Sito web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="ol-check"><input type="checkbox" name="privacy" required><span>Ho letto la <a href="{{ st.privacy_url | escape }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a> e acconsento all'uso dei miei dati per ricevere il libro.</span></label>
+        <label class="ol-check"><input type="checkbox" name="privacy" required><span>Ho letto la <a href="{{ st.privacy_url | escape }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a> e acconsento all'uso dei miei dati per essere contattata e ricevere il libro.</span></label>
         <p class="ol-error" id="ol-error" role="alert" hidden></p>
         <button type="submit" class="ol-btn">Scarica il libro gratis</button>
       </form>
     </div>
     <div data-ol-step="done" hidden tabindex="-1">
-      <h2>Fatto. Controlla la posta.</h2>
-      <p>Il libro sta arrivando a <strong data-ol-mail></strong>.</p>
-      <p>Se non lo vedi, controlla nello spam.</p>
+      <h2>Richiesta ricevuta.</h2>
+      <p>Ti contatterà una mia specialista per inviarti la guida.</p>
       <button type="button" class="ol-btn" data-ol-close>Chiudi</button>
     </div>
   </dialog>
@@ -472,7 +471,6 @@
     }
     function finish(email) {
       if (TYP_URL) { window.location.assign(typUrl()); return; }
-      pop.querySelector('[data-ol-mail]').textContent = email;
       form.reset();
       step('done');
       pop.querySelector('[data-ol-step="done"]').focus();
@@ -572,7 +570,7 @@
     { "type": "image_picker", "id": "book_cover", "label": "Copertina (mockup)", "info": "Libro in 3D con sfondo trasparente e ombra inclusa. Vuoto: copertina provvisoria." },
     { "type": "image_picker", "id": "book_open", "label": "Libro aperto (mockup)" },
     { "type": "header", "content": "Modulo" },
-    { "type": "text", "id": "webhook_url", "label": "Webhook GoHighLevel", "info": "Il workflow che manda il libro via email. Senza, il modulo avvisa che non è attivo." },
+    { "type": "text", "id": "webhook_url", "label": "Webhook GoHighLevel", "info": "Il workflow che riceve i dati e avvisa la specialista. Senza, il modulo avvisa che non è attivo." },
     { "type": "text", "id": "typ_url", "label": "Pagina dopo l'invio", "info": "Vuoto: la conferma compare nel pop-up." },
     { "type": "text", "id": "phone_reason", "label": "Telefono: a cosa serve", "info": "Compare sotto il campo telefono." },
     { "type": "header", "content": "Fondo pagina" },

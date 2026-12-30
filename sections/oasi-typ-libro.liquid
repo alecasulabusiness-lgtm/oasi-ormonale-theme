@@ -1,0 +1,53 @@
+{%- comment -%}
+  Pagina di ringraziamento del libro gratuito (template page.oasi-typ-libro, pagina "typ-libro-linda").
+  Usa lo stesso stile della landing del libro (assets/oasi-lp-libro.css).
+{%- endcomment -%}
+{{ 'oasi-lp-libro.css' | asset_url | stylesheet_tag }}
+{%- assign st = section.settings -%}
+
+{%- capture logo_shape -%}<path d="M 474.867188 295.421875 C 480.113281 274.117188 473.351562 240.671875 466.523438 218.796875 C 464.695312 212.941406 462.214844 207.519531 458.683594 202.660156 C 452.742188 194.496094 442.777344 190.925781 432.917969 193.449219 C 427.539062 194.824219 422.570312 196.84375 417.53125 199.464844 C 394.363281 211.53125 373.675781 227.300781 356.160156 246.636719 C 348.597656 254.988281 343.1875 264.242188 340.683594 274.9375 C 337.144531 290.054688 342.921875 303.824219 356.410156 311.769531 C 374.429688 322.382812 394.984375 328.730469 416.160156 330.011719 C 442.308594 331.59375 468.296875 322.097656 474.867188 295.421875 M 480.945312 345.183594 C 451.148438 360.273438 403.078125 351.152344 371.519531 340.105469 C 362.871094 337.078125 355.339844 333.15625 347.554688 328.601562 C 332.988281 320.089844 324.941406 305.132812 326.472656 287.671875 C 329.773438 250.046875 346.53125 204.40625 372.007812 176.105469 C 392.660156 153.167969 428.289062 143.742188 451.183594 167.386719 C 465.417969 182.085938 477.929688 197.710938 489.347656 214.800781 C 508.277344 243.144531 523.101562 277.070312 511.257812 310.382812 C 505.828125 325.664062 495.417969 337.855469 480.945312 345.183594 "></path>{%- endcapture -%}
+
+<div class="ol ol-typ">
+  <section class="ol-close">
+    <div class="ol-wrap ol-close__grid">
+      <div class="ol-close__text">
+        <h1 class="ol-h2 ol-h2--xl">{{ st.heading }}</h1>
+        <p class="ol-typ__lead">{{ st.lead | escape }}</p>
+        {%- if st.note != blank %}<p class="ol-typ__note">{{ st.note | escape }}</p>{% endif %}
+      </div>
+      <div class="ol-close__art">
+        <svg class="ol-hero__shape" viewBox="324.941 143.742 198.160 216.531" aria-hidden="true" focusable="false">{{ logo_shape }}</svg>
+        <img class="ol-close__linda" src="{{ 'oasi-linda-sorriso.webp' | asset_url }}" width="750" height="1185" alt="Linda sorridente">
+        <svg class="ol-table ol-table--m" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V34C260 8 620 2 900 12 1130 20 1300 34 1440 52V90Z"></path></svg>
+        <div class="ol-close__book ol-libro"><img class="ol-book" src="{{ 'oasi-libro-copertina.webp' | asset_url }}" width="980" height="1142" alt="Copertina del libro Come rimettersi in forma in menopausa"></div>
+      </div>
+    </div>
+    <svg class="ol-table ol-table--d" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V62C190 78 380 74 570 50 750 27 900 10 1090 8 1240 7 1350 16 1440 28V90Z"></path></svg>
+  </section>
+
+  <footer class="ol-foot">
+    <div class="ol-wrap">
+      <p class="ol-foot__links">
+        {%- if st.contact_email != blank %}<a href="mailto:{{ st.contact_email | strip | escape }}">{{ st.contact_email | strip | escape }}</a>{% endif %}
+        <a href="{{ st.privacy_url | escape }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="{{ st.cookie_url | escape }}" target="_blank" rel="noopener noreferrer">Cookie Policy</a>
+      </p>
+      {%- if st.disclaimer != blank %}<p class="ol-foot__legal">{{ st.disclaimer | escape | newline_to_br }}</p>{% endif %}
+    </div>
+  </footer>
+</div>
+
+{% schema %}
+{
+  "name": "Oasi: grazie libro",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Titolo" },
+    { "type": "text", "id": "lead", "label": "Frase principale" },
+    { "type": "text", "id": "note", "label": "Riga in più (facoltativa)" },
+    { "type": "text", "id": "contact_email", "label": "Email di contatto" },
+    { "type": "text", "id": "privacy_url", "label": "Link Privacy Policy" },
+    { "type": "text", "id": "cookie_url", "label": "Link Cookie Policy" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer" }
+  ]
+}
+{% endschema %}

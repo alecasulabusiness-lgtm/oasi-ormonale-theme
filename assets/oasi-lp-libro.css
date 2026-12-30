@@ -359,3 +359,12 @@
 @media (prefers-reduced-motion: reduce) {
   .ol *, .ol *::before, .ol *::after { transition: none !important; animation: none !important; }
 }
+
+/* Pagina di ringraziamento: stessa scena della chiusura, a tutta altezza. */
+.ol-typ { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.ol-typ .ol-close { flex: 1; padding-top: 40px; }
+.ol-typ__lead { margin-top: 18px; font-size: clamp(1.3rem, 5.6vw, 1.6rem); line-height: 1.45; text-wrap: balance; }
+.ol-typ__note { margin-top: 12px; font-weight: 600; }
+@media (min-width: 1000px) {
+  .ol-typ .ol-close { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 56px; }
+}

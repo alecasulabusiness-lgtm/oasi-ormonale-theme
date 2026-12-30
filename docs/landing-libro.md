@@ -59,3 +59,7 @@ Testo 20 px su telefono e 21 da 1000 px in su. Nessun testo sotto i 16 px, trann
 ## Se una modifica non compare online
 
 Il tema si aggiorna da GitHub, di solito in meno di un minuto. Se resta indietro, serve un nuovo commit che tocchi un file del tema (una modifica alla sola guida non basta), oppure si controlla il collegamento in Negozio online > Temi.
+
+## Pagina di ringraziamento
+
+Dopo l'invio il modulo porta a `/pages/typ-libro-linda` (template `page.oasi-typ-libro`, sezione `oasi-typ-libro`, non indicizzata). La guida non parte in automatico: la specialista contatta la persona e la invia. L'indirizzo si cambia nelle impostazioni della landing, campo "Pagina dopo l'invio".
