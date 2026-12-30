@@ -391,3 +391,11 @@
 @media (min-width: 1000px) {
   .ol-typ .ol-close { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 56px; }
 }
+
+/* Portatili con poca altezza: nella prima schermata gli spazi si stringono, così il bottone si vede intero. */
+@media (min-width: 1000px) and (max-height: 680px) {
+  .ol-hero .ol-lead { margin-bottom: 10px; }
+  .ol-hero .ol-hero__sub { margin-top: 14px; }
+  .ol-hero .ol-hero__offer { margin-top: 16px; }
+  .ol-hero .ol-offer__row { margin-bottom: 12px; }
+}

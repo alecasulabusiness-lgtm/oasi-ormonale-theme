@@ -432,7 +432,7 @@
     /* ---- Barra in basso: c'è solo quando nessun altro bottone principale è a vista ---- */
     if (bar && 'IntersectionObserver' in window) {
       var vis = {}, box = app.querySelector('.ol-deal__box'), last = app.querySelector('[data-ol-sec="close"]');
-      var watch = [['hero', app.querySelector('[data-ol-open="hero"]')], ['offer', box], ['inside', app.querySelector('[data-ol-open="contenuto"]')], ['close', last], ['foot', app.querySelector('[data-ol-sec="foot"]')]];
+      var watch = [['hero', app.querySelector('[data-ol-open="hero"]')], ['offer', app.querySelector('.ol-deal')], ['inside', app.querySelector('[data-ol-open="contenuto"]')], ['close', last], ['foot', app.querySelector('[data-ol-sec="foot"]')]];
       vis.hero = true;
       /* Fra le domande torna solo se ci sono almeno 400 px da scorrere (risposte aperte): con meno si accenderebbe per un attimo. */
       var refresh = function () {
