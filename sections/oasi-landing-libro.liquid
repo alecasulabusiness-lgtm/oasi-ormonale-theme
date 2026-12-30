@@ -327,7 +327,7 @@
         <div class="ol-trap" aria-hidden="true"><label>Sito web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="ol-check"><input type="checkbox" name="privacy" required><span>Ho letto la <a href="{{ st.privacy_url | escape }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a> e acconsento all'uso dei miei dati per essere contattata e ricevere il libro.</span></label>
         <p class="ol-error" id="ol-error" role="alert" hidden></p>
-        <button type="submit" class="ol-btn">Scarica il libro gratis</button>
+        <button type="submit" class="ol-btn" autocomplete="off">Scarica il libro gratis</button>
       </form>
     </div>
     {%- if st.webhook_url == blank and st.whatsapp_url != blank %}
@@ -394,8 +394,10 @@
     var end = romeTime(app.getAttribute('data-deadline'));
     var texts = $$('[data-ol-deadline]'), counts = $$('[data-ol-count]'), timer;
 
-    function setTexts(t) { texts.forEach(function (el) { if (el.textContent !== t) el.textContent = t; }); }
+    function put(el, t) { if (el.textContent !== t) el.textContent = t; }
+    function setTexts(t) { texts.forEach(function (el) { put(el, t); }); }
     function two(n) { return (n < 10 ? '0' : '') + n; }
+    function word(n, one, many) { return n === 1 ? one : many; }
     function tick() {
       var left = end - Date.now();
       if (left <= 0) {
@@ -409,52 +411,90 @@
         return;
       }
       var s = Math.floor(left / 1000);
-      var v = { d: Math.floor(s / 86400), h: two(Math.floor(s / 3600) % 24), m: two(Math.floor(s / 60) % 60), s: two(s % 60) };
-      counts.forEach(function (c) { $$('[data-u]', c).forEach(function (b) { b.textContent = v[b.getAttribute('data-u')]; }); });
-      if (left <= 8 * 36e5) {
-        var ore = Math.ceil(left / 36e5);
-        setTexts('Ancora gratis per ' + ore + (ore === 1 ? ' ora' : ' ore'));
+      var d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24;
+      var v = { d: String(d), h: two(h), m: two(Math.floor(s / 60) % 60), s: two(s % 60) };
+      var names = { d: word(d, 'giorno', 'giorni'), h: word(h, 'ora', 'ore') };
+      counts.forEach(function (c) {
+        $$('[data-u]', c).forEach(function (b) {
+          var u = b.getAttribute('data-u');
+          put(b, v[u]);
+          if (names[u]) put(b.parentNode.querySelector('i'), names[u]);
+        });
+      });
+      /* Ultime 8 ore, per difetto: mai più tempo di quello che segna il conto alla rovescia. */
+      if (s <= 8 * 3600) {
+        var min = Math.max(1, Math.floor(s / 60));
+        setTexts('Ancora gratis per ' + (s >= 3600 ? h + ' ' + names.h : min + ' ' + word(min, 'minuto', 'minuti')));
       }
     }
     if (end) { timer = setInterval(tick, 1000); tick(); }
 
     /* ---- Barra in basso: c'è solo quando nessun altro bottone principale è a vista ---- */
     if (bar && 'IntersectionObserver' in window) {
-      var vis = {};
-      var watch = [['hero', app.querySelector('[data-ol-open="hero"]')], ['offer', app.querySelector('.ol-deal__box')], ['inside', app.querySelector('[data-ol-open="contenuto"]')], ['close', app.querySelector('[data-ol-sec="close"]')], ['foot', app.querySelector('[data-ol-sec="foot"]')]];
+      var vis = {}, box = app.querySelector('.ol-deal__box'), last = app.querySelector('[data-ol-sec="close"]');
+      var watch = [['hero', app.querySelector('[data-ol-open="hero"]')], ['offer', box], ['inside', app.querySelector('[data-ol-open="contenuto"]')], ['close', last], ['foot', app.querySelector('[data-ol-sec="foot"]')]];
       vis.hero = true;
+      /* Fra le domande torna solo se ci sono almeno 400 px da scorrere (risposte aperte): con meno si accenderebbe per un attimo. */
+      var refresh = function () {
+        var any = Object.keys(vis).some(function (k) { return vis[k]; });
+        var bottom = box.getBoundingClientRect().bottom, room = last.getBoundingClientRect().top - bottom - window.innerHeight;
+        bar.hidden = expired || any || (bottom <= 0 && room < 400);
+      };
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           var k = e.target.getAttribute('data-ol-watch');
           vis[k] = e.isIntersecting || (k === 'hero' && e.boundingClientRect.top > 0);
         });
-        var any = Object.keys(vis).some(function (k) { return vis[k]; });
-        bar.hidden = expired || any;
+        refresh();
       });
+      app.addEventListener('toggle', refresh, true); /* aprire una risposta allunga la pagina */
       watch.forEach(function (w) { if (w[1]) { w[1].setAttribute('data-ol-watch', w[0]); io.observe(w[1]); } });
     }
 
     /* ---- Pop-up ---- */
     function step(name) { $$('[data-ol-step]', pop).forEach(function (s) { s.hidden = s.getAttribute('data-ol-step') !== name; }); }
-    function openPop(from) {
+    function showPop() {
+      if (pop.hasAttribute('open')) return;
+      if (pop.showModal) pop.showModal(); else pop.setAttribute('open', ''); /* Safari fino alla 15.3 non ha <dialog> */
+      document.documentElement.style.overflow = 'hidden';
+    }
+    function closed() {
+      document.documentElement.style.overflow = '';
+      if (opener && opener.focus) opener.focus();
+    }
+    function closePop() {
+      if (pop.close) { pop.close(); return; }
+      pop.removeAttribute('open');
+      closed();
+    }
+    var openedAt = 0, pressed = false;
+    function openPop(from, at) {
       if (expired) return;
       opener = document.activeElement;
+      openedAt = at;
       step('form');
+      $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
       showError('');
-      if (pop.showModal) pop.showModal(); else pop.setAttribute('open', '');
-      document.documentElement.style.overflow = 'hidden';
+      showPop();
       track('oo_form_open', { button: from });
       form.elements['nome'].focus();
     }
     /* La copertina del pop-up si scarica a pagina caricata: al primo tocco è già lì. */
     window.addEventListener('load', function () { var cover = pop.querySelector('.ol-pop__book img'); if (cover) cover.loading = 'eager'; });
-    pop.addEventListener('close', function () {
-      document.documentElement.style.overflow = '';
-      if (opener && opener.focus) opener.focus();
-    });
-    pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
-    $$('[data-ol-open]').forEach(function (b) { b.addEventListener('click', function () { openPop(b.getAttribute('data-ol-open')); }); });
-    $$('[data-ol-close]').forEach(function (b) { b.addEventListener('click', function () { pop.close(); }); });
+    pop.addEventListener('close', closed);
+    /* Il secondo tocco di un doppio clic cade sul modulo appena aperto: non deve chiuderlo né premere un bottone. */
+    pop.addEventListener('click', function (e) {
+      if (e.timeStamp - openedAt < 600) { e.preventDefault(); e.stopImmediatePropagation(); form.elements['nome'].focus(); }
+    }, true);
+    /* Si chiude toccando fuori dal riquadro: i suoi margini bianchi e il testo selezionato trascinando non contano. */
+    function outside(e) {
+      var r = pop.getBoundingClientRect();
+      return e.target === pop && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+    }
+    pop.addEventListener('mousedown', function (e) { pressed = outside(e); });
+    pop.addEventListener('click', function (e) { if (pressed && outside(e)) closePop(); });
+    $$('[data-ol-open]').forEach(function (b) { b.addEventListener('click', function (e) { openPop(b.getAttribute('data-ol-open'), e.timeStamp); }); });
+    $$('[data-ol-close]').forEach(function (b) { b.addEventListener('click', closePop); });
 
     /* ---- Invio al CRM ---- */
     var WEBHOOK = app.getAttribute('data-webhook');
@@ -465,16 +505,19 @@
 
     function cookie(name) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-      return m ? decodeURIComponent(m[1]) : '';
+      try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return m[1]; }
     }
+    /* Via spazi, barre, trattini e segni invisibili dei numeri copiati. Le lettere restano, così il controllo le ferma. */
     function phone(raw) {
-      var s = String(raw || '').trim().replace(/[\s().\-\u00A0]/g, '');
+      var s = String(raw || '').replace(/[^\d+a-z]/gi, '');
       if (/^00\d/.test(s)) s = '+' + s.slice(2);
       else if (/^39\d{9,10}$/.test(s)) s = '+' + s; /* prefisso scritto senza il + */
       if (s && s.charAt(0) !== '+') s = '+39' + s;
       return s;
     }
     function showError(t) { errorBox.textContent = t; errorBox.hidden = !t; }
+    var send = form.querySelector('button[type="submit"]'), sendText = send.textContent;
+    function busy(on) { sending = on; send.disabled = on; send.textContent = on ? 'Invio in corso...' : sendText; }
     function typUrl() {
       var u = new URL(TYP_URL, window.location.href);
       KEYS.forEach(function (k) { if (q.get(k) && !u.searchParams.get(k)) u.searchParams.set(k, q.get(k)); });
@@ -487,19 +530,31 @@
       pop.querySelector('[data-ol-step="done"]').focus();
     }
 
-    function checkPhone() { var t = form.elements['telefono']; t.setCustomValidity(/^\+\d{8,15}$/.test(phone(t.value)) ? '' : 'Numero non valido'); }
-    /* I nomi fatti di soli spazi non valgono. */
-    function checkNames() { ['nome', 'cognome'].forEach(function (n) { var t = form.elements[n]; t.setCustomValidity(t.value.trim() ? '' : 'Campo vuoto'); }); }
+    /* Italia: cellulari di 9 o 10 cifre, fissi da 6 a 11. Estero: con il prefisso. */
+    var PHONE = /^\+(39(3\d{8,9}|0\d{5,10})|(?!39)[1-9]\d{7,14})$/;
+    var MSG = { nome: 'Scrivi il tuo nome.', cognome: 'Scrivi il tuo cognome.', email: 'Controlla l\'indirizzo email: sembra incompleto.', telefono: 'Controlla il numero di telefono.', privacy: 'Per mandarti il libro serve la spunta sulla Privacy Policy.' };
+    /* Quello che il browser non controlla: nomi di soli spazi, email senza il punto finale (maria@gmail), numeri con cifre in più o in meno. */
+    function check() {
+      var f = form.elements;
+      ['nome', 'cognome'].forEach(function (n) { f[n].setCustomValidity(f[n].value.trim() ? '' : 'Campo vuoto'); });
+      f['email'].setCustomValidity(/@[^@\s]+\.[^@\s.]{2,}$/.test(f['email'].value.trim()) ? '' : 'Indirizzo incompleto');
+      f['telefono'].setCustomValidity(PHONE.test(phone(f['telefono'].value)) ? '' : 'Numero non valido');
+    }
+    /* Il messaggio parla sempre del primo campo ancora da sistemare. */
+    function firstError() {
+      var el = form.querySelector('[aria-invalid]');
+      showError(el ? MSG[el.name] || 'Controlla i campi evidenziati.' : '');
+    }
     form.addEventListener('input', function (e) {
       if (!e.target.hasAttribute('aria-invalid')) return;
-      checkPhone(); checkNames();
-      if (e.target.checkValidity()) { e.target.removeAttribute('aria-invalid'); if (!form.querySelector('[aria-invalid]')) showError(''); }
+      check();
+      if (e.target.checkValidity()) { e.target.removeAttribute('aria-invalid'); firstError(); }
     });
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (sending) return;
       var f = form.elements;
-      checkPhone(); checkNames();
+      check();
       var bad = Array.prototype.filter.call(f, function (el) {
         if (!el.name) return false;
         var ok = el.checkValidity();
@@ -507,8 +562,7 @@
         return !ok;
       });
       if (bad.length) {
-        var msg = { nome: 'Scrivi il tuo nome.', cognome: 'Scrivi il tuo cognome.', email: 'Controlla l\'indirizzo email: sembra incompleto.', telefono: 'Controlla il numero di telefono.', privacy: 'Per mandarti il libro serve la spunta sulla Privacy Policy.' };
-        showError(msg[bad[0].name] || 'Controlla i campi evidenziati.');
+        firstError();
         bad[0].focus();
         return;
       }
@@ -531,10 +585,7 @@
         return;
       }
       showError('');
-      sending = true;
-      var btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
-      btn.textContent = 'Invio in corso...';
-      btn.disabled = true;
+      busy(true);
 
       var data = {
         first_name: f['nome'].value.trim(), last_name: f['cognome'].value.trim(),
@@ -555,13 +606,25 @@
           if (!r.ok) throw new Error('HTTP ' + r.status);
           track('oo_form_success', { page_url: data.page_url });
           finish(email);
+          /* Se sta arrivando la pagina di ringraziamento il bottone resta spento: un altro tocco manderebbe un doppione. */
+          if (!TYP_URL) busy(false);
         })
         .catch(function (err) {
           console.error('Invio al CRM:', err);
           track('oo_form_error', { error: String(err && err.message || err) });
+          busy(false);
+          showPop(); /* se intanto ha chiuso il modulo, deve sapere che la richiesta non è partita */
           showError('L\'invio non è riuscito. Controlla la connessione e riprova.');
+          if (!form.contains(document.activeElement)) send.focus();
         })
-        .then(function () { clearTimeout(wait); sending = false; btn.textContent = label; btn.disabled = false; });
+        .then(function () { clearTimeout(wait); });
+    });
+    /* Con il tasto indietro il browser può ridare la pagina com'era, con il bottone spento dopo l'invio: si riparte chiuso e vuoto. */
+    window.addEventListener('pageshow', function () {
+      if (!send.disabled) return;
+      busy(false);
+      form.reset();
+      if (pop.hasAttribute('open')) closePop();
     });
   })();
 </script>
