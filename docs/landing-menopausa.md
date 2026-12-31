@@ -2,6 +2,8 @@
 
 Landing per le campagne Meta sul dimagrimento in menopausa. Rifatta dalla versione HTML precedente (Tailwind via CDN, fuori da Shopify) seguendo l'analisi sulla coerenza tra ads e pagina. Esistono tre versioni identiche per tutto il copy: cambia solo la front woman (foto, storia, titolo della sua scheda). Così il test A/B misura l'effetto della persona e nient'altro.
 
+**Testimonianze tolte il 30/12/2026.** Per motivi legali i video e le foto prima e dopo sono stati eliminati dalle tre pagine e dal tema: non vanno reinseriti senza un nuovo ok. Le parti di questa guida che li descrivono (file, impostazioni, video, carrellata, struttura) restano come memoria di com'erano fatte le pagine.
+
 ## Indirizzi
 
 La parola "menopausa" non compare in nessun indirizzo, né delle landing né della pagina dopo l'invio.
@@ -33,7 +35,7 @@ Per cambiare un testo del copy comune: modificare `tools/landing-menopausa/secti
 
 | Impostazione | Uso |
 | --- | --- |
-| `variant_id` | `linda` o `pamela`. Finisce nel dataLayer e nel payload verso il CRM, per separare i risultati del test |
+| `variant_id` | `linda`, `pamela` o `mafalda`. Finisce nel dataLayer e nel payload verso il CRM, per separare i risultati del test |
 | `host_name`, `host_role` | Nome e ruolo, usati nell'etichetta sopra il titolo della scheda ("Linda, nutrizionista") |
 | `host_photo` / `host_photo_asset` | Foto caricata dall'editor oppure nome del file in `assets/`. Vince la prima |
 | `host_section_title` | Titolo della sezione. Predefinito "Chi sono io per dirti tutto questo?" |
@@ -42,8 +44,8 @@ Per cambiare un testo del copy comune: modificare `tools/landing-menopausa/secti
 | `results_images` | Carrellata prima e dopo: un nome di file per riga, nell'ordine in cui compaiono (cartella `assets/`). Vuoto: la carrellata e l'ingrandimento non compaiono |
 | `video_placeholders` | Casella per l'anteprima: mostra i riquadri dei blocchi video anche senza link, con la scritta "Video in arrivo". Oggi è spenta nei tre template, perché i riquadri hanno i video YouTube. Va spenta, o i link vanno inseriti, prima di mandare traffico |
 | `hero_result_image` | Foto prima e dopo nella prima schermata, sopra il pulsante. Compare solo finché non c'è un video. Nei template è `oasi-risultato-02.webp` |
-| `typ_url` | Pagina dopo l'invio. Predefinito `https://oasiormonale.com/pages/typ-richiesta-info` |
-| `webhook_url` | Webhook GoHighLevel di questa pagina. Ogni template lo imposta in modo esplicito (oggi lo stesso indirizzo per Linda, Pamela e Mafalda). Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
+| `typ_url` | Pagina dopo l'invio. Predefinito `https://oasiormonale.com/pages/typ-richiesta-info`. Da non lasciare vuoto: senza valore il modulo usa il vecchio indirizzo `/pages/typ-pa-menopausa`, che reindirizza a quello nuovo |
+| `webhook_url` | Webhook GoHighLevel di questa pagina. Ogni template lo imposta in modo esplicito, con un indirizzo diverso per Linda, Pamela e Mafalda. Da non lasciare vuoto: senza valore i contatti finiscono nel webhook di Pamela. Il campo `source` resta "Landing Page Menopausa": le automazioni del CRM potrebbero dipendere da quel valore |
 
 Se `host_name` non è impostato, la sezione mostra il blocco precedente con la storia della madre. Le tre versioni di test non lo usano.
 
@@ -130,7 +132,7 @@ Il modulo invia un POST JSON al `webhook_url` della pagina (trigger "Inbound Web
 | --- | --- |
 | `first_name`, `last_name`, `name` | Nome, cognome e nome completo (spazi ai bordi tolti) |
 | `email` | In minuscolo, senza spazi ai bordi |
-| `phone` | Normalizzato: senza spazi o simboli, `00` diventa `+`, senza prefisso si aggiunge `+39`. Il modulo accetta solo `+` seguito da 8-15 cifre |
+| `phone` | Normalizzato: via spazi, barre, trattini e segni invisibili dei numeri copiati, `00` diventa `+`, `39` scritto senza `+` viene riconosciuto come prefisso, senza prefisso si aggiunge `+39`. Il modulo accetta cellulari italiani di 9 o 10 cifre, fissi italiani da 6 a 11 cifre e numeri esteri con il prefisso. Stesse regole della landing del libro |
 | `phone_raw` | Il numero come scritto dalla persona |
 | `source` | Sempre "Landing Page Menopausa" |
 | `funnel` | `percorso-linda`, `percorso-pamela` o `percorso-mafalda`: è il campo con cui il workflow distingue le pagine |
@@ -143,14 +145,19 @@ Il modulo invia un POST JSON al `webhook_url` della pagina (trigger "Inbound Web
 Comportamento dell'invio:
 
 - **Risposta positiva**: porta alla TYP (`typ_url`) con `utm_*`, `fbclid` e `gclid` aggiunti all'indirizzo.
-- **CRM lento**: dopo 3 secondi porta alla TYP comunque (la richiesta continua in background con `keepalive`).
-- **Errore del CRM (risposta non 2xx) o rete caduta**: resta sul modulo, riabilita il pulsante, mostra "Non siamo riusciti a inviare la richiesta. Controlla la connessione e riprova." e registra `oo_form_error` nel dataLayer. Prima l'errore veniva ignorato e la persona arrivava alla TYP senza che il lead fosse arrivato.
+- **CRM lento**: dopo 3 secondi porta alla TYP comunque (la richiesta continua in background con `keepalive`). Un errore che arriva più tardi non viene mostrato.
+- **Errore del CRM (risposta non 2xx) o rete caduta**: resta sul modulo, riabilita il pulsante, mostra "Non siamo riusciti a inviare la richiesta. Controlla la connessione e riprova." e registra `oo_form_error` nel dataLayer. I dati scritti restano. Se intanto la persona ha chiuso il modulo, si riapre con il messaggio e la pagina resta dov'è. Prima l'errore veniva ignorato e la persona arrivava alla TYP senza che il lead fosse arrivato.
 - **Campo trappola `website`** (nascosto): se compilato, porta alla TYP senza chiamare il CRM.
 - **Doppio invio**: il pulsante resta disabilitato mentre la richiesta è in corso.
+- **Controlli dei campi**: nome e cognome di soli spazi, email senza dominio completo (`maria@gmail`) e numeri con cifre in più o in meno vengono fermati prima dell'invio, con un messaggio sotto i campi e l'avviso del browser sul primo da correggere.
+- **Doppio clic su "Richiedi informazioni"**: per 600 millisecondi dall'apertura il modulo ignora gli altri clic, anche se il telefono è lento e il modulo compare in ritardo. Lo stesso quando si riapre da solo per un errore. Prima il secondo clic poteva richiuderlo, spostare il cursore su un altro campo o premere il pulsante di invio, a seconda dello schermo.
+- **Tasto indietro dopo l'invio**: se dalla TYP si torna indietro e il browser ridà la pagina com'era, il modulo è chiuso, vuoto e con il pulsante attivo. Se il CRM non aveva ancora confermato (per esempio la rete è caduta prima che la TYP si aprisse) i dati restano nei campi, pronti per un altro invio. Prima restava aperto e bloccato su "Invio in corso...".
+- **Richiesta in corso**: se la pagina finisce di caricarsi dopo l'invio, o la persona va indietro e poi avanti e il browser ridà la pagina com'era, il modulo resta aperto con i dati e l'invio si conclude come al solito (TYP o messaggio di errore).
+- **Cookie Meta malformati**: `_fbc` e `_fbp` che non si riescono a decodificare partono così come sono. Prima bloccavano l'invio.
 
-Webhook separato per pagina: la sezione è la stessa, ma ogni template ha il suo `webhook_url`. Per avere due workflow GHL distinti basta creare un secondo trigger "Inbound Webhook", incollare il nuovo indirizzo in `templates/page.oasi-pamela.json` (o `page.oasi-linda.json`) e fare il push. Con un solo workflow, le tre pagine si distinguono dal campo `funnel`.
+Webhook separato per pagina: la sezione è la stessa, ma ogni template ha il suo `webhook_url`, oggi tre indirizzi diversi. Per cambiarne uno si incolla il nuovo indirizzo del trigger "Inbound Webhook" nel template della pagina e si fa il push. Le tre pagine si distinguono anche dal campo `funnel`.
 
-Verifiche fatte: prova locale con webhook simulato (200, 500, rete caduta, risposta in 6 secondi, campo trappola, telefono non valido) su entrambe le pagine; il preflight CORS dei due endpoint GHL noti (`OPTIONS`) risponde `access-control-allow-origin: *` con `POST` e intestazioni consentiti. Non è stato inviato nessun lead di prova al CRM.
+Verifiche fatte: prova locale con webhook simulato, invio su tutte e tre le pagine e il resto su una (il codice è lo stesso): risposte 200, 422 e 500, rete caduta, risposta in 7 secondi, campo trappola, telefoni ed email buoni e sbagliati, cookie malformati, doppio clic e doppio tocco a nove misure di schermo, pagina bloccata per quasi un secondo, pagina che finisce di caricarsi a richiesta partita, tasti indietro e avanti con e senza cache del browser, TYP che non si apre perché cade la rete. I casi principali sono ripetuti in Chrome, in Firefox e in WebKit, il motore di Safari (versione per Linux, non un iPhone). Il preflight CORS (`OPTIONS`) è stato provato il 13/12/2026 sull'indirizzo che oggi usa Pamela e risponde `access-control-allow-origin: *` con `POST` e intestazioni consentiti. Gli indirizzi di Linda e Mafalda, arrivati dopo, non sono stati provati. Non è stato inviato nessun lead di prova al CRM.
 
 ## Spazi tra le sezioni
 
@@ -158,8 +165,8 @@ Spazi verticali ridotti per la lettura da telefono: sezioni da 64 a 48 px sopra 
 
 ## Da sapere prima di far partire il traffico
 
-1. **Video su GoHighLevel**: vanno caricati nella libreria media e i link inseriti nei template (vedi sopra). Serve solo quello di Marcela per la prima schermata: finché manca, in alto c'è la foto prima e dopo.
+1. **Testimonianze**: tolte il 30/12/2026 (nota in alto). Non ci sono video da caricare.
 2. **Garanzia e Termini**: "Soddisfatta o Rimborsata, se i risultati non arrivano ti rimborsiamo" promette più di quanto dica l'articolo 7 dei Termini V3, che prevede revisioni gratuite del piano (fino a 2) e poi un rimborso parziale e proporzionato, solo per i casi oggettivi elencati. Chi controlla la pubblicità (AGCM, Meta, provider di pagamento) può contestare la differenza. Va allineato l'articolo 7 (o il testo della pagina) prima di spendere in inserzioni. Anche l'articolo 7 porta ancora il titolo "Soddisfatti o Rimborsati".
 3. **Meta e GTM**: gli script arrivano dal container GTM dell'app XO Insert Code come sulle altre pagine. I tag Meta devono avere come trigger i nuovi indirizzi (`/pages/percorso-linda`, `/pages/percorso-pamela`, `/pages/percorso-mafalda`, oppure una regola `/pages/percorso-`) e un evento sulla pagina dopo l'invio (`/pages/typ-richiesta-info`).
 4. **Pagina dopo l'invio**: è la versione GemPages della TYP, con il copyright 2025 ancora nel piè di pagina.
-5. **Affermazioni da validare**: "primo percorso in Italia", "oltre 4.000 donne" (tolta da questa pagina, ma ancora altrove sul sito), i risultati raccontati nei video. Sono dichiarazioni verificabili da chi controlla la pubblicità (AGCM, provider di pagamento): serve documentazione. Vale anche per "più di 100 donne aiutate" di Linda.
+5. **Affermazioni da validare**: "primo percorso in Italia", "oltre 4.000 donne" (tolta da questa pagina, ma ancora altrove sul sito). Sono dichiarazioni verificabili da chi controlla la pubblicità (AGCM, provider di pagamento): serve documentazione. Vale anche per "più di 100 donne aiutate" di Linda.

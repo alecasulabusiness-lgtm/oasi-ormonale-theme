@@ -731,7 +731,8 @@
     var WEBHOOK = app.getAttribute('data-webhook');
     var VARIANT = app.getAttribute('data-variant') || '';
     var lastFocus = null;
-    var sending = false;
+    var openedAt = 0, shownAt = 0, cursor = null;
+    var sending = false, leaving = false, arrived = false;
     window.dataLayer = window.dataLayer || [];
 
     function track(name, extra) {
@@ -765,12 +766,19 @@
       });
     });
 
-    function openModal() {
-      lastFocus = document.activeElement;
+    function showModal(target) {
+      shownAt = performance.now();
+      cursor = target;
       modal.classList.remove('opacity-0', 'pointer-events-none');
       modal.setAttribute('aria-hidden', 'false');
       content.classList.remove('scale-95');
       content.classList.add('scale-100');
+    }
+
+    function openModal(e) {
+      openedAt = e.timeStamp;
+      lastFocus = document.activeElement;
+      showModal(form.elements['nome']);
       track('oo_form_open', {});
       var first = form.querySelector('input');
       if (first) setTimeout(function () { first.focus(); }, 50);
@@ -781,11 +789,18 @@
       modal.setAttribute('aria-hidden', 'true');
       content.classList.remove('scale-100');
       content.classList.add('scale-95');
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      // Si torna al bottone di partenza. Se il modulo si era riaperto da solo per un errore, la pagina resta dov'è.
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: cursor === btn });
     }
 
     Array.prototype.forEach.call(app.querySelectorAll('[data-oo-open]'), function (b) { b.addEventListener('click', openModal); });
     Array.prototype.forEach.call(app.querySelectorAll('[data-oo-close]'), function (b) { b.addEventListener('click', closeModal); });
+    // Il secondo tocco di un doppio clic cade sul modulo appena aperto: non deve chiuderlo né premere un bottone.
+    // Vale anche quando il telefono è lento e il modulo compare in ritardo, dopo che la persona ha già ritoccato,
+    // e quando si riapre da solo per un errore mentre la persona sta toccando la pagina.
+    modal.addEventListener('click', function (e) {
+      if (e.timeStamp - openedAt < 600 || performance.now() - shownAt < 600) { e.preventDefault(); e.stopImmediatePropagation(); cursor.focus(); }
+    }, true);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') closeModal();
     });
@@ -870,7 +885,7 @@
 
     function readCookie(name) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-      return m ? decodeURIComponent(m[1]) : '';
+      try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return m[1]; }
     }
 
     // UTM e fbclid dall'indirizzo della pagina (la landing ora sta direttamente su Shopify, non più in un iframe).
@@ -896,12 +911,36 @@
       errorBox.classList.toggle('hidden', !show);
     }
 
-    // Numero in formato internazionale (+39...), come si aspetta il CRM.
+    // Numero in formato internazionale (+39...), come si aspetta il CRM. Via spazi, barre, trattini e segni invisibili
+    // dei numeri copiati. Le lettere restano, così il controllo le ferma.
     function normalizePhone(raw) {
-      var s = String(raw || '').trim().replace(/[\s().\-\u00A0]/g, '');
+      var s = String(raw || '').replace(/[^\d+a-z]/gi, '');
       if (/^00\d/.test(s)) s = '+' + s.slice(2);
+      else if (/^39\d{9,10}$/.test(s)) s = '+' + s; // prefisso scritto senza il +
       if (s && s.charAt(0) !== '+') s = DEFAULT_PREFIX + s;
       return s;
+    }
+
+    // Stessi controlli della landing del libro. Italia: cellulari di 9 o 10 cifre, fissi da 6 a 11. Estero: con il prefisso.
+    var PHONE = /^\+(39(3\d{8,9}|0\d{5,10})|(?!39)[1-9]\d{7,14})$/;
+
+    // Quello che il browser non controlla: nomi di soli spazi, email senza il punto finale (maria@gmail), numeri con cifre in più o in meno.
+    function check() {
+      var f = form.elements, email = f['email'];
+      ['nome', 'cognome'].forEach(function (n) { f[n].setCustomValidity(f[n].value && !f[n].value.trim() ? 'Campo vuoto' : ''); });
+      email.setCustomValidity('');
+      if (email.validity.valid && !/@[^@\s]+\.[^@\s.]{2,}$/.test(email.value.trim())) email.setCustomValidity('Indirizzo email non valido');
+      f['telefono'].setCustomValidity(PHONE.test(normalizePhone(f['telefono'].value)) ? '' : 'Numero di telefono non valido');
+    }
+
+    var btn = form.querySelector('button[type="submit"]');
+    var btnOriginal = btn.innerHTML;
+    btn.disabled = false; // Firefox, ricaricando la pagina, può ridarlo spento com'era dopo l'invio
+    function busy(on) {
+      sending = on;
+      btn.innerHTML = on ? '<svg class="ph-svg animate-spin" aria-hidden="true"><use href="#ph-bold-spinner"></use></svg> Invio in corso...' : btnOriginal;
+      btn.disabled = on;
+      btn.style.opacity = on ? '0.7' : '';
     }
 
     // Porta sulla thank you page i parametri di tracciamento, per non perdere l'attribuzione.
@@ -916,27 +955,22 @@
         return u.toString();
       } catch (e) { return TYP_URL; }
     }
+    function goToTyp() { leaving = true; window.location.assign(buildTypUrl()); }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (sending) return;
-      var tel = form.elements['telefono'];
-      tel.setCustomValidity(/^\+\d{8,15}$/.test(normalizePhone(tel.value)) ? '' : 'Numero di telefono non valido');
+      check();
       var valid = form.checkValidity();
       Array.prototype.forEach.call(form.elements, function (el) {
         if (el.name) el.classList.toggle('!border-red-400', !el.checkValidity());
       });
       if (!valid) { setError(true, ERR_CAMPI); form.reportValidity(); return; }
       // Campo trappola per i bot: se compilato, finto invio senza chiamare il CRM.
-      if (form.elements['website'] && form.elements['website'].value) { window.location.assign(buildTypUrl()); return; }
+      if (form.elements['website'] && form.elements['website'].value) { goToTyp(); return; }
       setError(false);
-      sending = true;
-
-      var btn = form.querySelector('button[type="submit"]');
-      var btnOriginal = btn.innerHTML;
-      btn.innerHTML = '<svg class="ph-svg animate-spin" aria-hidden="true"><use href="#ph-bold-spinner"></use></svg> Invio in corso...';
-      btn.disabled = true;
-      btn.style.opacity = '0.7';
+      busy(true);
+      arrived = false;
 
       var d = new FormData(form);
       var t = getTrackingData();
@@ -969,28 +1003,41 @@
       function goToThankYou() {
         if (done) return;
         done = true;
-        window.location.assign(buildTypUrl());
+        goToTyp();
       }
       // Se il CRM risponde con un errore, o la rete cade, la persona resta sul modulo e può riprovare.
       function fail(err) {
         if (done) return;
         console.error('Invio al CRM:', err);
         track('oo_form_error', { error: String(err && err.message || err) });
-        btn.innerHTML = btnOriginal;
-        btn.disabled = false;
-        btn.style.opacity = '';
-        sending = false;
+        busy(false);
         setError(true, ERR_INVIO);
+        // Se intanto ha chiuso il modulo, deve sapere che la richiesta non è partita.
+        if (modal.getAttribute('aria-hidden') === 'true') showModal(btn);
+        // Il bottone, mentre era spento, ha perso il cursore. Chi sta scrivendo in un campo resta dov'è.
+        if (!form.contains(document.activeElement)) btn.focus();
       }
       // Se il CRM è solo lento, dopo 3 secondi si va avanti: la richiesta resta in corso (keepalive).
       var timer = setTimeout(goToThankYou, 3000);
       fetch(url.toString(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
+          arrived = true;
           clearTimeout(timer);
           goToThankYou();
         })
         .catch(function (err) { clearTimeout(timer); fail(err); });
+    });
+
+    // Dalla pagina di ringraziamento, con il tasto indietro, il browser può ridare questa com'era, con il bottone spento:
+    // si riparte con il modulo chiuso e vuoto. Se il CRM non aveva ancora risposto i dati restano, pronti per un altro invio.
+    // Una richiesta ancora in corso invece non si tocca.
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted || !leaving) return;
+      leaving = false;
+      busy(false);
+      if (arrived) form.reset();
+      if (modal.getAttribute('aria-hidden') === 'false') closeModal();
     });
 
     function reveal() {
