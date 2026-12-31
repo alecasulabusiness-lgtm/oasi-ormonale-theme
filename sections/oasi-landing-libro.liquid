@@ -453,21 +453,23 @@
 
     /* ---- Pop-up ---- */
     function step(name) { $$('[data-ol-step]', pop).forEach(function (s) { s.hidden = s.getAttribute('data-ol-step') !== name; }); }
-    function showPop() {
+    function showPop(target) {
       if (pop.hasAttribute('open')) return;
+      shownAt = performance.now();
+      cursor = target;
       if (pop.showModal) pop.showModal(); else pop.setAttribute('open', ''); /* Safari fino alla 15.3 non ha <dialog> */
       document.documentElement.style.overflow = 'hidden';
     }
     function closed() {
       document.documentElement.style.overflow = '';
-      if (opener && opener.focus) opener.focus();
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
     }
     function closePop() {
       if (pop.close) { pop.close(); return; }
       pop.removeAttribute('open');
       closed();
     }
-    var openedAt = 0, pressed = false;
+    var openedAt = 0, shownAt = 0, cursor = null, pressed = false;
     function openPop(from, at) {
       if (expired) return;
       opener = document.activeElement;
@@ -475,16 +477,18 @@
       step('form');
       $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
       showError('');
-      showPop();
+      showPop(form.elements['nome']);
       track('oo_form_open', { button: from });
       form.elements['nome'].focus();
     }
     /* La copertina del pop-up si scarica a pagina caricata: al primo tocco è già lì. */
     window.addEventListener('load', function () { var cover = pop.querySelector('.ol-pop__book img'); if (cover) cover.loading = 'eager'; });
     pop.addEventListener('close', closed);
-    /* Il secondo tocco di un doppio clic cade sul modulo appena aperto: non deve chiuderlo né premere un bottone. */
+    /* Il secondo tocco di un doppio clic cade sul modulo appena aperto: non deve chiuderlo né premere un bottone.
+       Vale anche quando il telefono è lento e il modulo compare in ritardo, dopo che la persona ha già ritoccato,
+       e quando si riapre da solo per un errore mentre la persona sta toccando la pagina. */
     pop.addEventListener('click', function (e) {
-      if (e.timeStamp - openedAt < 600) { e.preventDefault(); e.stopImmediatePropagation(); form.elements['nome'].focus(); }
+      if (e.timeStamp - openedAt < 600 || performance.now() - shownAt < 600) { e.preventDefault(); e.stopImmediatePropagation(); cursor.focus(); }
     }, true);
     /* Si chiude toccando fuori dal riquadro: i suoi margini bianchi e il testo selezionato trascinando non contano. */
     function outside(e) {
@@ -517,6 +521,8 @@
     }
     function showError(t) { errorBox.textContent = t; errorBox.hidden = !t; }
     var send = form.querySelector('button[type="submit"]'), sendText = send.textContent;
+    send.disabled = false; /* Firefox, ricaricando la pagina, può ridarlo spento com'era dopo l'invio */
+    var leaving = false;
     function busy(on) { sending = on; send.disabled = on; send.textContent = on ? 'Invio in corso...' : sendText; }
     function typUrl() {
       var u = new URL(TYP_URL, window.location.href);
@@ -524,7 +530,7 @@
       return u.toString();
     }
     function finish(email) {
-      if (TYP_URL) { window.location.assign(typUrl()); return; }
+      if (TYP_URL) { leaving = true; window.location.assign(typUrl()); return; }
       form.reset();
       step('done');
       pop.querySelector('[data-ol-step="done"]').focus();
@@ -613,15 +619,17 @@
           console.error('Invio al CRM:', err);
           track('oo_form_error', { error: String(err && err.message || err) });
           busy(false);
-          showPop(); /* se intanto ha chiuso il modulo, deve sapere che la richiesta non è partita */
+          showPop(send); /* se intanto ha chiuso il modulo, deve sapere che la richiesta non è partita */
           showError('L\'invio non è riuscito. Controlla la connessione e riprova.');
           if (!form.contains(document.activeElement)) send.focus();
         })
         .then(function () { clearTimeout(wait); });
     });
-    /* Con il tasto indietro il browser può ridare la pagina com'era, con il bottone spento dopo l'invio: si riparte chiuso e vuoto. */
-    window.addEventListener('pageshow', function () {
-      if (!send.disabled) return;
+    /* Dalla pagina di ringraziamento, con il tasto indietro, il browser può ridare questa com'era, con il bottone spento:
+       si riparte con il modulo chiuso e vuoto. Una richiesta ancora in corso invece non si tocca. */
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted || !leaving) return;
+      leaving = false;
       busy(false);
       form.reset();
       if (pop.hasAttribute('open')) closePop();

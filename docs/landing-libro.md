@@ -23,7 +23,9 @@ Già compilati: ultimo giorno gratis (`2027-01-31`, fino alle 23:59 ora italiana
 - **Scadenza**: uguale per tutte. Nelle ultime 8 ore il testo diventa "Ancora gratis per N ore" e nell'ultima ora "per N minuti", sempre per difetto. Passata la data spariscono prezzo e bottoni e resta il testo a scadenza passata; chi ha già il modulo aperto può finire.
 - **Barra in basso**: compare quando non c'è un altro bottone a vista. Fra l'offerta e la chiusura torna solo se c'è abbastanza pagina da scorrere, cioè con le risposte aperte.
 - **Modulo**: nome, cognome, email e numero di telefono, tutti obbligatori, più la spunta sulla Privacy Policy. Il numero parte con il prefisso (+39 se manca). Sotto al telefono si può aggiungere una riga che spiega a cosa serve.
-- **Dopo l'invio**: conferma nel pop-up, oppure reindirizzamento se è compilata "Pagina dopo l'invio" (i parametri UTM vengono portati avanti).
+- **Dopo l'invio**: conferma nel pop-up, oppure reindirizzamento se è compilata "Pagina dopo l'invio" (i parametri UTM vengono portati avanti). Se dalla pagina di ringraziamento si torna indietro, il modulo è chiuso e pronto per un altro invio. È vuoto se il browser ridà la pagina com'era; se invece la ricarica, può rimettere da solo i dati scritti.
+- **Richiesta in corso o fallita**: finché il CRM non risponde il modulo resta aperto con i dati, anche se la pagina finisce di caricarsi in quel momento. Se l'invio non riesce i dati restano e, se la persona aveva chiuso il modulo, si riapre con il messaggio.
+- **Doppio clic**: per 600 millisecondi dall'apertura il modulo ignora gli altri clic, anche quando il telefono è lento e il modulo compare in ritardo, e quando si riapre da solo per un errore.
 
 - **Senza webhook**: il modulo controlla i campi, poi propone di aprire WhatsApp con un messaggio pronto (nome, cognome e richiesta del libro). Email e telefono non vengono salvati da nessuna parte. Il numero è in "WhatsApp, finché manca il webhook"; appena c'è il webhook questo passaggio sparisce.
 
